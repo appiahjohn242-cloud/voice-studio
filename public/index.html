@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaVoice Studio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 600px; margin: 0 auto; background: #1e293b; padding: 24px; border-radius: 16px; }
+    h1 { margin-top: 0; font-size: 1.5rem; color: #38bdf8; }
+    .badge { background: #0284c7; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; display: inline-block; margin-bottom: 16px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 0.9rem; }
+    select, textarea, button { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #334155; padding: 12px; font-size: 1rem; }
+    select, textarea { background: #0f172a; color: #fff; }
+    textarea { height: 130px; resize: vertical; }
+    button { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; margin-top: 16px; cursor: pointer; }
+    .status { margin-top: 16px; padding: 12px; border-radius: 10px; background: #0f172a; font-size: 0.9rem; }
+    .player-box { margin-top: 16px; display: none; background: #0f172a; padding: 14px; border-radius: 12px; }
+    audio { width: 100%; margin-bottom: 10px; }
+    .download-btn { display: block; text-align: center; background: #10b981; color: #0f172a; font-weight: bold; padding: 10px; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>NovaVoice AI Studio</h1>
+    <div class="badge" id="creditDisplay">Rollover Credits: 5,000 | Free Re-rolls: 2</div>
+
+    <label for="voice">Choose Voice Actor</label>
+    <select id="voice">
+      <option value="kwame-deep">Kwame — Deep Narrator (West African)</option>
+      <option value="ama-warm">Ama — Warm Storytelling (West African)</option>
+      <option value="marcus-us">Marcus — Energetic Creator (US)</option>
+      <option value="claire-uk">Claire — Calm Audiobook (UK)</option>
+    </select>
+
+    <label for="script">Your Script</label>
+    <textarea id="script" placeholder="Type your script here...">My name is Nsiah and I'm from Ghana.</textarea>
+
+    <button onclick="generateVoice()">Generate Speech</button>
+    <div class="status" id="statusBox">Ready. Tap Generate Speech to create an MP3.</div>
+
+    <div class="player-box" id="playerBox">
+      <audio id="audioPlayer" controls></audio>
+      <a id="downloadLink" class="download-btn" download="novavoice.mp3">Download MP3</a>
+    </div>
+  </div>
+
+  <script>
+    async function generateVoice() {
+      const text = document.getElementById('script').value;
+      const voice = document.getElementById('voice').value;
+      const statusBox = document.getElementById('statusBox');
+      const playerBox = document.getElementById('playerBox');
+
+      statusBox.textContent = 'Generating real neural audio...';
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, voice })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        statusBox.textContent = 'Error: ' + data.error;
+        return;
+      }
+
+      document.getElementById('creditDisplay').textContent =
+        `Rollover Credits: ${data.creditsRemaining.toLocaleString()} | Free Re-rolls: ${data.freeRerollsLeft}`;
+      statusBox.textContent = (data.wasFreeReroll ? '[FREE RE-ROLL USED!] ' : '') + data.message;
+
+      const audioPlayer = document.getElementById('audioPlayer');
+      const downloadLink = document.getElementById('downloadLink');
+      audioPlayer.src = data.audioUrl;
+      downloadLink.href = data.audioUrl;
+      playerBox.style.display = 'block';
+      audioPlayer.play();
+    }
+  </script>
+</body>
+</html>
