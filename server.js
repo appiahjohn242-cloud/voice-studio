@@ -16,7 +16,6 @@ fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(PUBLIC_DIR));
 
-// Stage 1 in-memory studio state (swappable for Supabase / Cloudflare D1 + R2 in Stage 2)
 const state = {
   credits: 5000,
   rerollsByScriptHash: new Map(),
@@ -119,7 +118,7 @@ function normalizeBlocks(payload) {
         const matched = findVoice(b.voice);
         return {
           voice: matched.id,
-          engineVoiceId: matched.baseVoiceId || matched.id,
+          engineVoiceId: matched.isCloned ? matched.id : (matched.baseVoiceId || matched.id),
           customVoiceRefUrl: matched.sampleUrl || b.customVoiceRefUrl || null,
           text: String(b.text || '').trim()
         };
@@ -133,7 +132,7 @@ function normalizeBlocks(payload) {
   const matched = findVoice(payload.voice);
   return [{
     voice: matched.id,
-    engineVoiceId: matched.baseVoiceId || matched.id,
+    engineVoiceId: matched.isCloned ? matched.id : (matched.baseVoiceId || matched.id),
     customVoiceRefUrl: matched.sampleUrl || null,
     text: fallbackText
   }];
@@ -182,26 +181,27 @@ app.post('/api/voices/clone', async (req, res) => {
     if (!consentConfirmed) {
       return res.status(400).json({ error: 'Written/explicit rights & consent confirmation is required.' });
     }
+    if (!audioBase64 || typeof audioBase64 !== 'string') {
+      return res.status(400).json({ error: 'Please choose a reference audio file (MP3/WAV) before registering a cloned voice.' });
+    }
+
+    const base64Data = audioBase64.includes(',') ? audioBase64.split(',')[1] : audioBase64;
+    const buf = Buffer.from(base64Data, 'base64');
+    if (buf.length === 0) {
+      return res.status(400).json({ error: 'Uploaded audio file is empty.' });
+    }
+    if (buf.length > 10 * 1024 * 1024) {
+      return res.status(413).json({ error: 'Audio sample exceeds 10 MB limit.' });
+    }
 
     const baseVoice = getVoiceById(baseVoiceId);
     const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'voice';
     const id = `clone-${slug}-${crypto.randomBytes(2).toString('hex')}`;
     const badge = cleanName.slice(0, 2).toUpperCase();
-
-    let sampleUrl = null;
-    if (audioBase64 && typeof audioBase64 === 'string') {
-      const base64Data = audioBase64.includes(',') ? audioBase64.split(',')[1] : audioBase64;
-      const buf = Buffer.from(base64Data, 'base64');
-      if (buf.length > 10 * 1024 * 1024) {
-        return res.status(413).json({ error: 'Audio sample exceeds 10 MB limit.' });
-      }
-      if (buf.length > 0) {
-        const ext = path.extname(String(fileName || 'sample.mp3')).toLowerCase().replace(/[^.a-z0-9]/g, '') || '.mp3';
-        const storedFile = `${id}${ext}`;
-        await fs.promises.writeFile(path.join(UPLOADS_DIR, storedFile), buf);
-        sampleUrl = `/uploads/${storedFile}`;
-      }
-    }
+    const ext = path.extname(String(fileName || 'sample.mp3')).toLowerCase().replace(/[^.a-z0-9]/g, '') || '.mp3';
+    const storedFile = `${id}${ext}`;
+    await fs.promises.writeFile(path.join(UPLOADS_DIR, storedFile), buf);
+    const sampleUrl = `/uploads/${storedFile}`;
 
     const newVoice = {
       id,
@@ -232,7 +232,7 @@ app.post('/api/voices/clone', async (req, res) => {
         isCloned: true,
         sampleUrl: newVoice.sampleUrl
       },
-      message: `Cloned voice "${cleanName}" registered in Voice Lab.`
+      message: `Cloned voice "${cleanName}" registered with uploaded sample.`
     });
   } catch (err) {
     console.error('Error in /api/voices/clone:', err);

@@ -648,7 +648,6 @@
       color: #fca5a5;
     }
 
-    /* Voice Lab View */
     .voice-lab-view {
       display: none;
       width: 100%;
@@ -965,7 +964,6 @@
       </div>
     </header>
 
-    <!-- Primary Voice Studio Workspace -->
     <main class="workspace" id="voiceStudioView">
       <section class="panel">
         <div class="panel-header">
@@ -1082,7 +1080,6 @@
       </aside>
     </main>
 
-    <!-- Voice Lab & Cloning Studio View -->
     <section class="voice-lab-view" id="voiceLabView">
       <div class="panel">
         <div class="panel-header">
@@ -1117,12 +1114,12 @@
           </select>
         </div>
         <div class="control-group">
-          <div class="control-header"><span class="control-label">Base Prosody Engine</span></div>
+          <div class="control-header"><span class="control-label">Fallback / Base Prosody</span></div>
           <select id="cloneBaseVoiceSelect" class="field-select"></select>
         </div>
         <div class="control-group">
-          <div class="control-header"><span class="control-label">Reference Sample (MP3/WAV)</span></div>
-          <input type="file" id="cloneSampleFile" class="field-input" accept="audio/*" />
+          <div class="control-header"><span class="control-label">Reference Sample (MP3/WAV) — Required</span></div>
+          <input type="file" id="cloneSampleFile" class="field-input" accept="audio/*" required />
         </div>
         <label class="consent-box">
           <input type="checkbox" id="cloneConsentCheckbox" />
@@ -1338,7 +1335,7 @@
             <div class="speaker-avatar" style="background:${v.color || '#8b5cf6'}">${v.badge || 'VO'}</div>
             <div>
               <div class="voice-card-name">${v.name.split('—')[0].trim()}</div>
-              <div class="voice-card-meta">${v.accent || 'Global'}${v.isCloned ? ' • CLONED' : ''}</div>
+              <div class="voice-card-meta">${v.accent || 'Global'}${v.isCloned ? ' • UPLOADED SAMPLE' : ''}</div>
             </div>
           </div>
           <div class="voice-card-actions">
@@ -1351,10 +1348,17 @@
 
     window.previewVoice = async function (voiceId) {
       const voiceObj = voices.find((v) => v.id === voiceId);
-      if (voiceObj && voiceObj.sampleUrl) {
+      if (voiceObj && voiceObj.isCloned) {
+        if (!voiceObj.sampleUrl) {
+          trackTitle.textContent = `No uploaded audio file found for ${voiceObj.name}`;
+          return;
+        }
         audioEl.src = voiceObj.sampleUrl;
+        audioEl.playbackRate = 1.0;
         playPauseBtn.disabled = false;
-        trackTitle.textContent = `Sample Upload — ${voiceObj.name}`;
+        downloadBtn.href = voiceObj.sampleUrl;
+        downloadBtn.classList.remove('disabled');
+        trackTitle.textContent = `Uploaded Sample — ${voiceObj.name}`;
         initAudioVisualizer();
         await audioEl.play();
         return;
@@ -1375,6 +1379,7 @@
         const data = await res.json();
         if (!res.ok) return;
         audioEl.src = data.audioUrl;
+        audioEl.playbackRate = 1.0;
         playPauseBtn.disabled = false;
         downloadBtn.href = data.audioUrl;
         downloadBtn.classList.remove('disabled');
@@ -1418,7 +1423,12 @@
       const cloneBanner = document.getElementById('cloneStatusBanner');
 
       if (!name) {
-        cloneBanner.textContent = 'Enter a name for your cloned voice.';
+        cloneBanner.textContent = 'Enter a name for your voice clone.';
+        cloneBanner.className = 'status-banner error';
+        return;
+      }
+      if (!fileInput.files || !fileInput.files[0]) {
+        cloneBanner.textContent = 'Please choose an audio sample file (MP3/WAV) first.';
         cloneBanner.className = 'status-banner error';
         return;
       }
@@ -1428,12 +1438,8 @@
         return;
       }
 
-      let audioBase64 = '';
-      let fileName = 'sample.mp3';
-      if (fileInput.files && fileInput.files[0]) {
-        fileName = fileInput.files[0].name;
-        audioBase64 = await readFileAsBase64(fileInput.files[0]);
-      }
+      const fileName = fileInput.files[0].name;
+      const audioBase64 = await readFileAsBase64(fileInput.files[0]);
 
       try {
         const res = await fetch('/api/voices/clone', {
