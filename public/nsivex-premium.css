@@ -2135,3 +2135,69 @@ html, body {
     transition: none !important;
   }
 }
+
+/* ==========================================
+   NSIVEX — OFFICIAL BRAND IDENTITY
+   ========================================== */
+
+:root {
+  --ns-violet: #7625D8;
+  --ns-cyan: #FF8618;
+  --ns-orange: #FF8618;
+  --nsivex-display-font: 'Sora', sans-serif;
+}
+
+#nsivexLandingView .nx-brand {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+
+#nsivexLandingView .nx-brand-symbol {
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #171044;
+  box-shadow: 0 0 25px rgba(118,37,216,.35);
+}
+
+#nsivexLandingView h1,
+#nsivexLandingView h2,
+#nsivexLandingView h3 {
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -.045em;
+}
+
+.studio-shell .brand-mark {
+  background: linear-gradient(145deg, #171044, #241052) !important;
+  border: 1px solid rgba(180,119,245,.35);
+  box-shadow: 0 0 24px rgba(118,37,216,.28);
+}
+
+.studio-shell .brand-mark svg {
+  width: 31px;
+  height: 31px;
+}
+
+.studio-shell .brand-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.studio-shell .brand-module-label {
+  color: #A7A4C4;
+  font-family: 'Inter', sans-serif;
+  font-size: .68rem;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.studio-shell .brand-badge {
+  font-family: 'Inter', sans-serif;
+  color: #FFB36F;
+  background: rgba(255,134,24,.10);
+  border-color: rgba(255,134,24,.28);
+}
+
