@@ -2201,3 +2201,125 @@ html, body {
   border-color: rgba(255,134,24,.28);
 }
 
+
+/* NSIVEX GEOMETRIC BRAND IDENTITY V2 */
+#nsivexLandingView .nx-brand-symbol {
+  display: block;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 40px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#nsivexLandingView .nx-brand-x,
+.studio-shell .brand-x {
+  color: #FF8618;
+}
+
+.studio-shell .brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 49px;
+  height: 44px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.studio-shell .brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.studio-shell .brand-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 2px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.studio-shell .brand-studio-label {
+  display: block;
+  margin-top: 4px;
+  color: #B477F5;
+  font-size: .58rem;
+  font-weight: 750;
+  letter-spacing: .25em;
+  line-height: 1;
+}
+
+.studio-shell .brand-badge {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #nsivexLandingView .nx-brand-symbol {
+    width: 40px;
+    height: 35px;
+  }
+
+  .studio-shell .brand-mark {
+    width: 43px;
+    height: 38px;
+  }
+}
+/* END NSIVEX GEOMETRIC BRAND IDENTITY V2 */
+
+/* FINAL NSIVEX STUDIO LOGO FIX */
+.studio-shell .brand-mark {
+  width: 49px !important;
+  height: 44px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  overflow: visible !important;
+}
+
+.studio-shell .brand-mark svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+}
+
+@media (max-width: 600px) {
+  .studio-shell .brand-mark {
+    width: 43px !important;
+    height: 38px !important;
+  }
+}
+/* END FINAL LOGO FIX */
+
+/* NSIVEX PREVIEW LOGO — REMOVE OLD BOX */
+#nsivexLandingView .nx-mini-mark {
+  display: block !important;
+  width: 30px !important;
+  height: 25px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+}
+
+/* END PREVIEW LOGO FIX */
