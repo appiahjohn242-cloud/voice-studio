@@ -763,3 +763,236 @@ textarea:focus-visible {
   }
 }
 
+
+/* ==========================================
+   NSIVEX STUDIO — OFFICIAL PURPLE & ORANGE
+   Final colour override
+========================================== */
+
+:root {
+  --nsivex-bg: #080B24;
+  --nsivex-surface: #15183A;
+  --nsivex-surface-2: #1D1948;
+  --nsivex-purple: #7625D8;
+  --nsivex-lavender: #B477F5;
+  --nsivex-orange: #FF8618;
+  --nsivex-text: #F5F3FF;
+  --nsivex-muted: #A9A6C5;
+  --nsivex-border: rgba(180,119,245,.19);
+}
+
+/* Main application */
+html, body {
+  background: var(--nsivex-bg) !important;
+  color: var(--nsivex-text);
+}
+
+.studio-shell {
+  background: var(--nsivex-bg) !important;
+  color: var(--nsivex-text);
+}
+
+/* Landing page */
+.nsivex-landing {
+  background:
+    radial-gradient(ellipse at 50% 12%,
+      rgba(118,37,216,.19), transparent 48%),
+    var(--nsivex-bg) !important;
+  color: var(--nsivex-text);
+}
+
+.nsivex-shell {
+  color: var(--nsivex-text);
+}
+
+.nsivex-orb {
+  background: linear-gradient(135deg,
+    #7625D8, #A020F0, #FF8618) !important;
+  box-shadow: 0 0 45px rgba(118,37,216,.35);
+}
+
+.nsivex-wordmark span {
+  color: var(--nsivex-orange) !important;
+}
+
+.nsivex-tagline,
+.nsivex-pillar-label {
+  color: var(--nsivex-lavender) !important;
+}
+
+.nsivex-sub {
+  color: var(--nsivex-muted) !important;
+}
+
+/* Login card */
+.nsivex-auth-card {
+  background: linear-gradient(145deg,
+    rgba(29,25,72,.98),
+    rgba(21,24,58,.98)) !important;
+  border: 1px solid var(--nsivex-border) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.3);
+}
+
+/* Keep Google button recognizable */
+.nsivex-google-btn {
+  background: #FFFFFF !important;
+  color: #202124 !important;
+  border: 1px solid #E5E5E5 !important;
+}
+
+.nsivex-google-btn span {
+  color: #202124 !important;
+}
+
+/* Main landing CTA */
+.nsivex-primary-cta {
+  background: linear-gradient(110deg,
+    #FF8618, #FFAA32) !important;
+  color: #160C20 !important;
+  border: none !important;
+  box-shadow: 0 10px 30px rgba(255,134,24,.2);
+}
+
+.nsivex-primary-cta:hover {
+  filter: brightness(1.08);
+}
+
+/* Feature cards */
+.nsivex-pillar {
+  background: linear-gradient(145deg,
+    #191642, #11152F) !important;
+  border: 1px solid var(--nsivex-border) !important;
+  color: var(--nsivex-text) !important;
+}
+
+.nsivex-pillar strong,
+.nsivex-pillar h3 {
+  color: var(--nsivex-text) !important;
+}
+
+/* Studio navigation */
+.topbar {
+  background: rgba(8,11,36,.94) !important;
+  border-bottom: 1px solid var(--nsivex-border) !important;
+  backdrop-filter: blur(18px);
+}
+
+.topbar-inner {
+  color: var(--nsivex-text);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg,
+    #7625D8, #A020F0) !important;
+}
+
+.brand-title,
+.brand {
+  color: var(--nsivex-text);
+}
+
+.suite-tab {
+  color: var(--nsivex-muted);
+}
+
+.suite-tab.active {
+  color: var(--nsivex-lavender) !important;
+  background: rgba(118,37,216,.16) !important;
+  border-color: rgba(180,119,245,.35) !important;
+}
+
+.soon-pill {
+  background: rgba(255,134,24,.15) !important;
+  color: var(--nsivex-orange) !important;
+}
+
+/* Workspace panels and cards */
+.studio-shell .panel,
+.studio-shell .card,
+.studio-shell .workspace-card,
+.studio-shell .module-card {
+  background: var(--nsivex-surface) !important;
+  border-color: var(--nsivex-border) !important;
+  color: var(--nsivex-text);
+}
+
+/* Inputs */
+.studio-shell input,
+.studio-shell textarea,
+.studio-shell select {
+  background: #0E1230 !important;
+  color: var(--nsivex-text) !important;
+  border-color: var(--nsivex-border) !important;
+}
+
+.studio-shell input:focus,
+.studio-shell textarea:focus,
+.studio-shell select:focus {
+  border-color: var(--nsivex-lavender) !important;
+  box-shadow: 0 0 0 3px rgba(180,119,245,.12) !important;
+}
+
+/* Primary action buttons */
+.studio-shell button.primary,
+.studio-shell .primary-btn,
+.studio-shell .generate-btn,
+.studio-shell .btn-primary {
+  background: linear-gradient(110deg,
+    #FF8618, #FFAA32) !important;
+  color: #160C20 !important;
+  border-color: transparent !important;
+}
+
+/* Secondary actions */
+.studio-shell button.secondary,
+.studio-shell .secondary-btn {
+  background: rgba(118,37,216,.16) !important;
+  color: var(--nsivex-lavender) !important;
+  border-color: var(--nsivex-border) !important;
+}
+
+/* Highlighted labels and indicators */
+.studio-shell .accent,
+.studio-shell .highlight,
+.studio-shell .active-label {
+  color: var(--nsivex-lavender) !important;
+}
+
+.studio-shell .stat-value {
+  color: var(--nsivex-orange) !important;
+}
+
+/* Sliders and selection */
+.studio-shell input[type="range"] {
+  accent-color: var(--nsivex-orange);
+}
+
+.studio-shell input[type="checkbox"],
+.studio-shell input[type="radio"] {
+  accent-color: var(--nsivex-purple);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: #7625D8 #080B24;
+}
+
+/* Mobile refinements */
+@media (max-width: 700px) {
+  .nsivex-landing {
+    background:
+      radial-gradient(ellipse at 50% 8%,
+        rgba(118,37,216,.2), transparent 45%),
+      #080B24 !important;
+  }
+
+  .nsivex-auth-card,
+  .nsivex-pillar {
+    border-radius: 20px;
+  }
+
+  .topbar {
+    background: #080B24 !important;
+  }
+}
+
