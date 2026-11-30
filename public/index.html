@@ -456,7 +456,7 @@
     }
 
     .control-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .control-group:last-child {
@@ -467,7 +467,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .control-label {
@@ -524,13 +524,19 @@
       gap: 6px;
     }
 
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
     .preset-btn {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      padding: 7px 6px;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      padding: 8px 8px;
+      border-radius: 9px;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -539,7 +545,7 @@
     .preset-btn.active, .preset-btn:hover {
       border-color: var(--accent-primary);
       color: var(--text-primary);
-      background: rgba(139, 92, 246, 0.15);
+      background: rgba(139, 92, 246, 0.16);
     }
 
     .cost-card {
@@ -648,7 +654,6 @@
       color: #fca5a5;
     }
 
-    /* Voice Lab & AI Script Views */
     .voice-lab-view, .script-view {
       display: none;
       width: 100%;
@@ -765,12 +770,91 @@
     }
 
     .field-textarea {
-      min-height: 92px;
+      min-height: 86px;
       resize: vertical;
     }
 
     .field-input:focus, .field-select:focus, .field-textarea:focus {
       border-color: var(--border-focus);
+    }
+
+    /* Sleek Custom Studio Dropdown (avoids native Android browser popups) */
+    .studio-dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .studio-dropdown-trigger {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .studio-dropdown-trigger:hover,
+    .studio-dropdown.open .studio-dropdown-trigger {
+      border-color: var(--border-focus);
+      background: var(--bg-elevated);
+    }
+
+    .studio-dropdown-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      background: #121520;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .studio-dropdown.open .studio-dropdown-menu {
+      display: block;
+    }
+
+    .studio-dropdown-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .studio-dropdown-option:hover {
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--text-primary);
+    }
+
+    .studio-dropdown-option.selected {
+      background: rgba(139, 92, 246, 0.22);
+      color: #ede9fe;
+      font-weight: 600;
     }
 
     .consent-box {
@@ -1114,13 +1198,13 @@
     <section class="script-view" id="scriptWriterView">
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">Generated Multi-Speaker Draft</div>
+          <div class="panel-title">Generated Script Draft</div>
           <button type="button" class="mini-btn primary" id="sendDraftToStudioBtn" style="flex:0 0 auto;">
             Send to Voice Studio
           </button>
         </div>
         <div class="draft-list" id="draftList">
-          <div class="cost-card">Enter a topic or idea on the right and tap <strong>Draft Script</strong> to generate character lines with pacing and emotion tags.</div>
+          <div class="cost-card">Choose <strong>Single Speaker</strong> or <strong>Multi-Speaker</strong> on the right, enter your topic, and tap <strong>Draft Script</strong>.</div>
         </div>
         <div class="status-banner" id="scriptStatusBanner"></div>
       </div>
@@ -1129,36 +1213,40 @@
         <div class="panel-header">
           <div class="panel-title">AI Script Composer</div>
         </div>
+
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Speaker Mode</span></div>
+          <div class="mode-grid" id="speakerModeGrid">
+            <button type="button" class="preset-btn" data-mode="solo">Single Speaker</button>
+            <button type="button" class="preset-btn active" data-mode="multi">Multi-Speaker</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="soloVoiceGroup" style="display:none;">
+          <div class="control-header"><span class="control-label">Solo Speaker Voice</span></div>
+          <div id="soloVoiceDropdownHost"></div>
+        </div>
+
         <div class="control-group">
           <div class="control-header"><span class="control-label">Topic / Story Idea</span></div>
-          <textarea id="scriptPromptInput" class="field-textarea" placeholder="e.g. Two hosts debating how creators in Africa and worldwide can build global media brands..."></textarea>
+          <textarea id="scriptPromptInput" class="field-textarea" placeholder="e.g. How solo creators and studios can launch bold audio stories..."></textarea>
         </div>
+
         <div class="control-group">
           <div class="control-header"><span class="control-label">Format</span></div>
-          <select id="scriptFormatSelect" class="field-select">
-            <option value="podcast">Podcast Dialogue</option>
-            <option value="ad">Promo / Ad Spot</option>
-            <option value="story">Story Narration</option>
-            <option value="sketch">Short Skit / Dialogue</option>
-          </select>
+          <div id="scriptFormatDropdownHost"></div>
         </div>
+
         <div class="control-group">
           <div class="control-header"><span class="control-label">Delivery Tone</span></div>
-          <select id="scriptToneSelect" class="field-select">
-            <option value="conversational">Conversational</option>
-            <option value="energetic">Energetic ([excited])</option>
-            <option value="dramatic">Dramatic ([serious])</option>
-            <option value="intimate">Intimate ([whisper])</option>
-          </select>
+          <div id="scriptToneDropdownHost"></div>
         </div>
+
         <div class="control-group">
-          <div class="control-header"><span class="control-label">Dialogue Lines</span></div>
-          <select id="scriptLinesSelect" class="field-select">
-            <option value="2">2 Lines</option>
-            <option value="4" selected>4 Lines</option>
-            <option value="6">6 Lines</option>
-          </select>
+          <div class="control-header"><span class="control-label">Length</span></div>
+          <div id="scriptLinesDropdownHost"></div>
         </div>
+
         <button type="button" class="generate-btn" id="draftScriptBtn">
           <span>Draft Script</span>
         </button>
@@ -1270,6 +1358,11 @@
 
     let activeFilter = 'all';
     let generatedDraftBlocks = [];
+    let speakerMode = 'multi';
+    let soloVoiceId = 'kwame-deep';
+    let scriptFormat = 'podcast';
+    let scriptTone = 'conversational';
+    let scriptLines = 4;
 
     let blocks = [
       {
@@ -1305,6 +1398,122 @@
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
 
+    function renderStudioDropdown(hostId, options, currentValue, onChange) {
+      const host = document.getElementById(hostId);
+      if (!host) return;
+      const selected = options.find((o) => String(o.value) === String(currentValue)) || options[0];
+
+      host.innerHTML = `
+        <div class="studio-dropdown" data-dd="${hostId}">
+          <button type="button" class="studio-dropdown-trigger">
+            <span>${selected ? selected.label : ''}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="studio-dropdown-menu">
+            ${options.map((opt) => `
+              <button type="button" class="studio-dropdown-option ${String(opt.value) === String(currentValue) ? 'selected' : ''}" data-val="${opt.value}">
+                <span>${opt.label}</span>
+                ${String(opt.value) === String(currentValue) ? '<span style="color:#a78bfa;">●</span>' : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const dd = host.querySelector('.studio-dropdown');
+      const trigger = dd.querySelector('.studio-dropdown-trigger');
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.studio-dropdown.open').forEach((other) => {
+          if (other !== dd) other.classList.remove('open');
+        });
+        dd.classList.toggle('open');
+      });
+
+      dd.querySelectorAll('.studio-dropdown-option').forEach((optBtn) => {
+        optBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dd.classList.remove('open');
+          onChange(optBtn.dataset.val);
+        });
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.studio-dropdown.open').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function syncScriptComposerControls() {
+      document.querySelectorAll('#speakerModeGrid .preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === speakerMode);
+      });
+      document.getElementById('soloVoiceGroup').style.display = speakerMode === 'solo' ? 'block' : 'none';
+
+      renderStudioDropdown(
+        'soloVoiceDropdownHost',
+        voices.map((v) => ({ value: v.id, label: v.name })),
+        soloVoiceId,
+        (val) => {
+          soloVoiceId = val;
+          syncScriptComposerControls();
+        }
+      );
+
+      renderStudioDropdown(
+        'scriptFormatDropdownHost',
+        [
+          { value: 'podcast', label: 'Podcast / Talk' },
+          { value: 'ad', label: 'Promo / Ad Spot' },
+          { value: 'story', label: 'Story Narration' },
+          { value: 'sketch', label: 'Short Skit / Take' }
+        ],
+        scriptFormat,
+        (val) => {
+          scriptFormat = val;
+          syncScriptComposerControls();
+        }
+      );
+
+      renderStudioDropdown(
+        'scriptToneDropdownHost',
+        [
+          { value: 'conversational', label: 'Conversational' },
+          { value: 'energetic', label: 'Energetic ([excited])' },
+          { value: 'dramatic', label: 'Dramatic ([serious])' },
+          { value: 'intimate', label: 'Intimate ([whisper])' }
+        ],
+        scriptTone,
+        (val) => {
+          scriptTone = val;
+          syncScriptComposerControls();
+        }
+      );
+
+      renderStudioDropdown(
+        'scriptLinesDropdownHost',
+        [
+          { value: 2, label: '2 Lines' },
+          { value: 4, label: '4 Lines' },
+          { value: 6, label: '6 Lines' }
+        ],
+        scriptLines,
+        (val) => {
+          scriptLines = Number(val);
+          syncScriptComposerControls();
+        }
+      );
+    }
+
+    document.querySelectorAll('#speakerModeGrid .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        speakerMode = btn.dataset.mode;
+        syncScriptComposerControls();
+      });
+    });
+
     async function loadVoicesFromServer() {
       try {
         const res = await fetch('/api/voices');
@@ -1312,7 +1521,9 @@
         const data = await res.json();
         if (Array.isArray(data.voices) && data.voices.length) {
           voices = data.voices;
+          if (!voices.some((v) => v.id === soloVoiceId)) soloVoiceId = voices[0].id;
           populateBaseVoiceSelect();
+          syncScriptComposerControls();
           renderBlocks();
           renderVoiceLabGrid();
           renderDraftList();
@@ -1407,29 +1618,22 @@
       document.getElementById('estCostStat').textContent = `${totalChars.toLocaleString()} cr`;
     }
 
-    // AI Script Drafting & Transfer
     function renderDraftList() {
       const draftList = document.getElementById('draftList');
       if (!draftList || !generatedDraftBlocks.length) return;
 
-      draftList.innerHTML = generatedDraftBlocks.map((item, idx) => `
-        <div class="draft-item">
-          <div class="draft-item-head">
-            <span class="mono" style="font-size:0.72rem; color:var(--accent-cyan);">LINE #${idx + 1}</span>
-            <select class="speaker-select draft-voice-select" data-draft-idx="${idx}">
-              ${voices.map((v) => `<option value="${v.id}" ${v.id === item.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
-            </select>
+      draftList.innerHTML = generatedDraftBlocks.map((item, idx) => {
+        const voiceObj = voices.find((v) => v.id === item.voice) || voices[0];
+        return `
+          <div class="draft-item">
+            <div class="draft-item-head">
+              <span class="mono" style="font-size:0.72rem; color:var(--accent-cyan);">LINE #${idx + 1} • ${voiceObj.name.split('—')[0].trim()}</span>
+              <span class="mono" style="font-size:0.68rem; color:var(--text-muted);">${speakerMode === 'solo' ? 'SOLO' : 'CAST'}</span>
+            </div>
+            <textarea class="field-textarea draft-text-input" data-draft-idx="${idx}">${item.text}</textarea>
           </div>
-          <textarea class="field-textarea draft-text-input" data-draft-idx="${idx}">${item.text}</textarea>
-        </div>
-      `).join('');
-
-      draftList.querySelectorAll('.draft-voice-select').forEach((sel) => {
-        sel.addEventListener('change', (e) => {
-          const idx = Number(e.target.dataset.draftIdx);
-          if (generatedDraftBlocks[idx]) generatedDraftBlocks[idx].voice = e.target.value;
-        });
-      });
+        `;
+      }).join('');
 
       draftList.querySelectorAll('.draft-text-input').forEach((ta) => {
         ta.addEventListener('input', (e) => {
@@ -1441,9 +1645,6 @@
 
     document.getElementById('draftScriptBtn').addEventListener('click', async () => {
       const prompt = document.getElementById('scriptPromptInput').value.trim();
-      const format = document.getElementById('scriptFormatSelect').value;
-      const tone = document.getElementById('scriptToneSelect').value;
-      const lines = Number(document.getElementById('scriptLinesSelect').value) || 4;
       const banner = document.getElementById('scriptStatusBanner');
 
       if (!prompt) {
@@ -1452,8 +1653,12 @@
         return;
       }
 
-      banner.textContent = 'Drafting multi-speaker script...';
+      banner.textContent = speakerMode === 'solo' ? 'Drafting single-speaker script...' : 'Drafting multi-speaker script...';
       banner.className = 'status-banner info';
+
+      const voiceIds = speakerMode === 'solo'
+        ? [soloVoiceId]
+        : voices.slice(0, 2).map((v) => v.id);
 
       try {
         const res = await fetch('/api/script/generate', {
@@ -1461,10 +1666,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             prompt,
-            format,
-            tone,
-            lines,
-            voiceIds: voices.slice(0, 2).map((v) => v.id)
+            format: scriptFormat,
+            tone: scriptTone,
+            lines: scriptLines,
+            speakerMode,
+            voiceIds
           })
         });
         const data = await res.json();
@@ -1472,7 +1678,7 @@
 
         generatedDraftBlocks = data.blocks || [];
         renderDraftList();
-        banner.textContent = `Drafted ${generatedDraftBlocks.length} dialogue lines. Tap "Send to Voice Studio" to voice them.`;
+        banner.textContent = `Drafted ${generatedDraftBlocks.length} ${speakerMode === 'solo' ? 'single-speaker' : 'multi-speaker'} lines.`;
         banner.className = 'status-banner success';
       } catch (err) {
         banner.textContent = err.message;
@@ -1485,7 +1691,7 @@
       const cleaned = generatedDraftBlocks
         .map((b, i) => ({
           id: `draft_${Date.now()}_${i}`,
-          voice: b.voice,
+          voice: speakerMode === 'solo' ? soloVoiceId : b.voice,
           text: String(b.text || '').trim()
         }))
         .filter((b) => b.text.length > 0);
@@ -1503,7 +1709,6 @@
       showStatus(`Loaded ${blocks.length} lines from AI Script into Voice Studio.`, 'success');
     });
 
-    // Voice Lab
     function renderVoiceLabGrid() {
       const grid = document.getElementById('voiceGrid');
       if (!grid) return;
@@ -1698,9 +1903,9 @@
       document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
     }
 
-    document.querySelectorAll('.preset-btn').forEach((btn) => {
+    document.querySelectorAll('.preset-btn[data-speed]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        clearActivePreset();
+        document.querySelectorAll('.preset-btn[data-speed]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         speed = parseFloat(btn.dataset.speed);
         pitch = parseInt(btn.dataset.pitch, 10);
@@ -1739,6 +1944,7 @@
         renderVoiceLabGrid();
       } else if (tabId === 'script-writer') {
         scriptView.classList.add('active');
+        syncScriptComposerControls();
         renderDraftList();
       } else {
         placeholder.classList.add('active');
@@ -1915,6 +2121,7 @@
     });
 
     populateBaseVoiceSelect();
+    syncScriptComposerControls();
     renderBlocks();
     renderVoiceLabGrid();
     loadVoicesFromServer();

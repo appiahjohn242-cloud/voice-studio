@@ -1,5 +1,4 @@
-// Modular AI Script & Multi-Speaker Screenplay Generator
-// Supports optional external OpenAI-compatible chat endpoint or deterministic studio drafting
+// Modular AI Script & Screenplay Generator (Single-Speaker Solo & Multi-Speaker Cast)
 const { VOICE_ROSTER } = require('../engines');
 
 const TONE_TAGS = {
@@ -9,11 +8,17 @@ const TONE_TAGS = {
   conversational: ''
 };
 
-function pickVoices(requestedVoiceIds, count = 2) {
+function pickVoices(requestedVoiceIds, speakerMode = 'multi', count = 2) {
   const rosterIds = VOICE_ROSTER.map((v) => v.id);
   const chosen = Array.isArray(requestedVoiceIds) && requestedVoiceIds.length
     ? requestedVoiceIds.filter((id) => rosterIds.includes(id))
     : [];
+
+  if (speakerMode === 'solo') {
+    const primaryId = chosen[0] || VOICE_ROSTER[0].id;
+    const primaryVoice = VOICE_ROSTER.find((v) => v.id === primaryId) || VOICE_ROSTER[0];
+    return [primaryVoice];
+  }
 
   if (!chosen.length) {
     return VOICE_ROSTER.slice(0, Math.min(count, VOICE_ROSTER.length));
@@ -22,20 +27,55 @@ function pickVoices(requestedVoiceIds, count = 2) {
   return chosen.map((id) => VOICE_ROSTER.find((v) => v.id === id) || VOICE_ROSTER[0]);
 }
 
-function splitSentences(topic) {
+function splitTopic(topic) {
   const cleaned = String(topic || '').trim().replace(/\s+/g, ' ');
-  if (!cleaned) return ['a bold new creative idea'];
-  return cleaned;
+  return cleaned || 'a bold new creative idea';
 }
 
-function buildLocalScreenplay({ prompt, format = 'podcast', tone = 'conversational', lines = 4, voices }) {
-  const topic = splitSentences(prompt);
+function buildLocalScreenplay({ prompt, format = 'podcast', tone = 'conversational', lines = 4, speakerMode = 'multi', voices }) {
+  const topic = splitTopic(prompt);
   const tag = TONE_TAGS[tone] || '';
   const targetLines = Math.min(10, Math.max(2, Number(lines) || 4));
   const v1 = voices[0];
   const v2 = voices[1] || voices[0];
 
-  const templates = {
+  if (speakerMode === 'solo') {
+    const soloBanks = {
+      podcast: [
+        `${tag ? tag + ' ' : ''}Welcome in. Today we are unpacking ${topic}. [pause 1.0s] Here is what most creators miss at first.`,
+        `When you look closely at ${topic}, consistency and clear voice direction matter more than complicated gear.`,
+        `[serious] Do not wait for perfection before you publish. [pause 1.0s] Ship a sharp take and refine it.`,
+        `[excited] That is how real momentum starts—one clear script and one confident voice at a time.`
+      ],
+      ad: [
+        `${tag ? tag + ' ' : ''}Ready to upgrade how you produce ${topic}? [pause 0.8s] Keep your workflow fast and focused.`,
+        `Shape your pacing, add natural pauses, and export clean studio audio without wasting credits.`,
+        `Try it on your next release and hear the difference immediately.`
+      ],
+      story: [
+        `[whisper] The room went quiet just before ${topic} changed everything.`,
+        `Every detail was in place, waiting for the right moment to unfold.`,
+        `[serious] Some moments ask you to lean in closer. [pause 1.5s] This is one of them.`
+      ],
+      sketch: [
+        `${tag ? tag + ' ' : ''}Note to self: before hitting record on ${topic}, check the mic and own the room.`,
+        `[excited] Energy up, delivery crisp, zero hesitation!`,
+        `[pause 0.8s] Clean take. Let us roll.`
+      ]
+    };
+
+    const bank = soloBanks[format] || soloBanks.podcast;
+    const output = [];
+    for (let i = 0; i < targetLines; i++) {
+      output.push({
+        voice: v1.id,
+        text: bank[i % bank.length]
+      });
+    }
+    return output;
+  }
+
+  const multiTemplates = {
     podcast: [
       { voice: v1.id, text: `${tag ? tag + ' ' : ''}Welcome back to the show. Today we are diving straight into ${topic}. [pause 1.0s] Let us break down why this matters right now.` },
       { voice: v2.id, text: `What stands out most to me about ${topic} is how fast things are shifting for independent creators.` },
@@ -59,7 +99,7 @@ function buildLocalScreenplay({ prompt, format = 'podcast', tone = 'conversation
     ]
   };
 
-  const bank = templates[format] || templates.podcast;
+  const bank = multiTemplates[format] || multiTemplates.podcast;
   const output = [];
   for (let i = 0; i < targetLines; i++) {
     const base = bank[i % bank.length];
@@ -72,21 +112,24 @@ function buildLocalScreenplay({ prompt, format = 'podcast', tone = 'conversation
   return output;
 }
 
-async function generateScript({ prompt, format, tone, lines, voiceIds }) {
+async function generateScript({ prompt, format, tone, lines, speakerMode = 'multi', voiceIds }) {
   const cleanPrompt = String(prompt || '').trim();
   if (!cleanPrompt) {
     throw new Error('Script prompt is required.');
   }
 
-  const voices = pickVoices(voiceIds, 2);
+  const mode = speakerMode === 'solo' ? 'solo' : 'multi';
+  const voices = pickVoices(voiceIds, mode, 2);
 
-  // Optional Stage 2 / LLM hook if configured via environment variables
   const llmEndpoint = process.env.SCRIPT_LLM_ENDPOINT;
   const llmKey = process.env.SCRIPT_LLM_API_KEY || process.env.OPENAI_API_KEY;
   if (llmEndpoint && llmKey) {
     try {
       const voiceListText = VOICE_ROSTER.map((v) => `${v.id} (${v.name})`).join(', ');
-      const sysPrompt = `You write multi-speaker scripts as JSON only: {"blocks":[{"voice":"voice-id","text":"..."}]}. Available voices: ${voiceListText}. Use tags like [excited], [whisper], [serious], [pause 1.0s] naturally when helpful.`;
+      const modeInstruction = mode === 'solo'
+        ? `Use ONLY ONE single speaker voice (${voices[0].id}) across every line.`
+        : `Use multiple voices from: ${voiceListText}.`;
+      const sysPrompt = `You write scripts as JSON only: {"blocks":[{"voice":"voice-id","text":"..."}]}. ${modeInstruction} Use tags like [excited], [whisper], [serious], [pause 1.0s] naturally when helpful.`;
       const res = await fetch(`${llmEndpoint.replace(/\/$/, '')}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -98,7 +141,7 @@ async function generateScript({ prompt, format, tone, lines, voiceIds }) {
           temperature: 0.7,
           messages: [
             { role: 'system', content: sysPrompt },
-            { role: 'user', content: `Format: ${format}. Tone: ${tone}. Target lines: ${lines}. Prompt: ${cleanPrompt}` }
+            { role: 'user', content: `Mode: ${mode}. Format: ${format}. Tone: ${tone}. Target lines: ${lines}. Prompt: ${cleanPrompt}` }
           ]
         })
       });
@@ -112,19 +155,19 @@ async function generateScript({ prompt, format, tone, lines, voiceIds }) {
           if (Array.isArray(parsed.blocks) && parsed.blocks.length > 0) {
             return parsed.blocks
               .map((b) => ({
-                voice: VOICE_ROSTER.some((v) => v.id === b.voice) ? b.voice : voices[0].id,
+                voice: mode === 'solo'
+                  ? voices[0].id
+                  : (VOICE_ROSTER.some((v) => v.id === b.voice) ? b.voice : voices[0].id),
                 text: String(b.text || '').trim()
               }))
               .filter((b) => b.text.length > 0);
           }
         }
       }
-    } catch (_) {
-      // Fall back cleanly to local multi-speaker script builder
-    }
+    } catch (_) {}
   }
 
-  return buildLocalScreenplay({ prompt: cleanPrompt, format, tone, lines, voices });
+  return buildLocalScreenplay({ prompt: cleanPrompt, format, tone, lines, speakerMode: mode, voices });
 }
 
 module.exports = {

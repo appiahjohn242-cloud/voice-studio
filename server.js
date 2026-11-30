@@ -166,8 +166,8 @@ app.get('/api/voices', (req, res) => {
 
 app.post('/api/script/generate', async (req, res) => {
   try {
-    const { prompt, format, tone, lines, voiceIds } = req.body || {};
-    const blocks = await generateScript({ prompt, format, tone, lines, voiceIds });
+    const { prompt, format, tone, lines, speakerMode, voiceIds } = req.body || {};
+    const blocks = await generateScript({ prompt, format, tone, lines, speakerMode, voiceIds });
     res.json({ blocks });
   } catch (err) {
     res.status(400).json({ error: err.message || 'Could not generate script.' });
