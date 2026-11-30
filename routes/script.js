@@ -35,7 +35,7 @@ function splitTopic(topic) {
 function buildLocalScreenplay({ prompt, format = 'podcast', tone = 'conversational', lines = 4, speakerMode = 'multi', voices }) {
   const topic = splitTopic(prompt);
   const tag = TONE_TAGS[tone] || '';
-  const targetLines = Math.min(10, Math.max(2, Number(lines) || 4));
+  const targetLines = Math.min(10, Math.max(1, Number(lines) || 4));
   const v1 = voices[0];
   const v2 = voices[1] || voices[0];
 

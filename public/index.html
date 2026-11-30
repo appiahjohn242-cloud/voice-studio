@@ -240,7 +240,7 @@
     }
 
     .panel {
-      background: var(--bg-surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 44px), var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 16px;
@@ -311,16 +311,16 @@
     }
 
     .dialogue-block {
-      background: var(--bg-input);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.04) 0%, rgba(10, 12, 18, 0.96) 100%);
       border: 1px solid var(--border-subtle);
-      border-radius: 13px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 13px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dialogue-block:focus-within {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
     }
 
     .block-header {
@@ -336,39 +336,27 @@
       align-items: center;
       gap: 8px;
       flex: 1;
+      min-width: 0;
     }
 
     .speaker-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
       font-size: 0.72rem;
       font-weight: 700;
       color: #fff;
       flex-shrink: 0;
-    }
-
-    .speaker-select {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 500;
-      outline: none;
-      cursor: pointer;
-      max-width: 260px;
-      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .block-actions {
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -398,15 +386,23 @@
 
     .block-textarea {
       width: 100%;
-      min-height: 82px;
-      background: transparent;
-      border: none;
+      min-height: 88px;
+      background: rgba(7, 8, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 10px 12px;
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 0.94rem;
-      line-height: 1.55;
+      line-height: 1.58;
       resize: vertical;
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .block-textarea:focus {
+      border-color: rgba(139, 92, 246, 0.45);
+      background: rgba(10, 12, 18, 0.92);
     }
 
     .block-textarea::placeholder {
@@ -417,8 +413,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid rgba(255, 255, 255, 0.04);
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -549,11 +545,12 @@
     }
 
     .cost-card {
-      background: var(--bg-input);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(10, 12, 18, 0.96) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 12px;
       font-size: 0.8rem;
+      color: var(--text-secondary);
     }
 
     .cost-row {
@@ -757,28 +754,36 @@
       color: #ddd6fe;
     }
 
-    .field-input, .field-select, .field-textarea {
+    .field-input, .field-textarea {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(10, 12, 18, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: var(--text-primary);
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-radius: 11px;
+      padding: 11px 13px;
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .field-textarea {
-      min-height: 86px;
+      min-height: 92px;
       resize: vertical;
     }
 
-    .field-input:focus, .field-select:focus, .field-textarea:focus {
+    .field-input:focus, .field-textarea:focus {
       border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+      background: #0b0e16;
     }
 
-    /* Sleek Custom Studio Dropdown (avoids native Android browser popups) */
+    .field-input::placeholder, .field-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Sleek Custom Studio Dropdown across all screens */
     .studio-dropdown {
       position: relative;
       width: 100%;
@@ -786,26 +791,34 @@
 
     .studio-dropdown-trigger {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(10, 12, 18, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: var(--text-primary);
       border-radius: 10px;
       padding: 9px 12px;
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .studio-dropdown-trigger span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .studio-dropdown-trigger:hover,
     .studio-dropdown.open .studio-dropdown-trigger {
       border-color: var(--border-focus);
       background: var(--bg-elevated);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
     }
 
     .studio-dropdown-menu {
@@ -814,13 +827,13 @@
       left: 0;
       right: 0;
       top: calc(100% + 6px);
-      z-index: 60;
-      background: #121520;
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      z-index: 80;
+      background: #11141f;
+      border: 1px solid rgba(139, 92, 246, 0.38);
       border-radius: 12px;
       padding: 5px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
-      max-height: 240px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82);
+      max-height: 250px;
       overflow-y: auto;
     }
 
@@ -843,16 +856,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       transition: background 0.12s ease, color 0.12s ease;
     }
 
     .studio-dropdown-option:hover {
-      background: rgba(139, 92, 246, 0.14);
+      background: rgba(139, 92, 246, 0.15);
       color: var(--text-primary);
     }
 
     .studio-dropdown-option.selected {
-      background: rgba(139, 92, 246, 0.22);
+      background: rgba(139, 92, 246, 0.24);
       color: #ede9fe;
       font-weight: 600;
     }
@@ -878,10 +892,10 @@
     }
 
     .draft-item {
-      background: var(--bg-input);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.04) 0%, rgba(10, 12, 18, 0.96) 100%);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 13px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1204,7 +1218,7 @@
           </button>
         </div>
         <div class="draft-list" id="draftList">
-          <div class="cost-card">Choose <strong>Single Speaker</strong> or <strong>Multi-Speaker</strong> on the right, enter your topic, and tap <strong>Draft Script</strong>.</div>
+          <div class="cost-card">Choose <strong>Single Speaker</strong> or <strong>Multi-Speaker</strong> on the right, enter your topic or paste a script idea, and tap <strong>Draft Script</strong>.</div>
         </div>
         <div class="status-banner" id="scriptStatusBanner"></div>
       </div>
@@ -1229,7 +1243,7 @@
 
         <div class="control-group">
           <div class="control-header"><span class="control-label">Topic / Story Idea</span></div>
-          <textarea id="scriptPromptInput" class="field-textarea" placeholder="e.g. How solo creators and studios can launch bold audio stories..."></textarea>
+          <textarea id="scriptPromptInput" class="field-textarea" placeholder="Type, paste, or describe your script idea here..."></textarea>
         </div>
 
         <div class="control-group">
@@ -1243,7 +1257,7 @@
         </div>
 
         <div class="control-group">
-          <div class="control-header"><span class="control-label">Length</span></div>
+          <div class="control-header"><span class="control-label">Length (Number of Lines)</span></div>
           <div id="scriptLinesDropdownHost"></div>
         </div>
 
@@ -1278,17 +1292,11 @@
         </div>
         <div class="control-group">
           <div class="control-header"><span class="control-label">Accent / Region</span></div>
-          <select id="cloneAccentSelect" class="field-select">
-            <option value="West African (Ghana)">West African (Ghana)</option>
-            <option value="West African (Nigeria)">West African (Nigeria)</option>
-            <option value="Diaspora / Global">Diaspora / Global</option>
-            <option value="American (US)">American (US)</option>
-            <option value="British (UK)">British (UK)</option>
-          </select>
+          <div id="cloneAccentDropdownHost"></div>
         </div>
         <div class="control-group">
           <div class="control-header"><span class="control-label">Fallback / Base Prosody</span></div>
-          <select id="cloneBaseVoiceSelect" class="field-select"></select>
+          <div id="cloneBaseVoiceDropdownHost"></div>
         </div>
         <div class="control-group">
           <div class="control-header"><span class="control-label">Reference Sample (MP3/WAV) — Required</span></div>
@@ -1364,6 +1372,9 @@
     let scriptTone = 'conversational';
     let scriptLines = 4;
 
+    let cloneAccent = 'West African (Ghana)';
+    let cloneBaseVoiceId = 'kwame-deep';
+
     let blocks = [
       {
         id: 'b1',
@@ -1398,16 +1409,13 @@
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
 
-    function renderStudioDropdown(hostId, options, currentValue, onChange) {
-      const host = document.getElementById(hostId);
-      if (!host) return;
+    function buildDropdownHtml(ddId, options, currentValue) {
       const selected = options.find((o) => String(o.value) === String(currentValue)) || options[0];
-
-      host.innerHTML = `
-        <div class="studio-dropdown" data-dd="${hostId}">
+      return `
+        <div class="studio-dropdown" data-dd="${ddId}">
           <button type="button" class="studio-dropdown-trigger">
             <span>${selected ? selected.label : ''}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
           </button>
@@ -1421,25 +1429,34 @@
           </div>
         </div>
       `;
+    }
 
-      const dd = host.querySelector('.studio-dropdown');
-      const trigger = dd.querySelector('.studio-dropdown-trigger');
-
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.querySelectorAll('.studio-dropdown.open').forEach((other) => {
-          if (other !== dd) other.classList.remove('open');
-        });
-        dd.classList.toggle('open');
-      });
-
-      dd.querySelectorAll('.studio-dropdown-option').forEach((optBtn) => {
-        optBtn.addEventListener('click', (e) => {
+    function bindDropdownEvents(container, onChange) {
+      container.querySelectorAll('.studio-dropdown').forEach((dd) => {
+        const trigger = dd.querySelector('.studio-dropdown-trigger');
+        trigger.addEventListener('click', (e) => {
           e.stopPropagation();
-          dd.classList.remove('open');
-          onChange(optBtn.dataset.val);
+          document.querySelectorAll('.studio-dropdown.open').forEach((other) => {
+            if (other !== dd) other.classList.remove('open');
+          });
+          dd.classList.toggle('open');
+        });
+
+        dd.querySelectorAll('.studio-dropdown-option').forEach((optBtn) => {
+          optBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dd.classList.remove('open');
+            onChange(optBtn.dataset.val, dd);
+          });
         });
       });
+    }
+
+    function renderStudioDropdown(hostId, options, currentValue, onChange) {
+      const host = document.getElementById(hostId);
+      if (!host) return;
+      host.innerHTML = buildDropdownHtml(hostId, options, currentValue);
+      bindDropdownEvents(host, (val) => onChange(val));
     }
 
     document.addEventListener('click', () => {
@@ -1495,6 +1512,7 @@
       renderStudioDropdown(
         'scriptLinesDropdownHost',
         [
+          { value: 1, label: '1 Line' },
           { value: 2, label: '2 Lines' },
           { value: 4, label: '4 Lines' },
           { value: 6, label: '6 Lines' }
@@ -1503,6 +1521,39 @@
         (val) => {
           scriptLines = Number(val);
           syncScriptComposerControls();
+        }
+      );
+    }
+
+    function syncVoiceLabDropdowns() {
+      renderStudioDropdown(
+        'cloneAccentDropdownHost',
+        [
+          { value: 'West African (Ghana)', label: 'West African (Ghana)' },
+          { value: 'West African (Nigeria)', label: 'West African (Nigeria)' },
+          { value: 'Diaspora / Global', label: 'Diaspora / Global' },
+          { value: 'American (US)', label: 'American (US)' },
+          { value: 'British (UK)', label: 'British (UK)' }
+        ],
+        cloneAccent,
+        (val) => {
+          cloneAccent = val;
+          syncVoiceLabDropdowns();
+        }
+      );
+
+      const baseVoices = voices.filter((v) => !v.isCloned);
+      if (!baseVoices.some((v) => v.id === cloneBaseVoiceId) && baseVoices.length) {
+        cloneBaseVoiceId = baseVoices[0].id;
+      }
+
+      renderStudioDropdown(
+        'cloneBaseVoiceDropdownHost',
+        baseVoices.map((v) => ({ value: v.id, label: v.name })),
+        cloneBaseVoiceId,
+        (val) => {
+          cloneBaseVoiceId = val;
+          syncVoiceLabDropdowns();
         }
       );
     }
@@ -1522,22 +1573,13 @@
         if (Array.isArray(data.voices) && data.voices.length) {
           voices = data.voices;
           if (!voices.some((v) => v.id === soloVoiceId)) soloVoiceId = voices[0].id;
-          populateBaseVoiceSelect();
           syncScriptComposerControls();
+          syncVoiceLabDropdowns();
           renderBlocks();
           renderVoiceLabGrid();
           renderDraftList();
         }
       } catch (_) {}
-    }
-
-    function populateBaseVoiceSelect() {
-      const sel = document.getElementById('cloneBaseVoiceSelect');
-      if (!sel) return;
-      sel.innerHTML = voices
-        .filter((v) => !v.isCloned)
-        .map((v) => `<option value="${v.id}">${v.name}</option>`)
-        .join('');
     }
 
     function renderBlocks() {
@@ -1550,9 +1592,9 @@
           <div class="block-header">
             <div class="speaker-select-wrap">
               <div class="speaker-avatar" style="background:${voiceObj.color || '#8b5cf6'}">${voiceObj.badge || 'VO'}</div>
-              <select class="speaker-select" data-id="${block.id}" aria-label="Select Voice">
-                ${voices.map((v) => `<option value="${v.id}" ${v.id === block.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
-              </select>
+              <div style="flex:1; max-width:300px; min-width:0;">
+                ${buildDropdownHtml(`block_voice_${block.id}`, voices.map((v) => ({ value: v.id, label: v.name })), block.voice)}
+              </div>
             </div>
             <div class="block-actions">
               <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-right:4px;">#${index + 1}</span>
@@ -1564,22 +1606,17 @@
                 </button>` : ''}
             </div>
           </div>
-          <textarea class="block-textarea" data-text="${block.id}" placeholder="Write dialogue for ${voiceObj.name.split('—')[0].trim()}...">${block.text}</textarea>
+          <textarea class="block-textarea" data-text="${block.id}" placeholder="Write or paste dialogue for ${voiceObj.name.split('—')[0].trim()}...">${block.text}</textarea>
           <div class="block-footer">
             <span>${voiceObj.accent || voiceObj.id}</span>
             <span id="char-${block.id}">${block.text.length} chars</span>
           </div>
         `;
         dialogueList.appendChild(card);
-      });
 
-      dialogueList.querySelectorAll('.speaker-select').forEach((sel) => {
-        sel.addEventListener('change', (e) => {
-          const b = blocks.find((item) => item.id === e.target.dataset.id);
-          if (b) {
-            b.voice = e.target.value;
-            renderBlocks();
-          }
+        bindDropdownEvents(card, (val) => {
+          block.voice = val;
+          renderBlocks();
         });
       });
 
@@ -1678,7 +1715,7 @@
 
         generatedDraftBlocks = data.blocks || [];
         renderDraftList();
-        banner.textContent = `Drafted ${generatedDraftBlocks.length} ${speakerMode === 'solo' ? 'single-speaker' : 'multi-speaker'} lines.`;
+        banner.textContent = `Drafted ${generatedDraftBlocks.length} ${speakerMode === 'solo' ? 'single-speaker' : 'multi-speaker'} ${generatedDraftBlocks.length === 1 ? 'line' : 'lines'}.`;
         banner.className = 'status-banner success';
       } catch (err) {
         banner.textContent = err.message;
@@ -1706,7 +1743,7 @@
       activeBlockId = blocks[0].id;
       renderBlocks();
       switchTab('voice-studio');
-      showStatus(`Loaded ${blocks.length} lines from AI Script into Voice Studio.`, 'success');
+      showStatus(`Loaded ${blocks.length} ${blocks.length === 1 ? 'line' : 'lines'} from AI Script into Voice Studio.`, 'success');
     });
 
     function renderVoiceLabGrid() {
@@ -1805,8 +1842,6 @@
 
     document.getElementById('createCloneBtn').addEventListener('click', async () => {
       const name = document.getElementById('cloneNameInput').value.trim();
-      const accent = document.getElementById('cloneAccentSelect').value;
-      const baseVoiceId = document.getElementById('cloneBaseVoiceSelect').value;
       const consentConfirmed = document.getElementById('cloneConsentCheckbox').checked;
       const fileInput = document.getElementById('cloneSampleFile');
       const cloneBanner = document.getElementById('cloneStatusBanner');
@@ -1834,7 +1869,14 @@
         const res = await fetch('/api/voices/clone', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, accent, baseVoiceId, consentConfirmed, fileName, audioBase64 })
+          body: JSON.stringify({
+            name,
+            accent: cloneAccent,
+            baseVoiceId: cloneBaseVoiceId,
+            consentConfirmed,
+            fileName,
+            audioBase64
+          })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Clone failed');
@@ -1939,8 +1981,10 @@
 
       if (tabId === 'voice-studio') {
         studioView.style.display = 'grid';
+        renderBlocks();
       } else if (tabId === 'voice-lab') {
         labView.classList.add('active');
+        syncVoiceLabDropdowns();
         renderVoiceLabGrid();
       } else if (tabId === 'script-writer') {
         scriptView.classList.add('active');
@@ -2120,8 +2164,8 @@
       audioEl.currentTime = clickRatio * audioEl.duration;
     });
 
-    populateBaseVoiceSelect();
     syncScriptComposerControls();
+    syncVoiceLabDropdowns();
     renderBlocks();
     renderVoiceLabGrid();
     loadVoicesFromServer();
