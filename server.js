@@ -14,14 +14,12 @@ fs.mkdirSync(AUDIO_DIR, { recursive: true });
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(PUBLIC_DIR));
 
-// Stage 1 in-memory studio state (swappable for Supabase / Cloudflare D1 in Stage 4)
 const state = {
   credits: 5000,
   rerollsByScriptHash: new Map(),
   maxFreeRerolls: 2
 };
 
-// Stage 1 voice adapter map (swappable for Chatterbox / Fish Speech / Kokoro in Stage 2)
 const VOICE_MAP = {
   'kwame-deep': 'en-GH-KwameNeural',
   'ama-warm': 'en-GH-AmaNeural',
@@ -38,12 +36,12 @@ function formatRate(speedNum) {
   return `${pct >= 0 ? '+' : ''}${pct}%`;
 }
 
+// Edge TTS / node-edge-tts expects percentage or st/hz format; percentage is widely accepted
 function formatPitch(pitchNum) {
-  const hz = Math.round(clamp(Number(pitchNum) || 0, -10, 10));
-  return `${hz >= 0 ? '+' : ''}${hz}Hz`;
+  const pct = Math.round(clamp(Number(pitchNum) || 0, -10, 10) * 2);
+  return `${pct >= 0 ? '+' : ''}${pct}%`;
 }
 
-// Parse pacing & emotion tags into ordered segments: speech or silence pause
 function parseScriptSegments(rawText, baseSpeed, basePitch) {
   const pauseRegex = /\[pause\s+(\d+(?:\.\d+)?)s?\]/gi;
   const segments = [];
@@ -72,23 +70,20 @@ function buildSpeechSegment(text, baseSpeed, basePitch) {
   let speed = clamp(Number(baseSpeed) || 1.0, 0.75, 1.5);
   let pitch = clamp(Number(basePitch) || 0, -10, 10);
 
-  const hasExcited = /\[excited\]/i.test(text);
-  const hasWhisper = /\[whisper\]/i.test(text);
-  const hasSerious = /\[serious\]/i.test(text);
-
-  if (hasExcited) {
+  if (/\[excited\]/i.test(text)) {
     speed = clamp(speed * 1.12, 0.75, 1.5);
     pitch = clamp(pitch + 3, -10, 10);
-  } else if (hasWhisper) {
+  } else if (/\[whisper\]/i.test(text)) {
     speed = clamp(speed * 0.9, 0.75, 1.5);
     pitch = clamp(pitch - 3, -10, 10);
-  } else if (hasSerious) {
+  } else if (/\[serious\]/i.test(text)) {
     speed = clamp(speed * 0.94, 0.75, 1.5);
     pitch = clamp(pitch - 2, -10, 10);
   }
 
   const cleanText = text
     .replace(/\[(excited|whisper|serious)\]/gi, '')
+    .replace(/[^\p{L}\p{N}\p{P}\p{Zs}]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -100,40 +95,56 @@ function buildSpeechSegment(text, baseSpeed, basePitch) {
   };
 }
 
-// Generate a short MP3 silence frame buffer (~26ms per frame at 128kbps / 48kHz or standard MP3 frame)
 function generateSilenceMp3Buffer(durationSec) {
-  // Standard MPEG1 Layer3 128kbps 44100Hz frame is 417 bytes and lasts ~26.122ms
   const frameDurationSec = 417 / (128000 / 8);
   const frameCount = Math.max(1, Math.round(durationSec / frameDurationSec));
   const frameSize = 417;
   const totalBuf = Buffer.alloc(frameCount * frameSize);
-
-  // MP3 frame header for MPEG-1 Layer III, 128 kbps, 44100 Hz, stereo
   const header = Buffer.from([0xff, 0xfb, 0x90, 0x00]);
   for (let i = 0; i < frameCount; i++) {
-    const offset = i * frameSize;
-    header.copy(totalBuf, offset);
+    header.copy(totalBuf, i * frameSize);
   }
   return totalBuf;
 }
 
+async function runSingleTtsAttempt(text, voice, rate, pitch, outPath) {
+  const options = {
+    voice,
+    lang: voice.startsWith('en-GB') ? 'en-GB' : 'en-US',
+    outputFormat: 'audio-24khz-48kbitrate-mono-mp3'
+  };
+  if (rate && rate !== '+0%') options.rate = rate;
+  if (pitch && pitch !== '+0%') options.pitch = pitch;
+
+  const tts = new EdgeTTS(options);
+  await tts.ttsPromise(text, outPath);
+}
+
 async function synthesizeSpeechToBuffer(text, voiceKey, rate, pitch) {
-  const edgeVoice = VOICE_MAP[voiceKey] || VOICE_MAP['kwame-deep'];
+  const primaryVoice = VOICE_MAP[voiceKey] || VOICE_MAP['kwame-deep'];
   const tempName = `seg_${crypto.randomBytes(6).toString('hex')}.mp3`;
   const tempPath = path.join(AUDIO_DIR, tempName);
 
-  const tts = new EdgeTTS({
-    voice: edgeVoice,
-    lang: edgeVoice.startsWith('en-GB') ? 'en-GB' : 'en-US',
-    outputFormat: 'audio-24khz-48kbitrate-mono-mp3',
-    rate,
-    pitch
-  });
+  const attempts = [
+    { voice: primaryVoice, rate, pitch },
+    { voice: primaryVoice, rate: '+0%', pitch: '+0%' },
+    { voice: 'en-US-AndrewNeural', rate: '+0%', pitch: '+0%' }
+  ];
 
-  await tts.ttsPromise(text, tempPath);
-  const buf = await fs.promises.readFile(tempPath);
-  await fs.promises.unlink(tempPath).catch(() => {});
-  return buf;
+  let lastErr;
+  for (const attempt of attempts) {
+    try {
+      await runSingleTtsAttempt(text, attempt.voice, attempt.rate, attempt.pitch, tempPath);
+      const buf = await fs.promises.readFile(tempPath);
+      await fs.promises.unlink(tempPath).catch(() => {});
+      if (buf.length > 0) return buf;
+    } catch (err) {
+      lastErr = err;
+      await fs.promises.unlink(tempPath).catch(() => {});
+    }
+  }
+
+  throw lastErr || new Error('All TTS attempts failed');
 }
 
 function normalizeBlocks(payload) {
@@ -209,7 +220,6 @@ app.post('/api/generate', async (req, res) => {
     const filePath = path.join(AUDIO_DIR, fileName);
     await fs.promises.writeFile(filePath, masterBuffer);
 
-    // Update rollover credits and free re-roll counter after successful render
     if (isFreeReroll) {
       state.rerollsByScriptHash.set(scriptHash, rerollsUsed + 1);
     } else {
