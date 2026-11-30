@@ -15,7 +15,7 @@ const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
-app.use(express.json({ limit: '15mb' }));
+app.use(express.json({ limit: '35mb' }));
 app.use(express.static(PUBLIC_DIR));
 
 const state = {
