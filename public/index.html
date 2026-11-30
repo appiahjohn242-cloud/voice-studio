@@ -2,80 +2,1425 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaVoice Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NovaVoice AI Studio — Next-Gen Voice & Media Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 600px; margin: 0 auto; background: #1e293b; padding: 24px; border-radius: 16px; }
-    h1 { margin-top: 0; font-size: 1.5rem; color: #38bdf8; }
-    .badge { background: #0284c7; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; display: inline-block; margin-bottom: 16px; }
-    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 0.9rem; }
-    select, textarea, button { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #334155; padding: 12px; font-size: 1rem; }
-    select, textarea { background: #0f172a; color: #fff; }
-    textarea { height: 130px; resize: vertical; }
-    button { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; margin-top: 16px; cursor: pointer; }
-    .status { margin-top: 16px; padding: 12px; border-radius: 10px; background: #0f172a; font-size: 0.9rem; }
-    .player-box { margin-top: 16px; display: none; background: #0f172a; padding: 14px; border-radius: 12px; }
-    audio { width: 100%; margin-bottom: 10px; }
-    .download-btn { display: block; text-align: center; background: #10b981; color: #0f172a; font-weight: bold; padding: 10px; border-radius: 8px; text-decoration: none; }
+    :root {
+      --bg-base: #07080c;
+      --bg-surface: #0e1017;
+      --bg-elevated: #151822;
+      --bg-input: #0a0c12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(139, 92, 246, 0.55);
+      --accent-primary: #8b5cf6;
+      --accent-primary-glow: rgba(139, 92, 246, 0.28);
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-danger: #ef4444;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* App Shell */
+    .studio-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(168px + var(--safe-bottom));
+      background:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.09), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(6, 182, 212, 0.07), transparent 35%),
+        var(--bg-base);
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 8, 12, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px var(--accent-primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      text-transform: uppercase;
+    }
+
+    /* Suite Switcher Tabs */
+    .suite-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .suite-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .suite-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .suite-tab .soon-pill {
+      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    /* Telemetry Pills (Rollover Credits & Re-rolls) */
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+    }
+
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .stat-dot.credits {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .stat-dot.reroll {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+      flex: 1;
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        justify-content: space-between;
+      }
+      .suite-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Expression Tag Toolbar */
+    .tag-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+    }
+
+    .tag-toolbar-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 2px;
+    }
+
+    .tag-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #c4b5fd;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-chip:hover, .tag-chip:active {
+      border-color: var(--accent-primary);
+      background: rgba(139, 92, 246, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Multi-Speaker Dialogue Blocks */
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dialogue-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dialogue-block:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .speaker-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .speaker-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .speaker-select {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      max-width: 240px;
+      width: 100%;
+    }
+
+    .block-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--accent-danger);
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .block-textarea {
+      width: 100%;
+      min-height: 82px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .block-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .block-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .add-block-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px dashed rgba(139, 92, 246, 0.4);
+      background: rgba(139, 92, 246, 0.06);
+      color: #c4b5fd;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .add-block-btn:hover {
+      background: rgba(139, 92, 246, 0.14);
+      border-color: var(--accent-primary);
+    }
+
+    /* Right Column: Acoustic Controls & Generation */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .control-readout {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.12);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Custom Hardware Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      outline: none;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a78bfa, var(--accent-primary));
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px var(--accent-primary-glow);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* Preset Pills */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    /* Cost & Fairness Breakdown */
+    .cost-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .cost-row:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Primary Generate Button */
+    .generate-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.42);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .generate-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.55);
+    }
+
+    .generate-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .generate-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Status Toast */
+    .status-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-banner.info {
+      display: flex;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+    }
+
+    .status-banner.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .status-banner.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    /* Bottom Docked Hardware Audio Deck */
+    .audio-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(10, 12, 18, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .dock-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-primary);
+      color: var(--bg-base);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .play-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .play-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+      background: #fff;
+    }
+
+    .waveform-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+    }
+
+    .track-title {
+      color: var(--text-primary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-time {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      height: 38px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #waveformCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .download-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .download-btn.disabled {
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .download-btn:hover:not(.disabled) {
+      background: var(--accent-emerald);
+      color: #042f2e;
+    }
+
+    /* Coming Soon Suite Overlay View */
+    .suite-placeholder {
+      display: none;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 28px 20px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+    }
+
+    .suite-placeholder.active {
+      display: block;
+    }
+
+    .suite-placeholder h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .suite-placeholder p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>NovaVoice AI Studio</h1>
-    <div class="badge" id="creditDisplay">Rollover Credits: 5,000 | Free Re-rolls: 2</div>
+  <div class="studio-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              NovaVoice <span class="brand-badge">Studio</span>
+            </div>
+          </div>
+        </div>
 
-    <label for="voice">Choose Voice Actor</label>
-    <select id="voice">
-      <option value="kwame-deep">Kwame — Deep Narrator (West African)</option>
-      <option value="ama-warm">Ama — Warm Storytelling (West African)</option>
-      <option value="marcus-us">Marcus — Energetic Creator (US)</option>
-      <option value="claire-uk">Claire — Calm Audiobook (UK)</option>
-    </select>
+        <!-- Unified Creative Suite Switcher -->
+        <nav class="suite-tabs" aria-label="Creative Suite Modules">
+          <button class="suite-tab active" data-tab="voice-studio">Voice Studio</button>
+          <button class="suite-tab" data-tab="voice-lab">Voice Lab <span class="soon-pill">P2</span></button>
+          <button class="suite-tab" data-tab="script-writer">AI Script <span class="soon-pill">P6</span></button>
+          <button class="suite-tab" data-tab="video-studio">AI Video <span class="soon-pill">P6</span></button>
+        </nav>
 
-    <label for="script">Your Script</label>
-    <textarea id="script" placeholder="Type your script here...">My name is Nsiah and I'm from Ghana.</textarea>
+        <!-- Rollover Credits & Re-roll Shield -->
+        <div class="telemetry-bar">
+          <div class="stat-pill" title="Non-expiring rollover credits">
+            <span class="stat-dot credits"></span>
+            <span class="stat-label">Rollover:</span>
+            <span class="stat-value" id="creditCount">5,000</span>
+          </div>
+          <div class="stat-pill" title="Free regenerations on identical script">
+            <span class="stat-dot reroll"></span>
+            <span class="stat-label">Re-rolls:</span>
+            <span class="stat-value" id="rerollCount">2/2</span>
+          </div>
+        </div>
+      </div>
+    </header>
 
-    <button onclick="generateVoice()">Generate Speech</button>
-    <div class="status" id="statusBox">Ready. Tap Generate Speech to create an MP3.</div>
+    <!-- Primary Voice Studio Workspace -->
+    <main class="workspace" id="voiceStudioView">
+      <!-- Left: Multi-Speaker Screenplay Editor -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Multi-Speaker Screenplay Editor
+          </div>
+          <button type="button" class="icon-btn" id="clearScriptBtn" title="Reset Script" style="width:auto; padding:0 8px; font-size:0.74rem;">
+            Reset
+          </button>
+        </div>
 
-    <div class="player-box" id="playerBox">
-      <audio id="audioPlayer" controls></audio>
-      <a id="downloadLink" class="download-btn" download="novavoice.mp3">Download MP3</a>
-    </div>
+        <!-- One-Tap Performance & Pacing Tags -->
+        <div class="tag-toolbar">
+          <span class="tag-toolbar-label">Insert Tag:</span>
+          <button type="button" class="tag-chip" data-tag="[excited]">[excited]</button>
+          <button type="button" class="tag-chip" data-tag="[whisper]">[whisper]</button>
+          <button type="button" class="tag-chip" data-tag="[serious]">[serious]</button>
+          <button type="button" class="tag-chip" data-tag="[pause 1.0s]">[pause 1.0s]</button>
+          <button type="button" class="tag-chip" data-tag="[pause 2.0s]">[pause 2.0s]</button>
+        </div>
+
+        <!-- Dynamic Dialogue Blocks -->
+        <div class="dialogue-list" id="dialogueList"></div>
+
+        <button type="button" class="add-block-btn" id="addSpeakerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Character Dialogue Line
+        </button>
+      </section>
+
+      <!-- Right: Acoustic Mastering & Render Engine -->
+      <aside class="sidebar-stack">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+              Acoustic Mastering
+            </div>
+          </div>
+
+          <!-- Speed Control -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Speaking Pace (Speed)</span>
+              <span class="control-readout" id="speedReadout">1.00x</span>
+            </div>
+            <input type="range" class="studio-slider" id="speedSlider" min="0.75" max="1.50" step="0.05" value="1.00" />
+            <div class="slider-ticks">
+              <span>0.75x Slow</span>
+              <span>1.00x</span>
+              <span>1.50x Fast</span>
+            </div>
+          </div>
+
+          <!-- Pitch Control -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Vocal Timbre (Pitch)</span>
+              <span class="control-readout" id="pitchReadout">0 Hz</span>
+            </div>
+            <input type="range" class="studio-slider" id="pitchSlider" min="-10" max="10" step="1" value="0" />
+            <div class="slider-ticks">
+              <span>-10Hz Deep</span>
+              <span>0Hz</span>
+              <span>+10Hz Bright</span>
+            </div>
+          </div>
+
+          <!-- Quick Acoustic Presets -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Studio Presets</span>
+            </div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn active" data-speed="1.00" data-pitch="0">Natural</button>
+              <button type="button" class="preset-btn" data-speed="0.90" data-pitch="-4">Cinema</button>
+              <button type="button" class="preset-btn" data-speed="1.15" data-pitch="2">Shorts / Viral</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fair Credit Estimator & Render Trigger -->
+        <div class="panel">
+          <div class="cost-card" style="margin-bottom: 14px;">
+            <div class="cost-row">
+              <span>Dialogue Lines</span>
+              <span class="mono" id="lineCountStat">1</span>
+            </div>
+            <div class="cost-row">
+              <span>Total Characters</span>
+              <span class="mono" id="charCountStat">0</span>
+            </div>
+            <div class="cost-row">
+              <span>Est. Credit Cost</span>
+              <span class="mono" style="color: var(--accent-emerald);" id="estCostStat">0 cr</span>
+            </div>
+          </div>
+
+          <button type="button" class="generate-btn" id="generateBtn">
+            <span class="spinner"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            <span id="generateBtnText">Render Master Audio</span>
+          </button>
+
+          <div class="status-banner" id="statusBanner"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modular Suite Roadmap Preview for Upcoming Tabs -->
+    <section class="suite-placeholder" id="suitePlaceholder">
+      <h2 id="placeholderTitle">Module Architecture Ready</h2>
+      <p id="placeholderDesc">This workspace is pre-wired in our modular frontend shell and will unlock in upcoming phases.</p>
+      <button type="button" class="generate-btn" style="max-width: 240px; margin: 0 auto;" onclick="switchTab('voice-studio')">
+        Return to Voice Studio
+      </button>
+    </section>
+
+    <!-- Docked Hardware Audio Player & Waveform Deck -->
+    <footer class="audio-dock">
+      <div class="dock-inner">
+        <button type="button" class="play-btn" id="playPauseBtn" disabled aria-label="Play or Pause">
+          <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+
+        <div class="waveform-zone">
+          <div class="track-meta">
+            <span class="track-title" id="trackTitle">Ready — Render a script to preview studio master</span>
+            <span class="track-time" id="trackTime">00:00 / 00:00</span>
+          </div>
+          <div class="canvas-wrap" id="waveformContainer">
+            <canvas id="waveformCanvas"></canvas>
+          </div>
+        </div>
+
+        <a href="#" download="novavoice-master.mp3" class="download-btn disabled" id="downloadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>MP3</span>
+        </a>
+      </div>
+      <audio id="audioElement" crossorigin="anonymous" preload="metadata"></audio>
+    </footer>
   </div>
 
   <script>
-    async function generateVoice() {
-      const text = document.getElementById('script').value;
-      const voice = document.getElementById('voice').value;
-      const statusBox = document.getElementById('statusBox');
-      const playerBox = document.getElementById('playerBox');
+    // Voice Roster (Matches server.js starter voices + ready for Phase 2 expansion)
+    const VOICES = [
+      { id: 'kwame-deep', name: 'Kwame — Deep West African Baritone', badge: 'KW', color: '#8b5cf6' },
+      { id: 'ama-warm', name: 'Ama — Warm West African Narrator', badge: 'AM', color: '#06b6d4' },
+      { id: 'marcus-us', name: 'Marcus — Crisp American Studio', badge: 'MC', color: '#10b981' },
+      { id: 'claire-uk', name: 'Claire — Refined British Editorial', badge: 'CL', color: '#f59e0b' }
+    ];
 
-      statusBox.textContent = 'Generating real neural audio...';
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, voice })
+    // Application State
+    let blocks = [
+      {
+        id: crypto.randomUUID ? crypto.randomUUID() : 'b1',
+        voice: 'kwame-deep',
+        text: 'Welcome to NovaVoice AI Studio. [pause 1.0s] Where global creators direct multi-speaker stories with studio precision.'
+      },
+      {
+        id: crypto.randomUUID ? crypto.randomUUID() : 'b2',
+        voice: 'ama-warm',
+        text: '[excited] And the best part? Your rollover credits never expire, and every take comes with two free re-rolls.'
+      }
+    ];
+    let activeBlockId = blocks[0].id;
+    let speed = 1.00;
+    let pitch = 0;
+
+    // DOM References
+    const dialogueList = document.getElementById('dialogueList');
+    const speedSlider = document.getElementById('speedSlider');
+    const pitchSlider = document.getElementById('pitchSlider');
+    const speedReadout = document.getElementById('speedReadout');
+    const pitchReadout = document.getElementById('pitchReadout');
+    const generateBtn = document.getElementById('generateBtn');
+    const generateBtnText = document.getElementById('generateBtnText');
+    const statusBanner = document.getElementById('statusBanner');
+    const audioEl = document.getElementById('audioElement');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackTime = document.getElementById('trackTime');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const canvas = document.getElementById('waveformCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Render Multi-Speaker Blocks
+    function renderBlocks() {
+      dialogueList.innerHTML = '';
+      blocks.forEach((block, index) => {
+        const voiceObj = VOICES.find(v => v.id === block.voice) || VOICES[0];
+        const card = document.createElement('div');
+        card.className = 'dialogue-block';
+        card.innerHTML = `
+          <div class="block-header">
+            <div class="speaker-select-wrap">
+              <div class="speaker-avatar" style="background:${voiceObj.color}">${voiceObj.badge}</div>
+              <select class="speaker-select" data-id="${block.id}" aria-label="Select Voice">
+                ${VOICES.map(v => `<option value="${v.id}" ${v.id === block.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
+              </select>
+            </div>
+            <div class="block-actions">
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-right:4px;">#${index + 1}</span>
+              ${blocks.length > 1 ? `
+                <button type="button" class="icon-btn danger" data-remove="${block.id}" title="Remove Line">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>` : ''}
+            </div>
+          </div>
+          <textarea class="block-textarea" data-text="${block.id}" placeholder="Write dialogue for ${voiceObj.name.split('—')[0].trim()}...">${block.text}</textarea>
+          <div class="block-footer">
+            <span>${voiceObj.id}</span>
+            <span id="char-${block.id}">${block.text.length} chars</span>
+          </div>
+        `;
+        dialogueList.appendChild(card);
       });
-      const data = await res.json();
 
-      if (!res.ok) {
-        statusBox.textContent = 'Error: ' + data.error;
+      // Bind Block Events
+      dialogueList.querySelectorAll('.speaker-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const b = blocks.find(item => item.id === e.target.dataset.id);
+          if (b) {
+            b.voice = e.target.value;
+            renderBlocks();
+          }
+        });
+      });
+
+      dialogueList.querySelectorAll('.block-textarea').forEach(ta => {
+        ta.addEventListener('focus', (e) => {
+          activeBlockId = e.target.dataset.text;
+        });
+        ta.addEventListener('input', (e) => {
+          const b = blocks.find(item => item.id === e.target.dataset.text);
+          if (b) {
+            b.text = e.target.value;
+            const counter = document.getElementById(`char-${b.id}`);
+            if (counter) counter.textContent = `${b.text.length} chars`;
+            updateStats();
+          }
+        });
+      });
+
+      dialogueList.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.remove;
+          blocks = blocks.filter(item => item.id !== id);
+          if (activeBlockId === id && blocks.length) activeBlockId = blocks[0].id;
+          renderBlocks();
+          updateStats();
+        });
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const totalChars = blocks.reduce((sum, b) => sum + b.text.trim().length, 0);
+      document.getElementById('lineCountStat').textContent = blocks.length;
+      document.getElementById('charCountStat').textContent = totalChars.toLocaleString();
+      document.getElementById('estCostStat').textContent = `${totalChars.toLocaleString()} cr`;
+    }
+
+    // Insert Expression Tag at Cursor
+    document.querySelectorAll('.tag-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const tag = chip.dataset.tag;
+        const targetTa = dialogueList.querySelector(`textarea[data-text="${activeBlockId}"]`) || dialogueList.querySelector('textarea');
+        if (!targetTa) return;
+        const start = targetTa.selectionStart ?? targetTa.value.length;
+        const end = targetTa.selectionEnd ?? targetTa.value.length;
+        const before = targetTa.value.substring(0, start);
+        const after = targetTa.value.substring(end);
+        const spacerBefore = before.length && !before.endsWith(' ') ? ' ' : '';
+        const spacerAfter = after.length && !after.startsWith(' ') ? ' ' : '';
+        targetTa.value = `${before}${spacerBefore}${tag}${spacerAfter}${after}`;
+        targetTa.focus();
+        targetTa.dispatchEvent(new Event('input'));
+      });
+    });
+
+    // Add Dialogue Block
+    document.getElementById('addSpeakerBtn').addEventListener('click', () => {
+      const nextVoice = VOICES[blocks.length % VOICES.length].id;
+      const newBlock = {
+        id: crypto.randomUUID ? crypto.randomUUID() : `b_${Date.now()}`,
+        voice: nextVoice,
+        text: ''
+      };
+      blocks.push(newBlock);
+      activeBlockId = newBlock.id;
+      renderBlocks();
+      const newTa = dialogueList.querySelector(`textarea[data-text="${newBlock.id}"]`);
+      if (newTa) newTa.focus();
+    });
+
+    // Reset Script
+    document.getElementById('clearScriptBtn').addEventListener('click', () => {
+      blocks = [{ id: `b_${Date.now()}`, voice: 'kwame-deep', text: '' }];
+      activeBlockId = blocks[0].id;
+      renderBlocks();
+    });
+
+    // Sliders & Presets
+    speedSlider.addEventListener('input', (e) => {
+      speed = parseFloat(e.target.value);
+      speedReadout.textContent = `${speed.toFixed(2)}x`;
+      clearActivePreset();
+    });
+
+    pitchSlider.addEventListener('input', (e) => {
+      pitch = parseInt(e.target.value, 10);
+      pitchReadout.textContent = `${pitch > 0 ? '+' : ''}${pitch} Hz`;
+      clearActivePreset();
+    });
+
+    function clearActivePreset() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearActivePreset();
+        btn.classList.add('active');
+        speed = parseFloat(btn.dataset.speed);
+        pitch = parseInt(btn.dataset.pitch, 10);
+        speedSlider.value = speed;
+        pitchSlider.value = pitch;
+        speedReadout.textContent = `${speed.toFixed(2)}x`;
+        pitchReadout.textContent = `${pitch > 0 ? '+' : ''}${pitch} Hz`;
+      });
+    });
+
+    // Suite Tab Switcher
+    const TAB_META = {
+      'voice-lab': {
+        title: 'Voice Lab & Creator Marketplace (Phase 2)',
+        desc: 'Instant voice cloning from 15-second samples, West African & global accent curation, and creator royalty splits.'
+      },
+      'script-writer': {
+        title: 'NovaScript AI Story & Dialogue Engine (Phase 6)',
+        desc: 'Generate multi-character screenplays with automatic emotion tags and send directly into the Voice Studio.'
+      },
+      'video-studio': {
+        title: 'NovaFrame AI Video & Dubbing Suite (Phase 6)',
+        desc: 'Turn your rendered multi-speaker master tracks into lip-synced video scenes and global dubs.'
+      }
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.suite-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tabId);
+      });
+      const studioView = document.getElementById('voiceStudioView');
+      const placeholder = document.getElementById('suitePlaceholder');
+      if (tabId === 'voice-studio') {
+        studioView.style.display = 'grid';
+        placeholder.classList.remove('active');
+      } else {
+        studioView.style.display = 'none';
+        placeholder.classList.add('active');
+        document.getElementById('placeholderTitle').textContent = TAB_META[tabId].title;
+        document.getElementById('placeholderDesc').textContent = TAB_META[tabId].desc;
+      }
+    }
+
+    document.querySelectorAll('.suite-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    function showStatus(msg, type = 'info') {
+      statusBanner.textContent = msg;
+      statusBanner.className = `status-banner ${type}`;
+    }
+
+    // Generate Speech Handler
+    generateBtn.addEventListener('click', async () => {
+      const validBlocks = blocks
+        .map(b => ({ voice: b.voice, text: b.text.trim() }))
+        .filter(b => b.text.length > 0);
+
+      if (!validBlocks.length) {
+        showStatus('Enter at least one line of dialogue before rendering.', 'error');
         return;
       }
 
-      document.getElementById('creditDisplay').textContent =
-        `Rollover Credits: ${data.creditsRemaining.toLocaleString()} | Free Re-rolls: ${data.freeRerollsLeft}`;
-      statusBox.textContent = (data.wasFreeReroll ? '[FREE RE-ROLL USED!] ' : '') + data.message;
+      generateBtn.disabled = true;
+      generateBtn.classList.add('loading');
+      generateBtnText.textContent = 'Synthesizing Studio Master...';
+      showStatus('Rendering multi-speaker neural audio...', 'info');
 
-      const audioPlayer = document.getElementById('audioPlayer');
-      const downloadLink = document.getElementById('downloadLink');
-      audioPlayer.src = data.audioUrl;
-      downloadLink.href = data.audioUrl;
-      playerBox.style.display = 'block';
-      audioPlayer.play();
+      // Backward-compatible payload for current server.js + structured payload for upgraded server.js
+      const combinedText = validBlocks.map(b => b.text).join(' ');
+      const primaryVoice = validBlocks[0].voice;
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: combinedText,
+            voice: primaryVoice,
+            blocks: validBlocks,
+            speed,
+            pitch
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Synthesis failed');
+
+        if (typeof data.credits !== 'undefined') {
+          document.getElementById('creditCount').textContent = Number(data.credits).toLocaleString();
+        }
+        if (typeof data.freeRerollsLeft !== 'undefined') {
+          document.getElementById('rerollCount').textContent = `${data.freeRerollsLeft}/2`;
+        }
+
+        // Load into Studio Audio Deck
+        audioEl.src = data.audioUrl;
+        audioEl.playbackRate = speed;
+        playPauseBtn.disabled = false;
+        downloadBtn.href = data.audioUrl;
+        downloadBtn.classList.remove('disabled');
+        trackTitle.textContent = `NovaVoice Master (${validBlocks.length} ${validBlocks.length === 1 ? 'line' : 'lines'} • ${speed.toFixed(2)}x)`;
+
+        initAudioVisualizer();
+        await audioEl.play();
+        showStatus(data.message || 'Master track rendered successfully.', 'success');
+      } catch (err) {
+        showStatus(err.message || 'Error connecting to NovaVoice engine.', 'error');
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.classList.remove('loading');
+        generateBtnText.textContent = 'Render Master Audio';
+      }
+    });
+
+    // Web Audio API Real-Time Waveform Visualizer & Deck Controls
+    let audioCtx, analyser, sourceNode, dataArray;
+    let isVisualizerInit = false;
+
+    function initAudioVisualizer() {
+      if (isVisualizerInit) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        sourceNode = audioCtx.createMediaElementSource(audioEl);
+        sourceNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+        isVisualizerInit = true;
+      } catch (e) {
+        console.warn('Visualizer fallback active:', e);
+      }
     }
+
+    function drawWaveform() {
+      requestAnimationFrame(drawWaveform);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const barCount = 56;
+      const gap = 3 * dpr;
+      const barWidth = Math.max(2, (canvas.width - gap * (barCount - 1)) / barCount);
+      const progress = audioEl.duration ? audioEl.currentTime / audioEl.duration : 0;
+
+      if (isVisualizerInit && !audioEl.paused) {
+        analyser.getByteFrequencyData(dataArray);
+      }
+
+      for (let i = 0; i < barCount; i++) {
+        let amp = 0.16;
+        if (isVisualizerInit && !audioEl.paused && dataArray) {
+          const val = dataArray[i % dataArray.length] / 255;
+          amp = Math.max(0.14, val * 0.9);
+        } else {
+          // Idle studio resting wave
+          amp = 0.14 + Math.abs(Math.sin(i * 0.35)) * 0.22;
+        }
+
+        const barHeight = amp * canvas.height;
+        const x = i * (barWidth + gap);
+        const y = (canvas.height - barHeight) / 2;
+        const barRatio = i / barCount;
+
+        ctx.fillStyle = barRatio <= progress ? '#8b5cf6' : 'rgba(148, 163, 184, 0.25)';
+        ctx.beginPath();
+        ctx.roundRect(x, y, barWidth, barHeight, 2 * dpr);
+        ctx.fill();
+      }
+    }
+    drawWaveform();
+
+    playPauseBtn.addEventListener('click', () => {
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioEl.paused) {
+        audioEl.play();
+      } else {
+        audioEl.pause();
+      }
+    });
+
+    audioEl.addEventListener('play', () => {
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+    });
+
+    audioEl.addEventListener('pause', () => {
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+    });
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      trackTime.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+    });
+
+    document.getElementById('waveformContainer').addEventListener('click', (e) => {
+      if (!audioEl.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickRatio = (e.clientX - rect.left) / rect.width;
+      audioEl.currentTime = clickRatio * audioEl.duration;
+    });
+
+    // Boot
+    renderBlocks();
   </script>
 </body>
 </html>
