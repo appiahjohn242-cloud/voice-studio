@@ -1279,71 +1279,262 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/nsivex-premium.css?v=5">
+  <link rel="stylesheet" href="/nsivex-premium.css?v=6">
 </head>
 <body>
 
-  <section class="nsivex-landing" id="nsivexLandingView" aria-label="NSIVEX Studio Welcome">
-    <div class="nsivex-shell">
-      <div class="nsivex-hero">
-        <div class="nsivex-orb">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="nsivexGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#BB5CF6"/>
-                <stop offset="100%" stop-color="#35D6EB"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(-24 32 32)" stroke="url(#nsivexGrad)" stroke-width="3.2"/>
-            <path d="M19 46V18L45 46V18" stroke="#F5F7FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M35 35L45 46V18" stroke="url(#nsivexGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+  
+<section class="nsivex-landing" id="nsivexLandingView">
+
+  <nav class="nx-nav">
+    <a class="nx-brand" href="#" aria-label="NSIVEX home">
+      <span class="nx-brand-symbol">N</span>
+      <span>NSIVEX<span class="nx-brand-x">.</span></span>
+    </a>
+
+    <div class="nx-nav-links">
+      <a href="#nx-about">About</a>
+      <a href="#nx-suite">Creative Suite</a>
+      <a href="#nx-creators">For Creators</a>
+    </div>
+
+    <a href="#nx-access" class="nx-nav-cta">Enter Studio <span>↗</span></a>
+  </nav>
+
+  <div class="nx-page">
+
+    <section class="nx-hero-section">
+      <div class="nx-hero-copy">
+
+        <div class="nx-eyebrow">
+          <span class="nx-live-dot"></span>
+          THE AI CREATIVE ECOSYSTEM
         </div>
-        <div class="nsivex-wordmark">NSIVE<span>X</span></div>
-        <div class="nsivex-tagline">Create Beyond Limits</div>
-        <p class="nsivex-sub">
-          Multi-speaker AI voice synthesis, voice cloning, vocal &amp; music isolation, AI scripting, and motion tools in one studio.
+
+        <h1>
+          Your imagination.
+          <span>Powered by AI.</span>
+        </h1>
+
+        <p class="nx-hero-description">
+          From expressive AI voices and intelligent audio tools to
+          script creation and video workflows, NSIVEX Studio brings
+          your creative process together in one powerful workspace.
+        </p>
+
+        <div class="nx-hero-actions" id="nx-access">
+
+          <button type="button" class="nsivex-primary-cta" id="nsivexEnterStudioBtn">
+            Explore the Studio <span>→</span>
+          </button>
+
+          <button type="button" class="nsivex-google-btn" id="nsivexGoogleLoginBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+        </div>
+
+        <div id="nsivexAuthNotice" style="display:none;"></div>
+
+        <div class="nx-hero-note">
+          <span>✦</span> One workspace. Multiple creative possibilities.
+        </div>
+      </div>
+
+      <div class="nx-preview">
+        <div class="nx-preview-glow"></div>
+
+        <div class="nx-preview-window">
+          <div class="nx-window-top">
+            <div class="nx-window-brand">
+              <span class="nx-mini-mark">N</span>
+              NSIVEX STUDIO
+            </div>
+            <span class="nx-window-status">CREATIVE WORKSPACE</span>
+          </div>
+
+          <div class="nx-preview-heading">
+            <span>YOUR CREATIVE SPACE</span>
+            <h3>Make something remarkable.</h3>
+            <p>Everything starts with an idea.</p>
+          </div>
+
+          <div class="nx-preview-grid">
+            <div class="nx-preview-tile nx-tile-purple">
+              <span class="nx-tile-icon">♫</span>
+              <strong>Voice Studio</strong>
+              <small>AI voice generation</small>
+              <span class="nx-tile-arrow">↗</span>
+            </div>
+
+            <div class="nx-preview-tile nx-tile-orange">
+              <span class="nx-tile-icon">◈</span>
+              <strong>Voice Lab</strong>
+              <small>Advanced audio tools</small>
+              <span class="nx-tile-arrow">↗</span>
+            </div>
+
+            <div class="nx-preview-tile nx-tile-orange">
+              <span class="nx-tile-icon">✎</span>
+              <strong>AI Script</strong>
+              <small>Ideas into stories</small>
+              <span class="nx-tile-arrow">↗</span>
+            </div>
+
+            <div class="nx-preview-tile nx-tile-purple">
+              <span class="nx-tile-icon">▶</span>
+              <strong>AI Motion</strong>
+              <small>Video creation workflows</small>
+              <span class="nx-tile-arrow">↗</span>
+            </div>
+          </div>
+
+          <div class="nx-preview-footer">
+            <span class="nx-footer-pulse"></span>
+            A new way to bring ideas to life
+          </div>
+        </div>
+
+        <div class="nx-float-label">
+          <span>✦</span> CREATE WITHOUT LIMITS
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-about-section" id="nx-about">
+      <div class="nx-section-kicker">INTRODUCING NSIVEX</div>
+
+      <div class="nx-about-grid">
+        <h2>More than tools.<br/><span>A creative ecosystem.</span></h2>
+
+        <p>
+          NSIVEX Studio is an AI-powered creative platform designed
+          to bring different stages of digital content production
+          into one connected environment. It helps creators explore
+          voice generation, audio processing, script development
+          and emerging video-production tools without constantly
+          switching between separate applications.
         </p>
       </div>
 
-      <div class="nsivex-auth-card">
-        <button type="button" class="nsivex-google-btn" id="nsivexGoogleLoginBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
-            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
+      <div class="nx-about-line">
+        <span>IDEAS</span><span>CREATION</span><span>EXPRESSION</span><span>NSIVEX</span>
+      </div>
+    </section>
 
-        <button type="button" class="nsivex-primary-cta" id="nsivexEnterStudioBtn">
-          Launch NSIVEX Studio →
-        </button>
-
-        <div id="nsivexAuthNotice" style="display:none; font-size:0.76rem; color:#35d6eb; text-align:center; padding-top:2px;"></div>
+    <section class="nx-suite-section" id="nx-suite">
+      <div class="nx-section-heading">
+        <div>
+          <div class="nx-section-kicker">THE CREATIVE SUITE</div>
+          <h2>One ecosystem.<br/><span>Different ways to create.</span></h2>
+        </div>
+        <p>
+          Purposeful creative tools designed to help turn your ideas
+          into engaging digital experiences.
+        </p>
       </div>
 
-      <div class="nsivex-pillars">
-        <div class="nsivex-pillar">
-          <div class="nsivex-pillar-title">NSIVEX <span>VOICE</span></div>
-          <div class="nsivex-pillar-desc">Multi-speaker narration, pronunciation rules &amp; SRT export.</div>
-        </div>
-        <div class="nsivex-pillar">
-          <div class="nsivex-pillar-title">STEM &amp; <span>CLONE LAB</span></div>
-          <div class="nsivex-pillar-desc">Extract clean vocals from video/audio &amp; clone voices fast.</div>
-        </div>
-        <div class="nsivex-pillar">
-          <div class="nsivex-pillar-title">NSIVEX <span>SCRIPT</span></div>
-          <div class="nsivex-pillar-desc">Generate multi-voice podcasts, ads &amp; stories in one tap.</div>
-        </div>
-        <div class="nsivex-pillar">
-          <div class="nsivex-pillar-title">NSIVEX <span>MOTION</span></div>
-          <div class="nsivex-pillar-desc">AI video &amp; lip-sync production pipeline built for creators.</div>
-        </div>
+      <div class="nx-suite-grid">
+
+        <article class="nx-suite-card nx-suite-voice">
+          <div class="nx-card-top">
+            <span>01 / VOICE</span><span class="nx-card-icon">♫</span>
+          </div>
+          <h3>Voice Studio</h3>
+          <p>
+            Create expressive AI narration, multi-speaker dialogue
+            and voiceovers with tools for pronunciation, delivery
+            and subtitle export.
+          </p>
+          <div class="nx-card-bottom">AI VOICE GENERATION <span>↗</span></div>
+        </article>
+
+        <article class="nx-suite-card nx-suite-lab">
+          <div class="nx-card-top">
+            <span>02 / AUDIO</span><span class="nx-card-icon">◈</span>
+          </div>
+          <h3>Voice Lab</h3>
+          <p>
+            Explore voice tools, voice cloning and audio isolation
+            workflows designed for more control over your sound.
+          </p>
+          <div class="nx-card-bottom">AUDIO INTELLIGENCE <span>↗</span></div>
+        </article>
+
+        <article class="nx-suite-card nx-suite-script">
+          <div class="nx-card-top">
+            <span>03 / WRITING</span><span class="nx-card-icon">✎</span>
+          </div>
+          <h3>AI Script</h3>
+          <p>
+            Develop creative scripts for podcasts, stories,
+            advertisements and multi-character productions.
+          </p>
+          <div class="nx-card-bottom">INTELLIGENT STORYTELLING <span>↗</span></div>
+        </article>
+
+        <article class="nx-suite-card nx-suite-motion">
+          <div class="nx-card-top">
+            <span>04 / VIDEO</span><span class="nx-card-icon">▶</span>
+          </div>
+          <h3>AI Motion</h3>
+          <p>
+            Explore the next stage of content creation through
+            AI video and lip-sync production workflows.
+          </p>
+          <div class="nx-card-bottom">VIDEO & MOTION <span>↗</span></div>
+        </article>
+
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="nx-creators-section" id="nx-creators">
+      <div class="nx-creators-copy">
+        <div class="nx-section-kicker">MADE FOR CREATIVITY</div>
+        <h2>Whatever you create,<br/><span>start here.</span></h2>
+        <p>
+          Whether you tell stories, produce videos, build a brand
+          or create content for an audience, NSIVEX gives you a
+          creative space to explore new possibilities.
+        </p>
+      </div>
+
+      <div class="nx-audience-list">
+        <div><span>01</span> Content creators <span>↗</span></div>
+        <div><span>02</span> Podcasters & storytellers <span>↗</span></div>
+        <div><span>03</span> Video producers <span>↗</span></div>
+        <div><span>04</span> Brands & marketers <span>↗</span></div>
+        <div><span>05</span> Independent creatives <span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="nx-final-section">
+      <div class="nx-final-glow"></div>
+      <div class="nx-section-kicker">THE FUTURE IS CREATIVE</div>
+      <h2>Your next idea<br/><span>starts with NSIVEX.</span></h2>
+      <p>Bring your imagination. Explore what's possible.</p>
+      <button type="button" class="nsivex-primary-cta" id="nsivexFinalLaunchBtn">
+        Enter NSIVEX Studio <span>→</span>
+      </button>
+    </section>
+
+    <footer class="nx-footer">
+      <a class="nx-brand" href="#">
+        <span class="nx-brand-symbol">N</span>
+        <span>NSIVEX<span class="nx-brand-x">.</span></span>
+      </a>
+      <span>CREATE BEYOND LIMITS</span>
+      <span>© NSIVEX Studio</span>
+    </footer>
+
+  </div>
+</section>
 
   <div class="studio-shell">
     <header class="topbar">
@@ -2726,7 +2917,12 @@
       const landingEl = document.getElementById("nsivexLandingView");
       const studioEl = document.querySelector(".studio-shell");
       const enterBtn = document.getElementById("nsivexEnterStudioBtn");
-      const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
+      
+      const finalLaunchBtn = document.getElementById("nsivexFinalLaunchBtn");
+      if (finalLaunchBtn && enterBtn) {
+        finalLaunchBtn.addEventListener("click", () => enterBtn.click());
+      }
+const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
       const noticeEl = document.getElementById("nsivexAuthNotice");
       if (!landingEl || !studioEl) return;
       studioEl.classList.add("hidden");
