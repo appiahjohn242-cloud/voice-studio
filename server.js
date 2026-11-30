@@ -2,7 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { EdgeTTS } = require('node-edge-tts');
+const { getActiveEngine, VOICE_ROSTER, getVoiceById } = require('./engines');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,20 +11,14 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const AUDIO_DIR = path.join(PUBLIC_DIR, 'audio');
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 app.use(express.static(PUBLIC_DIR));
 
+// Stage 1 in-memory ledger (ready to swap for Supabase / Cloudflare D1 in Phase 4)
 const state = {
   credits: 5000,
   rerollsByScriptHash: new Map(),
   maxFreeRerolls: 2
-};
-
-const VOICE_MAP = {
-  'kwame-deep': 'en-GH-KwameNeural',
-  'ama-warm': 'en-GH-AmaNeural',
-  'marcus-us': 'en-US-AndrewNeural',
-  'claire-uk': 'en-GB-SoniaNeural'
 };
 
 function clamp(val, min, max) {
@@ -36,7 +30,6 @@ function formatRate(speedNum) {
   return `${pct >= 0 ? '+' : ''}${pct}%`;
 }
 
-// Edge TTS / node-edge-tts expects percentage or st/hz format; percentage is widely accepted
 function formatPitch(pitchNum) {
   const pct = Math.round(clamp(Number(pitchNum) || 0, -10, 10) * 2);
   return `${pct >= 0 ? '+' : ''}${pct}%`;
@@ -90,6 +83,7 @@ function buildSpeechSegment(text, baseSpeed, basePitch) {
   return {
     type: 'speech',
     text: cleanText,
+    speed,
     rate: formatRate(speed),
     pitch: formatPitch(pitch)
   };
@@ -107,52 +101,13 @@ function generateSilenceMp3Buffer(durationSec) {
   return totalBuf;
 }
 
-async function runSingleTtsAttempt(text, voice, rate, pitch, outPath) {
-  const options = {
-    voice,
-    lang: voice.startsWith('en-GB') ? 'en-GB' : 'en-US',
-    outputFormat: 'audio-24khz-48kbitrate-mono-mp3'
-  };
-  if (rate && rate !== '+0%') options.rate = rate;
-  if (pitch && pitch !== '+0%') options.pitch = pitch;
-
-  const tts = new EdgeTTS(options);
-  await tts.ttsPromise(text, outPath);
-}
-
-async function synthesizeSpeechToBuffer(text, voiceKey, rate, pitch) {
-  const primaryVoice = VOICE_MAP[voiceKey] || VOICE_MAP['kwame-deep'];
-  const tempName = `seg_${crypto.randomBytes(6).toString('hex')}.mp3`;
-  const tempPath = path.join(AUDIO_DIR, tempName);
-
-  const attempts = [
-    { voice: primaryVoice, rate, pitch },
-    { voice: primaryVoice, rate: '+0%', pitch: '+0%' },
-    { voice: 'en-US-AndrewNeural', rate: '+0%', pitch: '+0%' }
-  ];
-
-  let lastErr;
-  for (const attempt of attempts) {
-    try {
-      await runSingleTtsAttempt(text, attempt.voice, attempt.rate, attempt.pitch, tempPath);
-      const buf = await fs.promises.readFile(tempPath);
-      await fs.promises.unlink(tempPath).catch(() => {});
-      if (buf.length > 0) return buf;
-    } catch (err) {
-      lastErr = err;
-      await fs.promises.unlink(tempPath).catch(() => {});
-    }
-  }
-
-  throw lastErr || new Error('All TTS attempts failed');
-}
-
 function normalizeBlocks(payload) {
   if (Array.isArray(payload.blocks) && payload.blocks.length > 0) {
     return payload.blocks
       .map((b) => ({
-        voice: VOICE_MAP[b.voice] ? b.voice : 'kwame-deep',
-        text: String(b.text || '').trim()
+        voice: getVoiceById(b.voice).id,
+        text: String(b.text || '').trim(),
+        customVoiceRefUrl: b.customVoiceRefUrl || null
       }))
       .filter((b) => b.text.length > 0);
   }
@@ -160,16 +115,33 @@ function normalizeBlocks(payload) {
   const fallbackText = String(payload.text || '').trim();
   if (!fallbackText) return [];
 
-  const fallbackVoice = VOICE_MAP[payload.voice] ? payload.voice : 'kwame-deep';
-  return [{ voice: fallbackVoice, text: fallbackText }];
+  return [{
+    voice: getVoiceById(payload.voice).id,
+    text: fallbackText,
+    customVoiceRefUrl: null
+  }];
 }
 
 app.get('/api/health', (req, res) => {
+  const engine = getActiveEngine();
   res.json({
     status: 'ok',
-    service: 'NovaVoice AI Studio',
+    engine: engine.name,
     credits: state.credits,
-    voices: Object.keys(VOICE_MAP)
+    voiceCount: VOICE_ROSTER.length
+  });
+});
+
+app.get('/api/voices', (req, res) => {
+  res.json({
+    voices: VOICE_ROSTER.map(({ id, name, badge, color, accent, gender }) => ({
+      id,
+      name,
+      badge,
+      color,
+      accent,
+      gender
+    }))
   });
 });
 
@@ -198,14 +170,24 @@ app.post('/api/generate', async (req, res) => {
       });
     }
 
+    const engine = getActiveEngine();
     const audioChunks = [];
+
     for (const block of blocks) {
       const segments = parseScriptSegments(block.text, speed, pitch);
       for (const seg of segments) {
         if (seg.type === 'pause') {
           audioChunks.push(generateSilenceMp3Buffer(seg.durationSec));
         } else if (seg.type === 'speech' && seg.text) {
-          const speechBuf = await synthesizeSpeechToBuffer(seg.text, block.voice, seg.rate, seg.pitch);
+          const speechBuf = await engine.synthesize({
+            text: seg.text,
+            voiceId: block.voice,
+            speed: seg.speed,
+            rate: seg.rate,
+            pitch: seg.pitch,
+            tempDir: AUDIO_DIR,
+            customVoiceRefUrl: block.customVoiceRefUrl
+          });
           audioChunks.push(speechBuf);
         }
       }
@@ -216,7 +198,7 @@ app.post('/api/generate', async (req, res) => {
     }
 
     const masterBuffer = Buffer.concat(audioChunks);
-    const fileName = `novavoice_${Date.now()}_${crypto.randomBytes(3).toString('hex')}.mp3`;
+    const fileName = `studio_${Date.now()}_${crypto.randomBytes(3).toString('hex')}.mp3`;
     const filePath = path.join(AUDIO_DIR, fileName);
     await fs.promises.writeFile(filePath, masterBuffer);
 
@@ -231,6 +213,7 @@ app.post('/api/generate', async (req, res) => {
 
     res.json({
       audioUrl: `/audio/${fileName}`,
+      engine: engine.name,
       credits: state.credits,
       freeRerollsLeft,
       creditCost,
@@ -246,5 +229,5 @@ app.post('/api/generate', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`NovaVoice AI Studio server running on port ${PORT}`);
+  console.log(`Voice Studio server running on port ${PORT} [engine: ${getActiveEngine().name}]`);
 });
