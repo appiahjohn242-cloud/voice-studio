@@ -404,6 +404,27 @@ app.post('/api/generate', async (req, res) => {
   }
 });
 
+
+app.get("/api/auth/google/status", (req, res) => {
+  const clientId = process.env.GOOGLE_CLIENT_ID || "";
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI || "";
+  if (!clientId || !redirectUri) {
+    return res.json({ configured: false });
+  }
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: "openid email profile",
+    access_type: "offline",
+    prompt: "consent"
+  });
+  return res.json({
+    configured: true,
+    authUrl: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Voice Studio server running on port ${PORT} [engine: ${getActiveEngine().name}]`);
 });
