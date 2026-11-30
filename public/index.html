@@ -2937,6 +2937,7 @@ const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
         enterBtn.addEventListener("click", () => {
           sessionStorage.setItem("nsivex_entered", "1");
           landingEl.classList.add("hidden");
+          studioEl.classList.remove("hidden");
         });
       }
 
@@ -2957,6 +2958,7 @@ const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
           setTimeout(() => {
             sessionStorage.setItem("nsivex_entered", "1");
             landingEl.classList.add("hidden");
+            studioEl.classList.remove("hidden");
           }, 900);
         });
       }
