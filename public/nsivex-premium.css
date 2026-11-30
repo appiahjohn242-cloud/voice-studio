@@ -996,3 +996,322 @@ html, body {
   }
 }
 
+
+/* ============================================
+   NSIVEX — PREMIUM LANDING PAGE REDESIGN
+   Purple / Orange / Midnight identity
+   ============================================ */
+
+#nsivexLandingView {
+  --nx-bg: #080B24;
+  --nx-panel: #121432;
+  --nx-purple: #7625D8;
+  --nx-lavender: #B477F5;
+  --nx-orange: #FF8618;
+  --nx-white: #F5F3FF;
+  --nx-muted: #A7A4C4;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 36px 22px 70px;
+  background:
+    radial-gradient(ellipse at 15% 12%, rgba(118,37,216,.19), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgba(255,134,24,.075), transparent 28%),
+    linear-gradient(145deg, #080B24 0%, #0C0C2B 55%, #100B2C 100%) !important;
+  color: var(--nx-white) !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+#nsivexLandingView *,
+#nsivexLandingView *::before,
+#nsivexLandingView *::after {
+  box-sizing: border-box;
+}
+
+#nsivexLandingView::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image: radial-gradient(rgba(255,255,255,.25) .7px, transparent .7px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+#nsivexLandingView .nsivex-shell {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+/* Brand / hero */
+
+#nsivexLandingView .nsivex-hero {
+  max-width: 850px;
+  margin: 65px auto 42px;
+  text-align: center;
+}
+
+#nsivexLandingView .nsivex-orb {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #7625D8, #34116D 68%, #FF8618);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow:
+    0 0 55px rgba(118,37,216,.35),
+    inset 0 1px rgba(255,255,255,.22);
+}
+
+#nsivexLandingView .nsivex-orb svg {
+  width: 43px;
+  height: 43px;
+}
+
+#nsivexLandingView .nsivex-wordmark {
+  font-size: clamp(39px, 7vw, 66px);
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -.075em;
+  color: #fff;
+}
+
+#nsivexLandingView .nsivex-wordmark span {
+  background: linear-gradient(120deg, #B477F5, #FF8618);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+#nsivexLandingView .nsivex-tagline {
+  margin-top: 23px;
+  color: #D4B5FF !important;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+#nsivexLandingView .nsivex-sub {
+  max-width: 660px;
+  margin: 22px auto 0;
+  color: #AAA8C7 !important;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.8;
+}
+
+/* Authentication panel */
+
+#nsivexLandingView .nsivex-auth-card {
+  width: min(450px, 100%);
+  margin: 38px auto 66px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: linear-gradient(145deg, rgba(28,23,68,.9), rgba(16,18,48,.94)) !important;
+  border: 1px solid rgba(180,119,245,.24) !important;
+  border-radius: 24px;
+  box-shadow: 0 24px 90px rgba(0,0,0,.3);
+  backdrop-filter: blur(20px);
+}
+
+#nsivexLandingView .nsivex-google-btn,
+#nsivexLandingView .nsivex-primary-cta {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+#nsivexLandingView .nsivex-google-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #fff !important;
+  color: #202124 !important;
+  border: 1px solid rgba(255,255,255,.8);
+}
+
+#nsivexLandingView .nsivex-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+#nsivexLandingView .nsivex-primary-cta {
+  background: linear-gradient(110deg, #FF8618, #FFB13D) !important;
+  color: #190D24 !important;
+  border: none !important;
+  box-shadow: 0 9px 28px rgba(255,134,24,.18);
+}
+
+#nsivexLandingView .nsivex-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 13px 34px rgba(255,134,24,.28);
+}
+
+#nsivexLandingView .nsivex-google-btn:focus-visible,
+#nsivexLandingView .nsivex-primary-cta:focus-visible {
+  outline: 3px solid #B477F5;
+  outline-offset: 4px;
+}
+
+#nsivexLandingView #nsivexAuthNotice {
+  color: #D7B9FF !important;
+  line-height: 1.6;
+}
+
+/* Product ecosystem */
+
+#nsivexLandingView .nsivex-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#nsivexLandingView .nsivex-pillar {
+  position: relative;
+  min-height: 155px;
+  padding: 24px 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(28,25,69,.85), rgba(16,19,48,.92)) !important;
+  border: 1px solid rgba(180,119,245,.16) !important;
+  border-radius: 19px;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+#nsivexLandingView .nsivex-pillar::after {
+  content: "";
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(118,37,216,.15);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+#nsivexLandingView .nsivex-pillar:hover {
+  transform: translateY(-5px);
+  border-color: rgba(180,119,245,.48) !important;
+  background: linear-gradient(145deg, rgba(43,30,91,.94), rgba(18,20,54,.98)) !important;
+}
+
+#nsivexLandingView .nsivex-pillar-title {
+  position: relative;
+  z-index: 1;
+  color: #F5F3FF !important;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  line-height: 1.6;
+}
+
+#nsivexLandingView .nsivex-pillar-title span {
+  color: #FF9A37 !important;
+}
+
+#nsivexLandingView .nsivex-pillar-desc {
+  position: relative;
+  z-index: 1;
+  margin-top: 13px;
+  color: #AAA8C7 !important;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Entrance animation */
+
+@keyframes nxFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#nsivexLandingView .nsivex-hero,
+#nsivexLandingView .nsivex-auth-card,
+#nsivexLandingView .nsivex-pillar {
+  animation: nxFadeUp .7s ease both;
+}
+
+#nsivexLandingView .nsivex-auth-card {
+  animation-delay: .12s;
+}
+
+#nsivexLandingView .nsivex-pillar:nth-child(1) { animation-delay: .18s; }
+#nsivexLandingView .nsivex-pillar:nth-child(2) { animation-delay: .25s; }
+#nsivexLandingView .nsivex-pillar:nth-child(3) { animation-delay: .32s; }
+#nsivexLandingView .nsivex-pillar:nth-child(4) { animation-delay: .39s; }
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+  #nsivexLandingView .nsivex-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #nsivexLandingView .nsivex-hero {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 520px) {
+  #nsivexLandingView {
+    padding: 25px 17px 45px;
+  }
+
+  #nsivexLandingView .nsivex-hero {
+    margin-top: 40px;
+  }
+
+  #nsivexLandingView .nsivex-orb {
+    width: 65px;
+    height: 65px;
+    border-radius: 21px;
+  }
+
+  #nsivexLandingView .nsivex-tagline {
+    font-size: 10px;
+    letter-spacing: .19em;
+  }
+
+  #nsivexLandingView .nsivex-auth-card {
+    margin: 30px auto 45px;
+    padding: 17px;
+    border-radius: 20px;
+  }
+
+  #nsivexLandingView .nsivex-pillars {
+    gap: 10px;
+  }
+
+  #nsivexLandingView .nsivex-pillar {
+    min-height: 145px;
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nsivexLandingView *,
+  #nsivexLandingView *::before,
+  #nsivexLandingView *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
