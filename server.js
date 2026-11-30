@@ -6,6 +6,58 @@ const { getActiveEngine, VOICE_ROSTER, getVoiceById } = require('./engines');
 const { generateScript } = require('./routes/script');
 const { isolateAudio } = require('./routes/isolate');
 
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\const app = express();");
+}
+
+function applyPronunciations(text, rules) {
+  let out = String(text || "");
+  if (!Array.isArray(rules) || !rules.length) return out;
+  for (const rule of rules) {
+    const term = String(rule?.term || "").trim();
+    const spoken = String(rule?.spoken || "").trim();
+    if (!term || !spoken) continue;
+    const regex = new RegExp(`\\b${escapeRegExp(term)}\\b`, "gi");
+    out = out.replace(regex, spoken);
+  }
+  return out;
+}
+
+function formatSrtTimestamp(totalSeconds) {
+  const safeSec = Math.max(0, Number(totalSeconds) || 0);
+  const hours = Math.floor(safeSec / 3600);
+  const minutes = Math.floor((safeSec % 3600) / 60);
+  const seconds = Math.floor(safeSec % 60);
+  const millis = Math.round((safeSec - Math.floor(safeSec)) * 1000);
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")},${String(millis).padStart(3, "0")}`;
+}
+
+function buildSrtSubtitles(blocksInput, speed = 1.0) {
+  const pace = Math.max(0.5, Number(speed) || 1.0);
+  const lines = Array.isArray(blocksInput) && blocksInput.length
+    ? blocksInput.map((b) => String(b?.text || "").trim()).filter(Boolean)
+    : [];
+
+  if (!lines.length) return "";
+
+  let cursor = 0;
+  return lines.map((rawLine, idx) => {
+    const cleanCaption = rawLine
+      .replace(/\[(excited|whisper|serious|pause\s*[0-9.]+s?)\]/gi, "")
+      .replace(/\s+/g, " ")
+      .trim() || rawLine;
+
+    const wordCount = Math.max(1, cleanCaption.split(/\s+/).length);
+    const estimatedSec = Math.max(1.4, (wordCount / 2.4) / pace);
+    const startSec = cursor;
+    const endSec = startSec + estimatedSec;
+    cursor = endSec + 0.25;
+
+    return `${idx + 1}\n${formatSrtTimestamp(startSec)} --> ${formatSrtTimestamp(endSec)}\n${cleanCaption}`;
+  }).join("\n\n") + "\n";
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 

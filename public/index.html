@@ -1221,6 +1221,23 @@
           </div>
         </div>
 
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Pronunciation Dictionary</div>
+          </div>
+          <div class="control-group">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="text" id="pronTermInput" class="field-input" placeholder="Word or name (e.g. Gbawe)" />
+              <input type="text" id="pronSpokenInput" class="field-input" placeholder="Spoken as (e.g. Gbah-way)" />
+            </div>
+          </div>
+          <button type="button" class="mini-btn primary" id="addPronRuleBtn" style="width:100%; margin-bottom:10px;">
+            + Add Pronunciation Rule
+          </button>
+          <div id="pronRulesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
         <div class="panel">
           <div class="cost-card" style="margin-bottom: 14px;">
             <div class="cost-row">
@@ -1244,6 +1261,10 @@
             </svg>
             <span id="generateBtnText">Render Master Audio</span>
           </button>
+
+          <a href="#" download="studio-captions.srt" class="mini-btn" id="downloadSrtBtn" style="display:none; width:100%; text-align:center; text-decoration:none; margin-top:10px; padding:10px 12px;">
+            Download Captions (.SRT)
+          </a>
 
           <div class="status-banner" id="statusBanner"></div>
         </div>
@@ -1553,7 +1574,66 @@
         soloVoiceId,
         (val) => {
           soloVoiceId = val;
-          syncScriptComposerControls();
+      
+    let pronunciationRules = [];
+    let latestSrtBlobUrl = '';
+
+    function loadPronunciations() {
+      try {
+        const saved = localStorage.getItem('vs_pronunciations');
+        if (saved) pronunciationRules = JSON.parse(saved) || [];
+      } catch (_) {}
+      renderPronunciationRules();
+    }
+
+    function savePronunciations() {
+      try {
+        localStorage.setItem('vs_pronunciations', JSON.stringify(pronunciationRules));
+      } catch (_) {}
+      renderPronunciationRules();
+    }
+
+    function renderPronunciationRules() {
+      const list = document.getElementById('pronRulesList');
+      if (!list) return;
+      if (!pronunciationRules.length) {
+        list.innerHTML = `<div style="font-size:0.74rem; color:var(--text-muted);">No custom pronunciations yet. Add names or terms to guide synthesis.</div>`;
+        return;
+      }
+      list.innerHTML = pronunciationRules.map((r, i) => `
+        <div class="cost-row" style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:8px; padding:7px 10px; margin-bottom:0; align-items:center;">
+          <span class="mono" style="font-size:0.75rem;"><strong style="color:#c4b5fd;">${r.term}</strong> → ${r.spoken}</span>
+          <button type="button" class="icon-btn danger" data-del-pron="${i}" title="Delete Rule">×</button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-del-pron]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.delPron);
+          pronunciationRules.splice(idx, 1);
+          savePronunciations();
+        });
+      });
+    }
+
+    document.getElementById('addPronRuleBtn').addEventListener('click', () => {
+      const termEl = document.getElementById('pronTermInput');
+      const spokenEl = document.getElementById('pronSpokenInput');
+      const term = termEl.value.trim();
+      const spoken = spokenEl.value.trim();
+      if (!term || !spoken) {
+        showStatus('Enter both a word/name and how it should be spoken.', 'error');
+        return;
+      }
+      pronunciationRules.push({ term, spoken });
+      termEl.value = '';
+      spokenEl.value = '';
+      savePronunciations();
+      showStatus(`Added pronunciation rule: "${term}" → "${spoken}".`, 'success');
+    });
+
+    loadPronunciations();
+    syncScriptComposerControls();
         }
       );
 
@@ -1887,6 +1967,15 @@
         playPauseBtn.disabled = false;
         downloadBtn.href = data.audioUrl;
         downloadBtn.classList.remove('disabled');
+
+        const srtBtn = document.getElementById('downloadSrtBtn');
+        if (srtBtn && data.srt) {
+          if (latestSrtBlobUrl) URL.revokeObjectURL(latestSrtBlobUrl);
+          const blob = new Blob([data.srt], { type: 'text/plain;charset=utf-8' });
+          latestSrtBlobUrl = URL.createObjectURL(blob);
+          srtBtn.href = latestSrtBlobUrl;
+          srtBtn.style.display = 'block';
+        }
         trackTitle.textContent = `Preview — ${voiceObj ? voiceObj.name : voiceId}`;
         initAudioVisualizer();
         await audioEl.play();
@@ -2114,7 +2203,8 @@
             voice: primaryVoice,
             blocks: validBlocks,
             speed,
-            pitch
+            pitch,
+            pronunciations: pronunciationRules
           })
         });
 
