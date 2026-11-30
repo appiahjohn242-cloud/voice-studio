@@ -165,6 +165,23 @@ app.get('/api/voices', (req, res) => {
   res.json({ voices });
 });
 
+
+app.post('/api/audio/isolate', async (req, res) => {
+  try {
+    const { audioBase64, fileName, mode } = req.body || {};
+    const result = await isolateAudio({
+      audioBase64,
+      fileName,
+      mode,
+      uploadsDir: UPLOADS_DIR
+    });
+    return res.json(result);
+  } catch (err) {
+    console.error('[/api/audio/isolate Error]:', err);
+    return res.status(400).json({ error: err.message || 'Failed to isolate vocals.' });
+  }
+});
+
 app.post('/api/script/generate', async (req, res) => {
   try {
     const { prompt, format, tone, lines, speakerMode, voiceIds } = req.body || {};
