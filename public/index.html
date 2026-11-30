@@ -648,7 +648,8 @@
       color: #fca5a5;
     }
 
-    .voice-lab-view {
+    /* Voice Lab & AI Script Views */
+    .voice-lab-view, .script-view {
       display: none;
       width: 100%;
       max-width: 1120px;
@@ -659,12 +660,12 @@
       flex: 1;
     }
 
-    .voice-lab-view.active {
+    .voice-lab-view.active, .script-view.active {
       display: grid;
     }
 
     @media (max-width: 880px) {
-      .voice-lab-view.active {
+      .voice-lab-view.active, .script-view.active {
         grid-template-columns: 1fr;
       }
     }
@@ -751,7 +752,7 @@
       color: #ddd6fe;
     }
 
-    .field-input, .field-select {
+    .field-input, .field-select, .field-textarea {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
@@ -763,7 +764,12 @@
       outline: none;
     }
 
-    .field-input:focus, .field-select:focus {
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
       border-color: var(--border-focus);
     }
 
@@ -778,6 +784,30 @@
       border-radius: 9px;
       padding: 10px;
       margin-bottom: 12px;
+    }
+
+    .draft-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .draft-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .draft-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .audio-dock {
@@ -945,7 +975,7 @@
         <nav class="suite-tabs" aria-label="Creative Suite Modules">
           <button class="suite-tab active" data-tab="voice-studio">Voice Studio</button>
           <button class="suite-tab" data-tab="voice-lab">Voice Lab</button>
-          <button class="suite-tab" data-tab="script-writer">AI Script <span class="soon-pill">P6</span></button>
+          <button class="suite-tab" data-tab="script-writer">AI Script</button>
           <button class="suite-tab" data-tab="video-studio">AI Video <span class="soon-pill">P6</span></button>
         </nav>
 
@@ -1080,6 +1110,61 @@
       </aside>
     </main>
 
+    <!-- AI Script Writer View -->
+    <section class="script-view" id="scriptWriterView">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Generated Multi-Speaker Draft</div>
+          <button type="button" class="mini-btn primary" id="sendDraftToStudioBtn" style="flex:0 0 auto;">
+            Send to Voice Studio
+          </button>
+        </div>
+        <div class="draft-list" id="draftList">
+          <div class="cost-card">Enter a topic or idea on the right and tap <strong>Draft Script</strong> to generate character lines with pacing and emotion tags.</div>
+        </div>
+        <div class="status-banner" id="scriptStatusBanner"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-header">
+          <div class="panel-title">AI Script Composer</div>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Topic / Story Idea</span></div>
+          <textarea id="scriptPromptInput" class="field-textarea" placeholder="e.g. Two hosts debating how creators in Africa and worldwide can build global media brands..."></textarea>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Format</span></div>
+          <select id="scriptFormatSelect" class="field-select">
+            <option value="podcast">Podcast Dialogue</option>
+            <option value="ad">Promo / Ad Spot</option>
+            <option value="story">Story Narration</option>
+            <option value="sketch">Short Skit / Dialogue</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Delivery Tone</span></div>
+          <select id="scriptToneSelect" class="field-select">
+            <option value="conversational">Conversational</option>
+            <option value="energetic">Energetic ([excited])</option>
+            <option value="dramatic">Dramatic ([serious])</option>
+            <option value="intimate">Intimate ([whisper])</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Dialogue Lines</span></div>
+          <select id="scriptLinesSelect" class="field-select">
+            <option value="2">2 Lines</option>
+            <option value="4" selected>4 Lines</option>
+            <option value="6">6 Lines</option>
+          </select>
+        </div>
+        <button type="button" class="generate-btn" id="draftScriptBtn">
+          <span>Draft Script</span>
+        </button>
+      </aside>
+    </section>
+
     <section class="voice-lab-view" id="voiceLabView">
       <div class="panel">
         <div class="panel-header">
@@ -1184,6 +1269,7 @@
     ];
 
     let activeFilter = 'all';
+    let generatedDraftBlocks = [];
 
     let blocks = [
       {
@@ -1229,6 +1315,7 @@
           populateBaseVoiceSelect();
           renderBlocks();
           renderVoiceLabGrid();
+          renderDraftList();
         }
       } catch (_) {}
     }
@@ -1320,6 +1407,103 @@
       document.getElementById('estCostStat').textContent = `${totalChars.toLocaleString()} cr`;
     }
 
+    // AI Script Drafting & Transfer
+    function renderDraftList() {
+      const draftList = document.getElementById('draftList');
+      if (!draftList || !generatedDraftBlocks.length) return;
+
+      draftList.innerHTML = generatedDraftBlocks.map((item, idx) => `
+        <div class="draft-item">
+          <div class="draft-item-head">
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-cyan);">LINE #${idx + 1}</span>
+            <select class="speaker-select draft-voice-select" data-draft-idx="${idx}">
+              ${voices.map((v) => `<option value="${v.id}" ${v.id === item.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
+            </select>
+          </div>
+          <textarea class="field-textarea draft-text-input" data-draft-idx="${idx}">${item.text}</textarea>
+        </div>
+      `).join('');
+
+      draftList.querySelectorAll('.draft-voice-select').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.draftIdx);
+          if (generatedDraftBlocks[idx]) generatedDraftBlocks[idx].voice = e.target.value;
+        });
+      });
+
+      draftList.querySelectorAll('.draft-text-input').forEach((ta) => {
+        ta.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.draftIdx);
+          if (generatedDraftBlocks[idx]) generatedDraftBlocks[idx].text = e.target.value;
+        });
+      });
+    }
+
+    document.getElementById('draftScriptBtn').addEventListener('click', async () => {
+      const prompt = document.getElementById('scriptPromptInput').value.trim();
+      const format = document.getElementById('scriptFormatSelect').value;
+      const tone = document.getElementById('scriptToneSelect').value;
+      const lines = Number(document.getElementById('scriptLinesSelect').value) || 4;
+      const banner = document.getElementById('scriptStatusBanner');
+
+      if (!prompt) {
+        banner.textContent = 'Enter a topic or story idea first.';
+        banner.className = 'status-banner error';
+        return;
+      }
+
+      banner.textContent = 'Drafting multi-speaker script...';
+      banner.className = 'status-banner info';
+
+      try {
+        const res = await fetch('/api/script/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            format,
+            tone,
+            lines,
+            voiceIds: voices.slice(0, 2).map((v) => v.id)
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to draft script.');
+
+        generatedDraftBlocks = data.blocks || [];
+        renderDraftList();
+        banner.textContent = `Drafted ${generatedDraftBlocks.length} dialogue lines. Tap "Send to Voice Studio" to voice them.`;
+        banner.className = 'status-banner success';
+      } catch (err) {
+        banner.textContent = err.message;
+        banner.className = 'status-banner error';
+      }
+    });
+
+    document.getElementById('sendDraftToStudioBtn').addEventListener('click', () => {
+      const banner = document.getElementById('scriptStatusBanner');
+      const cleaned = generatedDraftBlocks
+        .map((b, i) => ({
+          id: `draft_${Date.now()}_${i}`,
+          voice: b.voice,
+          text: String(b.text || '').trim()
+        }))
+        .filter((b) => b.text.length > 0);
+
+      if (!cleaned.length) {
+        banner.textContent = 'Draft a script first before sending to Voice Studio.';
+        banner.className = 'status-banner error';
+        return;
+      }
+
+      blocks = cleaned;
+      activeBlockId = blocks[0].id;
+      renderBlocks();
+      switchTab('voice-studio');
+      showStatus(`Loaded ${blocks.length} lines from AI Script into Voice Studio.`, 'success');
+    });
+
+    // Voice Lab
     function renderVoiceLabGrid() {
       const grid = document.getElementById('voiceGrid');
       if (!grid) return;
@@ -1528,10 +1712,6 @@
     });
 
     const TAB_META = {
-      'script-writer': {
-        title: 'AI Script & Story Engine (Phase 6)',
-        desc: 'Generate multi-character screenplays with automatic emotion tags and send directly into Voice Studio.'
-      },
       'video-studio': {
         title: 'AI Video & Dubbing Suite (Phase 6)',
         desc: 'Turn rendered multi-speaker master tracks into video scenes and global dubs.'
@@ -1544,10 +1724,12 @@
       });
       const studioView = document.getElementById('voiceStudioView');
       const labView = document.getElementById('voiceLabView');
+      const scriptView = document.getElementById('scriptWriterView');
       const placeholder = document.getElementById('suitePlaceholder');
 
       studioView.style.display = 'none';
       labView.classList.remove('active');
+      scriptView.classList.remove('active');
       placeholder.classList.remove('active');
 
       if (tabId === 'voice-studio') {
@@ -1555,6 +1737,9 @@
       } else if (tabId === 'voice-lab') {
         labView.classList.add('active');
         renderVoiceLabGrid();
+      } else if (tabId === 'script-writer') {
+        scriptView.classList.add('active');
+        renderDraftList();
       } else {
         placeholder.classList.add('active');
         document.getElementById('placeholderTitle').textContent = TAB_META[tabId].title;

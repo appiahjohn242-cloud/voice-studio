@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { getActiveEngine, VOICE_ROSTER, getVoiceById } = require('./engines');
+const { generateScript } = require('./routes/script');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -161,6 +162,16 @@ app.get('/api/voices', (req, res) => {
     sampleUrl: sampleUrl || null
   }));
   res.json({ voices });
+});
+
+app.post('/api/script/generate', async (req, res) => {
+  try {
+    const { prompt, format, tone, lines, voiceIds } = req.body || {};
+    const blocks = await generateScript({ prompt, format, tone, lines, voiceIds });
+    res.json({ blocks });
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Could not generate script.' });
+  }
 });
 
 app.post('/api/voices/clone', async (req, res) => {
