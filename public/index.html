@@ -1324,10 +1324,45 @@
         <div class="voice-grid" id="voiceGrid"></div>
       </div>
 
-      <aside class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Voice Cloning Lab</div>
+
+      <aside class="sidebar-stack">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Vocal Extraction &amp; Music Isolation</div>
+          </div>
+          <div class="control-group">
+            <div class="control-header"><span class="control-label">Extraction Mode</span></div>
+            <div id="isolateModeDropdownHost"></div>
+          </div>
+          <div class="control-group">
+            <div class="control-header"><span class="control-label">Source Audio or Video (MP3/WAV/M4A/MP4)</span></div>
+            <input type="file" id="isolateSourceFile" class="field-input" accept="audio/*,video/*" />
+          </div>
+          <button type="button" class="generate-btn" id="runIsolateBtn">
+            <span>Extract &amp; Isolate Vocals</span>
+          </button>
+          <div class="status-banner" id="isolateStatusBanner"></div>
+
+          <div id="isolateResultsCard" class="cost-card" style="display:none; margin-top:12px;">
+            <div style="font-weight:600; color:var(--text-primary); margin-bottom:8px;">Isolated Stems Ready</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="mini-btn primary" id="previewIsolatedVocalsBtn">Preview Clean Vocals</button>
+              <a href="#" download="clean-vocals.mp3" class="mini-btn" id="downloadIsolatedVocalsBtn" style="text-align:center; text-decoration:none;">Download Vocals</a>
+            </div>
+            <div id="instrumentalActionsRow" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="mini-btn" id="previewIsolatedMusicBtn">Preview Music Bed</button>
+              <a href="#" download="instrumental-bed.mp3" class="mini-btn" id="downloadIsolatedMusicBtn" style="text-align:center; text-decoration:none;">Download Music</a>
+            </div>
+            <button type="button" class="mini-btn primary" id="sendVocalsToCloneBtn" style="width:100%;">
+              Use Clean Vocals in Voice Cloning Lab
+            </button>
+          </div>
         </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Voice Cloning Lab</div>
+          </div>
         <div class="control-group">
           <div class="control-header"><span class="control-label">Voice Name</span></div>
           <input type="text" id="cloneNameInput" class="field-input" placeholder="e.g. Nana Studio Narrator" />
@@ -1352,6 +1387,7 @@
           <span>Register Cloned Voice</span>
         </button>
         <div class="status-banner" id="cloneStatusBanner"></div>
+        </div>
       </aside>
     </section>
 
@@ -1893,8 +1929,8 @@
         cloneBanner.className = 'status-banner error';
         return;
       }
-      if (!fileInput.files || !fileInput.files[0]) {
-        cloneBanner.textContent = 'Please choose an audio sample file (MP3/WAV) first.';
+      if ((!fileInput.files || !fileInput.files[0]) && !isolatedCloneAudioDataUrl) {
+        cloneBanner.textContent = 'Please choose an audio sample file (MP3/WAV) or send isolated vocals above.';
         cloneBanner.className = 'status-banner error';
         return;
       }
@@ -1904,8 +1940,9 @@
         return;
       }
 
-      const fileName = fileInput.files[0].name;
-      const audioBase64 = await readFileAsBase64(fileInput.files[0]);
+      const hasUploadedFile = fileInput.files && fileInput.files[0];
+      const fileName = hasUploadedFile ? fileInput.files[0].name : isolatedCloneFileName;
+      const audioBase64 = hasUploadedFile ? await readFileAsBase64(fileInput.files[0]) : isolatedCloneAudioDataUrl;
 
       try {
         const res = await fetch('/api/voices/clone', {
@@ -1927,6 +1964,8 @@
         cloneBanner.className = 'status-banner success';
         document.getElementById('cloneNameInput').value = '';
         fileInput.value = '';
+        isolatedCloneAudioDataUrl = '';
+        isolatedCloneFileName = '';
         await loadVoicesFromServer();
       } catch (err) {
         cloneBanner.textContent = err.message;
@@ -2206,8 +2245,126 @@
       audioEl.currentTime = clickRatio * audioEl.duration;
     });
 
+
+    let isolateMode = 'vocals_music';
+    let lastIsolatedVocalsUrl = '';
+    let lastIsolatedMusicUrl = '';
+    let isolatedCloneAudioDataUrl = '';
+    let isolatedCloneFileName = '';
+
+    function syncIsolateDropdown() {
+      renderStudioDropdown(
+        'isolateModeDropdownHost',
+        [
+          { value: 'vocals_music', label: '2-Stem Split (Clean Vocals + Music Bed)' },
+          { value: 'vocals_only', label: 'Vocals Only (Voice Cloning Prep)' }
+        ],
+        isolateMode,
+        (val) => {
+          isolateMode = val;
+          syncIsolateDropdown();
+        }
+      );
+    }
+
+    async function urlToDataUrl(url) {
+      const resp = await fetch(url);
+      const blob = await resp.blob();
+      return await readFileAsBase64(blob);
+    }
+
+    document.getElementById('runIsolateBtn').addEventListener('click', async () => {
+      const fileInput = document.getElementById('isolateSourceFile');
+      const banner = document.getElementById('isolateStatusBanner');
+      const resultsCard = document.getElementById('isolateResultsCard');
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        banner.textContent = 'Choose an audio or video file first.';
+        banner.className = 'status-banner error';
+        return;
+      }
+
+      const file = fileInput.files[0];
+      banner.textContent = 'Extracting and isolating vocal stem...';
+      banner.className = 'status-banner info';
+
+      try {
+        const audioBase64 = await readFileAsBase64(file);
+        const res = await fetch('/api/audio/isolate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audioBase64,
+            fileName: file.name,
+            mode: isolateMode
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Isolation failed.');
+
+        lastIsolatedVocalsUrl = data.vocalsUrl;
+        lastIsolatedMusicUrl = data.instrumentalUrl || '';
+
+        document.getElementById('downloadIsolatedVocalsBtn').href = lastIsolatedVocalsUrl;
+        const musicRow = document.getElementById('instrumentalActionsRow');
+        if (lastIsolatedMusicUrl) {
+          musicRow.style.display = 'flex';
+          document.getElementById('downloadIsolatedMusicBtn').href = lastIsolatedMusicUrl;
+        } else {
+          musicRow.style.display = 'none';
+        }
+
+        resultsCard.style.display = 'block';
+        banner.textContent = data.message || 'Vocal isolation complete.';
+        banner.className = 'status-banner success';
+      } catch (err) {
+        banner.textContent = err.message;
+        banner.className = 'status-banner error';
+      }
+    });
+
+    document.getElementById('previewIsolatedVocalsBtn').addEventListener('click', async () => {
+      if (!lastIsolatedVocalsUrl) return;
+      audioEl.src = lastIsolatedVocalsUrl;
+      audioEl.playbackRate = 1.0;
+      playPauseBtn.disabled = false;
+      downloadBtn.href = lastIsolatedVocalsUrl;
+      downloadBtn.classList.remove('disabled');
+      trackTitle.textContent = 'Isolated Stem — Clean Vocals';
+      initAudioVisualizer();
+      await audioEl.play();
+    });
+
+    document.getElementById('previewIsolatedMusicBtn').addEventListener('click', async () => {
+      if (!lastIsolatedMusicUrl) return;
+      audioEl.src = lastIsolatedMusicUrl;
+      audioEl.playbackRate = 1.0;
+      playPauseBtn.disabled = false;
+      downloadBtn.href = lastIsolatedMusicUrl;
+      downloadBtn.classList.remove('disabled');
+      trackTitle.textContent = 'Isolated Stem — Instrumental / Music Bed';
+      initAudioVisualizer();
+      await audioEl.play();
+    });
+
+    document.getElementById('sendVocalsToCloneBtn').addEventListener('click', async () => {
+      const cloneBanner = document.getElementById('cloneStatusBanner');
+      if (!lastIsolatedVocalsUrl) return;
+      try {
+        isolatedCloneAudioDataUrl = await urlToDataUrl(lastIsolatedVocalsUrl);
+        isolatedCloneFileName = 'isolated-clean-vocals.mp3';
+        cloneBanner.textContent = 'Clean vocal stem attached! Enter a Voice Name, check consent, and tap Register Cloned Voice.';
+        cloneBanner.className = 'status-banner success';
+        document.getElementById('cloneNameInput').focus();
+      } catch (err) {
+        cloneBanner.textContent = 'Could not attach isolated stem. Download and select the file manually.';
+        cloneBanner.className = 'status-banner error';
+      }
+    });
+
     syncScriptComposerControls();
     syncVoiceLabDropdowns();
+    syncIsolateDropdown();
     renderBlocks();
     renderVoiceLabGrid();
     loadVoicesFromServer();

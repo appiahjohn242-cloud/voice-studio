@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { getActiveEngine, VOICE_ROSTER, getVoiceById } = require('./engines');
 const { generateScript } = require('./routes/script');
+const { isolateAudio } = require('./routes/isolate');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
