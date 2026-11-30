@@ -1315,3 +1315,9 @@ html, body {
   }
 }
 
+
+
+/* NSIVEX screen visibility fix */
+.studio-shell.hidden {
+  display: none !important;
+}

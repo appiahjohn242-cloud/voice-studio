@@ -2724,14 +2724,17 @@
   
     (function initNsivexLanding() {
       const landingEl = document.getElementById("nsivexLandingView");
+      const studioEl = document.querySelector(".studio-shell");
       const enterBtn = document.getElementById("nsivexEnterStudioBtn");
       const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
       const noticeEl = document.getElementById("nsivexAuthNotice");
-      if (!landingEl) return;
+      if (!landingEl || !studioEl) return;
+      studioEl.classList.add("hidden");
 
       const entered = sessionStorage.getItem("nsivex_entered");
       if (entered === "1") {
         landingEl.classList.add("hidden");
+        studioEl.classList.remove("hidden");
       }
 
       if (enterBtn) {
