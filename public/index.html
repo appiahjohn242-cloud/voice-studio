@@ -1051,6 +1051,48 @@
       font-size: 0.9rem;
       margin-bottom: 18px;
     }
+  
+    /* Mobile layout containment fix for Voice Studio */
+    .workspace,
+    .panel,
+    .sidebar-stack,
+    .dialogue-list,
+    .dialogue-block,
+    .control-group,
+    .cost-card,
+    .cost-row,
+    .block-footer,
+    .waveform-zone,
+    .dock-inner {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .workspace {
+        padding: 12px 10px;
+        gap: 12px;
+      }
+      .panel {
+        padding: 12px;
+      }
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .preset-grid .preset-btn:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      .cost-row span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cost-row span:last-child {
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+    }
+
   </style>
 </head>
 <body>
