@@ -9,17 +9,28 @@ const PORT = process.env.PORT || 3000;
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const AUDIO_DIR = path.join(PUBLIC_DIR, 'audio');
+const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
+fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '15mb' }));
 app.use(express.static(PUBLIC_DIR));
 
-// Stage 1 in-memory ledger (ready to swap for Supabase / Cloudflare D1 in Phase 4)
+// Stage 1 in-memory studio state (swappable for Supabase / Cloudflare D1 + R2 in Stage 2)
 const state = {
   credits: 5000,
   rerollsByScriptHash: new Map(),
-  maxFreeRerolls: 2
+  maxFreeRerolls: 2,
+  clonedVoices: []
 };
+
+function getAllVoices() {
+  return [...VOICE_ROSTER, ...state.clonedVoices];
+}
+
+function findVoice(id) {
+  return getAllVoices().find((v) => v.id === id) || VOICE_ROSTER[0];
+}
 
 function clamp(val, min, max) {
   return Math.min(max, Math.max(min, val));
@@ -104,21 +115,27 @@ function generateSilenceMp3Buffer(durationSec) {
 function normalizeBlocks(payload) {
   if (Array.isArray(payload.blocks) && payload.blocks.length > 0) {
     return payload.blocks
-      .map((b) => ({
-        voice: getVoiceById(b.voice).id,
-        text: String(b.text || '').trim(),
-        customVoiceRefUrl: b.customVoiceRefUrl || null
-      }))
+      .map((b) => {
+        const matched = findVoice(b.voice);
+        return {
+          voice: matched.id,
+          engineVoiceId: matched.baseVoiceId || matched.id,
+          customVoiceRefUrl: matched.sampleUrl || b.customVoiceRefUrl || null,
+          text: String(b.text || '').trim()
+        };
+      })
       .filter((b) => b.text.length > 0);
   }
 
   const fallbackText = String(payload.text || '').trim();
   if (!fallbackText) return [];
 
+  const matched = findVoice(payload.voice);
   return [{
-    voice: getVoiceById(payload.voice).id,
-    text: fallbackText,
-    customVoiceRefUrl: null
+    voice: matched.id,
+    engineVoiceId: matched.baseVoiceId || matched.id,
+    customVoiceRefUrl: matched.sampleUrl || null,
+    text: fallbackText
   }];
 }
 
@@ -128,21 +145,99 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     engine: engine.name,
     credits: state.credits,
-    voiceCount: VOICE_ROSTER.length
+    voiceCount: getAllVoices().length,
+    clonedCount: state.clonedVoices.length
   });
 });
 
 app.get('/api/voices', (req, res) => {
-  res.json({
-    voices: VOICE_ROSTER.map(({ id, name, badge, color, accent, gender }) => ({
-      id,
+  const voices = getAllVoices().map(({ id, name, badge, color, accent, gender, isCloned, sampleUrl }) => ({
+    id,
+    name,
+    badge,
+    color,
+    accent,
+    gender,
+    isCloned: Boolean(isCloned),
+    sampleUrl: sampleUrl || null
+  }));
+  res.json({ voices });
+});
+
+app.post('/api/voices/clone', async (req, res) => {
+  try {
+    const {
       name,
+      accent = 'West African (Ghana)',
+      baseVoiceId = 'kwame-deep',
+      consentConfirmed = false,
+      fileName = 'sample.mp3',
+      audioBase64 = ''
+    } = req.body || {};
+
+    const cleanName = String(name || '').trim();
+    if (!cleanName) {
+      return res.status(400).json({ error: 'Please enter a name for your voice clone.' });
+    }
+    if (!consentConfirmed) {
+      return res.status(400).json({ error: 'Written/explicit rights & consent confirmation is required.' });
+    }
+
+    const baseVoice = getVoiceById(baseVoiceId);
+    const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'voice';
+    const id = `clone-${slug}-${crypto.randomBytes(2).toString('hex')}`;
+    const badge = cleanName.slice(0, 2).toUpperCase();
+
+    let sampleUrl = null;
+    if (audioBase64 && typeof audioBase64 === 'string') {
+      const base64Data = audioBase64.includes(',') ? audioBase64.split(',')[1] : audioBase64;
+      const buf = Buffer.from(base64Data, 'base64');
+      if (buf.length > 10 * 1024 * 1024) {
+        return res.status(413).json({ error: 'Audio sample exceeds 10 MB limit.' });
+      }
+      if (buf.length > 0) {
+        const ext = path.extname(String(fileName || 'sample.mp3')).toLowerCase().replace(/[^.a-z0-9]/g, '') || '.mp3';
+        const storedFile = `${id}${ext}`;
+        await fs.promises.writeFile(path.join(UPLOADS_DIR, storedFile), buf);
+        sampleUrl = `/uploads/${storedFile}`;
+      }
+    }
+
+    const newVoice = {
+      id,
+      name: `${cleanName} — ${accent}`,
       badge,
-      color,
+      color: '#a855f7',
       accent,
-      gender
-    }))
-  });
+      gender: baseVoice.gender || 'custom',
+      edgeVoice: baseVoice.edgeVoice,
+      rtxVoice: baseVoice.rtxVoice,
+      baseVoiceId: baseVoice.id,
+      sampleUrl,
+      isCloned: true,
+      consentConfirmed: true,
+      createdAt: new Date().toISOString()
+    };
+
+    state.clonedVoices.push(newVoice);
+
+    res.status(201).json({
+      voice: {
+        id: newVoice.id,
+        name: newVoice.name,
+        badge: newVoice.badge,
+        color: newVoice.color,
+        accent: newVoice.accent,
+        gender: newVoice.gender,
+        isCloned: true,
+        sampleUrl: newVoice.sampleUrl
+      },
+      message: `Cloned voice "${cleanName}" registered in Voice Lab.`
+    });
+  } catch (err) {
+    console.error('Error in /api/voices/clone:', err);
+    res.status(500).json({ error: 'Failed to register cloned voice sample.' });
+  }
 });
 
 app.post('/api/generate', async (req, res) => {
@@ -181,7 +276,7 @@ app.post('/api/generate', async (req, res) => {
         } else if (seg.type === 'speech' && seg.text) {
           const speechBuf = await engine.synthesize({
             text: seg.text,
-            voiceId: block.voice,
+            voiceId: block.engineVoiceId,
             speed: seg.speed,
             rate: seg.rate,
             pitch: seg.pitch,

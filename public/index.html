@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07080c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>NovaVoice AI Studio — Next-Gen Voice & Media Workstation</title>
+  <title>Voice Studio — Multi-Speaker AI Voice & Media Workstation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,7 +49,6 @@
       line-height: 1.5;
     }
 
-    /* App Shell */
     .studio-shell {
       min-height: 100dvh;
       display: flex;
@@ -62,7 +61,6 @@
         var(--bg-base);
     }
 
-    /* Top Navigation Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -128,7 +126,6 @@
       text-transform: uppercase;
     }
 
-    /* Suite Switcher Tabs */
     .suite-tabs {
       display: flex;
       align-items: center;
@@ -174,7 +171,6 @@
       color: var(--text-muted);
     }
 
-    /* Telemetry Pills (Rollover Credits & Re-rolls) */
     .telemetry-bar {
       display: flex;
       align-items: center;
@@ -218,7 +214,6 @@
       color: var(--text-primary);
     }
 
-    /* Main Workspace Container */
     .workspace {
       width: 100%;
       max-width: 1120px;
@@ -244,7 +239,6 @@
       }
     }
 
-    /* Cards & Panels */
     .panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -273,7 +267,6 @@
       gap: 8px;
     }
 
-    /* Expression Tag Toolbar */
     .tag-toolbar {
       display: flex;
       align-items: center;
@@ -311,7 +304,6 @@
       transform: translateY(-1px);
     }
 
-    /* Multi-Speaker Dialogue Blocks */
     .dialogue-list {
       display: flex;
       flex-direction: column;
@@ -369,7 +361,7 @@
       font-weight: 500;
       outline: none;
       cursor: pointer;
-      max-width: 240px;
+      max-width: 260px;
       width: 100%;
     }
 
@@ -457,7 +449,6 @@
       border-color: var(--accent-primary);
     }
 
-    /* Right Column: Acoustic Controls & Generation */
     .sidebar-stack {
       display: flex;
       flex-direction: column;
@@ -495,7 +486,6 @@
       border-radius: 5px;
     }
 
-    /* Custom Hardware Sliders */
     input[type="range"].studio-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -528,7 +518,6 @@
       margin-top: 5px;
     }
 
-    /* Preset Pills */
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -553,7 +542,6 @@
       background: rgba(139, 92, 246, 0.15);
     }
 
-    /* Cost & Fairness Breakdown */
     .cost-card {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
@@ -581,7 +569,6 @@
       font-family: var(--font-mono);
     }
 
-    /* Primary Generate Button */
     .generate-btn {
       width: 100%;
       padding: 14px 18px;
@@ -630,7 +617,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Status Toast */
     .status-banner {
       margin-top: 10px;
       padding: 9px 12px;
@@ -662,7 +648,139 @@
       color: #fca5a5;
     }
 
-    /* Bottom Docked Hardware Audio Deck */
+    /* Voice Lab View */
+    .voice-lab-view {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .voice-lab-view.active {
+      display: grid;
+    }
+
+    @media (max-width: 880px) {
+      .voice-lab-view.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      border-color: var(--accent-primary);
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--text-primary);
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .voice-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-card-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .voice-card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .voice-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
     .audio-dock {
       position: fixed;
       bottom: 0;
@@ -781,7 +899,6 @@
       color: #042f2e;
     }
 
-    /* Coming Soon Suite Overlay View */
     .suite-placeholder {
       display: none;
       max-width: 720px;
@@ -811,7 +928,6 @@
 </head>
 <body>
   <div class="studio-shell">
-    <!-- Top Studio Header -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
@@ -822,20 +938,18 @@
           </div>
           <div>
             <div class="brand-title">
-              NovaVoice <span class="brand-badge">Studio</span>
+              Voice Studio <span class="brand-badge">Pro</span>
             </div>
           </div>
         </div>
 
-        <!-- Unified Creative Suite Switcher -->
         <nav class="suite-tabs" aria-label="Creative Suite Modules">
           <button class="suite-tab active" data-tab="voice-studio">Voice Studio</button>
-          <button class="suite-tab" data-tab="voice-lab">Voice Lab <span class="soon-pill">P2</span></button>
+          <button class="suite-tab" data-tab="voice-lab">Voice Lab</button>
           <button class="suite-tab" data-tab="script-writer">AI Script <span class="soon-pill">P6</span></button>
           <button class="suite-tab" data-tab="video-studio">AI Video <span class="soon-pill">P6</span></button>
         </nav>
 
-        <!-- Rollover Credits & Re-roll Shield -->
         <div class="telemetry-bar">
           <div class="stat-pill" title="Non-expiring rollover credits">
             <span class="stat-dot credits"></span>
@@ -853,7 +967,6 @@
 
     <!-- Primary Voice Studio Workspace -->
     <main class="workspace" id="voiceStudioView">
-      <!-- Left: Multi-Speaker Screenplay Editor -->
       <section class="panel">
         <div class="panel-header">
           <div class="panel-title">
@@ -868,7 +981,6 @@
           </button>
         </div>
 
-        <!-- One-Tap Performance & Pacing Tags -->
         <div class="tag-toolbar">
           <span class="tag-toolbar-label">Insert Tag:</span>
           <button type="button" class="tag-chip" data-tag="[excited]">[excited]</button>
@@ -878,7 +990,6 @@
           <button type="button" class="tag-chip" data-tag="[pause 2.0s]">[pause 2.0s]</button>
         </div>
 
-        <!-- Dynamic Dialogue Blocks -->
         <div class="dialogue-list" id="dialogueList"></div>
 
         <button type="button" class="add-block-btn" id="addSpeakerBtn">
@@ -889,7 +1000,6 @@
         </button>
       </section>
 
-      <!-- Right: Acoustic Mastering & Render Engine -->
       <aside class="sidebar-stack">
         <div class="panel">
           <div class="panel-header">
@@ -905,7 +1015,6 @@
             </div>
           </div>
 
-          <!-- Speed Control -->
           <div class="control-group">
             <div class="control-header">
               <span class="control-label">Speaking Pace (Speed)</span>
@@ -919,7 +1028,6 @@
             </div>
           </div>
 
-          <!-- Pitch Control -->
           <div class="control-group">
             <div class="control-header">
               <span class="control-label">Vocal Timbre (Pitch)</span>
@@ -933,7 +1041,6 @@
             </div>
           </div>
 
-          <!-- Quick Acoustic Presets -->
           <div class="control-group">
             <div class="control-header">
               <span class="control-label">Studio Presets</span>
@@ -946,7 +1053,6 @@
           </div>
         </div>
 
-        <!-- Fair Credit Estimator & Render Trigger -->
         <div class="panel">
           <div class="cost-card" style="margin-bottom: 14px;">
             <div class="cost-row">
@@ -976,7 +1082,59 @@
       </aside>
     </main>
 
-    <!-- Modular Suite Roadmap Preview for Upcoming Tabs -->
+    <!-- Voice Lab & Cloning Studio View -->
+    <section class="voice-lab-view" id="voiceLabView">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Global Accent & Voice Roster</div>
+        </div>
+        <div class="filter-row" id="accentFilterRow">
+          <button type="button" class="filter-pill active" data-filter="all">All Voices</button>
+          <button type="button" class="filter-pill" data-filter="West African">West African</button>
+          <button type="button" class="filter-pill" data-filter="American">American</button>
+          <button type="button" class="filter-pill" data-filter="British">British</button>
+          <button type="button" class="filter-pill" data-filter="cloned">Cloned</button>
+        </div>
+        <div class="voice-grid" id="voiceGrid"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Voice Cloning Lab</div>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Voice Name</span></div>
+          <input type="text" id="cloneNameInput" class="field-input" placeholder="e.g. Nana Studio Narrator" />
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Accent / Region</span></div>
+          <select id="cloneAccentSelect" class="field-select">
+            <option value="West African (Ghana)">West African (Ghana)</option>
+            <option value="West African (Nigeria)">West African (Nigeria)</option>
+            <option value="Diaspora / Global">Diaspora / Global</option>
+            <option value="American (US)">American (US)</option>
+            <option value="British (UK)">British (UK)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Base Prosody Engine</span></div>
+          <select id="cloneBaseVoiceSelect" class="field-select"></select>
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span class="control-label">Reference Sample (MP3/WAV)</span></div>
+          <input type="file" id="cloneSampleFile" class="field-input" accept="audio/*" />
+        </div>
+        <label class="consent-box">
+          <input type="checkbox" id="cloneConsentCheckbox" />
+          <span>I confirm I have explicit written rights/consent from the voice owner for voice synthesis and future marketplace licensing.</span>
+        </label>
+        <button type="button" class="generate-btn" id="createCloneBtn">
+          <span>Register Cloned Voice</span>
+        </button>
+        <div class="status-banner" id="cloneStatusBanner"></div>
+      </aside>
+    </section>
+
     <section class="suite-placeholder" id="suitePlaceholder">
       <h2 id="placeholderTitle">Module Architecture Ready</h2>
       <p id="placeholderDesc">This workspace is pre-wired in our modular frontend shell and will unlock in upcoming phases.</p>
@@ -985,7 +1143,6 @@
       </button>
     </section>
 
-    <!-- Docked Hardware Audio Player & Waveform Deck -->
     <footer class="audio-dock">
       <div class="dock-inner">
         <button type="button" class="play-btn" id="playPauseBtn" disabled aria-label="Play or Pause">
@@ -1007,7 +1164,7 @@
           </div>
         </div>
 
-        <a href="#" download="novavoice-master.mp3" class="download-btn disabled" id="downloadBtn">
+        <a href="#" download="studio-master.mp3" class="download-btn disabled" id="downloadBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -1020,23 +1177,25 @@
   </div>
 
   <script>
-    // Voice Roster (Matches server.js starter voices + ready for Phase 2 expansion)
-    const VOICES = [
-      { id: 'kwame-deep', name: 'Kwame — Deep West African Baritone', badge: 'KW', color: '#8b5cf6' },
-      { id: 'ama-warm', name: 'Ama — Warm West African Narrator', badge: 'AM', color: '#06b6d4' },
-      { id: 'marcus-us', name: 'Marcus — Crisp American Studio', badge: 'MC', color: '#10b981' },
-      { id: 'claire-uk', name: 'Claire — Refined British Editorial', badge: 'CL', color: '#f59e0b' }
+    let voices = [
+      { id: 'kwame-deep', name: 'Kwame — Deep West African Baritone', badge: 'KW', color: '#8b5cf6', accent: 'West African (Ghana)' },
+      { id: 'ama-warm', name: 'Ama — Warm West African Narrator', badge: 'AM', color: '#06b6d4', accent: 'West African (Ghana)' },
+      { id: 'marcus-us', name: 'Marcus — Crisp American Studio', badge: 'MC', color: '#10b981', accent: 'American (US)' },
+      { id: 'claire-uk', name: 'Claire — Refined British Editorial', badge: 'CL', color: '#f59e0b', accent: 'British (UK)' },
+      { id: 'efua-story', name: 'Efua — Expressive African Storyteller', badge: 'EF', color: '#ec4899', accent: 'West African (Ghana)' },
+      { id: 'kofi-bold', name: 'Kofi — Bold West African Announcer', badge: 'KF', color: '#3b82f6', accent: 'West African (Nigeria/GH)' }
     ];
 
-    // Application State
+    let activeFilter = 'all';
+
     let blocks = [
       {
-        id: crypto.randomUUID ? crypto.randomUUID() : 'b1',
+        id: 'b1',
         voice: 'kwame-deep',
-        text: 'Welcome to NovaVoice AI Studio. [pause 1.0s] Where global creators direct multi-speaker stories with studio precision.'
+        text: 'Welcome to Voice Studio. [pause 1.0s] Where global creators direct multi-speaker stories with studio precision.'
       },
       {
-        id: crypto.randomUUID ? crypto.randomUUID() : 'b2',
+        id: 'b2',
         voice: 'ama-warm',
         text: '[excited] And the best part? Your rollover credits never expire, and every take comes with two free re-rolls.'
       }
@@ -1045,7 +1204,6 @@
     let speed = 1.00;
     let pitch = 0;
 
-    // DOM References
     const dialogueList = document.getElementById('dialogueList');
     const speedSlider = document.getElementById('speedSlider');
     const pitchSlider = document.getElementById('pitchSlider');
@@ -1064,19 +1222,41 @@
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Render Multi-Speaker Blocks
+    async function loadVoicesFromServer() {
+      try {
+        const res = await fetch('/api/voices');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.voices) && data.voices.length) {
+          voices = data.voices;
+          populateBaseVoiceSelect();
+          renderBlocks();
+          renderVoiceLabGrid();
+        }
+      } catch (_) {}
+    }
+
+    function populateBaseVoiceSelect() {
+      const sel = document.getElementById('cloneBaseVoiceSelect');
+      if (!sel) return;
+      sel.innerHTML = voices
+        .filter((v) => !v.isCloned)
+        .map((v) => `<option value="${v.id}">${v.name}</option>`)
+        .join('');
+    }
+
     function renderBlocks() {
       dialogueList.innerHTML = '';
       blocks.forEach((block, index) => {
-        const voiceObj = VOICES.find(v => v.id === block.voice) || VOICES[0];
+        const voiceObj = voices.find((v) => v.id === block.voice) || voices[0];
         const card = document.createElement('div');
         card.className = 'dialogue-block';
         card.innerHTML = `
           <div class="block-header">
             <div class="speaker-select-wrap">
-              <div class="speaker-avatar" style="background:${voiceObj.color}">${voiceObj.badge}</div>
+              <div class="speaker-avatar" style="background:${voiceObj.color || '#8b5cf6'}">${voiceObj.badge || 'VO'}</div>
               <select class="speaker-select" data-id="${block.id}" aria-label="Select Voice">
-                ${VOICES.map(v => `<option value="${v.id}" ${v.id === block.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
+                ${voices.map((v) => `<option value="${v.id}" ${v.id === block.voice ? 'selected' : ''}>${v.name}</option>`).join('')}
               </select>
             </div>
             <div class="block-actions">
@@ -1091,17 +1271,16 @@
           </div>
           <textarea class="block-textarea" data-text="${block.id}" placeholder="Write dialogue for ${voiceObj.name.split('—')[0].trim()}...">${block.text}</textarea>
           <div class="block-footer">
-            <span>${voiceObj.id}</span>
+            <span>${voiceObj.accent || voiceObj.id}</span>
             <span id="char-${block.id}">${block.text.length} chars</span>
           </div>
         `;
         dialogueList.appendChild(card);
       });
 
-      // Bind Block Events
-      dialogueList.querySelectorAll('.speaker-select').forEach(sel => {
+      dialogueList.querySelectorAll('.speaker-select').forEach((sel) => {
         sel.addEventListener('change', (e) => {
-          const b = blocks.find(item => item.id === e.target.dataset.id);
+          const b = blocks.find((item) => item.id === e.target.dataset.id);
           if (b) {
             b.voice = e.target.value;
             renderBlocks();
@@ -1109,12 +1288,12 @@
         });
       });
 
-      dialogueList.querySelectorAll('.block-textarea').forEach(ta => {
+      dialogueList.querySelectorAll('.block-textarea').forEach((ta) => {
         ta.addEventListener('focus', (e) => {
           activeBlockId = e.target.dataset.text;
         });
         ta.addEventListener('input', (e) => {
-          const b = blocks.find(item => item.id === e.target.dataset.text);
+          const b = blocks.find((item) => item.id === e.target.dataset.text);
           if (b) {
             b.text = e.target.value;
             const counter = document.getElementById(`char-${b.id}`);
@@ -1124,10 +1303,10 @@
         });
       });
 
-      dialogueList.querySelectorAll('[data-remove]').forEach(btn => {
+      dialogueList.querySelectorAll('[data-remove]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const id = e.currentTarget.dataset.remove;
-          blocks = blocks.filter(item => item.id !== id);
+          blocks = blocks.filter((item) => item.id !== id);
           if (activeBlockId === id && blocks.length) activeBlockId = blocks[0].id;
           renderBlocks();
           updateStats();
@@ -1144,8 +1323,139 @@
       document.getElementById('estCostStat').textContent = `${totalChars.toLocaleString()} cr`;
     }
 
-    // Insert Expression Tag at Cursor
-    document.querySelectorAll('.tag-chip').forEach(chip => {
+    function renderVoiceLabGrid() {
+      const grid = document.getElementById('voiceGrid');
+      if (!grid) return;
+      const filtered = voices.filter((v) => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'cloned') return Boolean(v.isCloned);
+        return (v.accent || '').toLowerCase().includes(activeFilter.toLowerCase());
+      });
+
+      grid.innerHTML = filtered.map((v) => `
+        <div class="voice-card">
+          <div class="voice-card-top">
+            <div class="speaker-avatar" style="background:${v.color || '#8b5cf6'}">${v.badge || 'VO'}</div>
+            <div>
+              <div class="voice-card-name">${v.name.split('—')[0].trim()}</div>
+              <div class="voice-card-meta">${v.accent || 'Global'}${v.isCloned ? ' • CLONED' : ''}</div>
+            </div>
+          </div>
+          <div class="voice-card-actions">
+            <button type="button" class="mini-btn" onclick="previewVoice('${v.id}')">Preview</button>
+            <button type="button" class="mini-btn primary" onclick="useVoiceInStudio('${v.id}')">Use in Line</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.previewVoice = async function (voiceId) {
+      const voiceObj = voices.find((v) => v.id === voiceId);
+      if (voiceObj && voiceObj.sampleUrl) {
+        audioEl.src = voiceObj.sampleUrl;
+        playPauseBtn.disabled = false;
+        trackTitle.textContent = `Sample Upload — ${voiceObj.name}`;
+        initAudioVisualizer();
+        await audioEl.play();
+        return;
+      }
+
+      try {
+        trackTitle.textContent = `Previewing ${voiceObj ? voiceObj.name : voiceId}...`;
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: `Hello, this is a studio voice preview from ${voiceObj ? voiceObj.name.split('—')[0].trim() : voiceId}.`,
+            voice: voiceId,
+            speed: 1.0,
+            pitch: 0
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) return;
+        audioEl.src = data.audioUrl;
+        playPauseBtn.disabled = false;
+        downloadBtn.href = data.audioUrl;
+        downloadBtn.classList.remove('disabled');
+        trackTitle.textContent = `Preview — ${voiceObj ? voiceObj.name : voiceId}`;
+        initAudioVisualizer();
+        await audioEl.play();
+      } catch (_) {}
+    };
+
+    window.useVoiceInStudio = function (voiceId) {
+      const target = blocks.find((b) => b.id === activeBlockId) || blocks[0];
+      if (target) target.voice = voiceId;
+      switchTab('voice-studio');
+      renderBlocks();
+    };
+
+    document.querySelectorAll('#accentFilterRow .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#accentFilterRow .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeFilter = pill.dataset.filter;
+        renderVoiceLabGrid();
+      });
+    });
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('createCloneBtn').addEventListener('click', async () => {
+      const name = document.getElementById('cloneNameInput').value.trim();
+      const accent = document.getElementById('cloneAccentSelect').value;
+      const baseVoiceId = document.getElementById('cloneBaseVoiceSelect').value;
+      const consentConfirmed = document.getElementById('cloneConsentCheckbox').checked;
+      const fileInput = document.getElementById('cloneSampleFile');
+      const cloneBanner = document.getElementById('cloneStatusBanner');
+
+      if (!name) {
+        cloneBanner.textContent = 'Enter a name for your cloned voice.';
+        cloneBanner.className = 'status-banner error';
+        return;
+      }
+      if (!consentConfirmed) {
+        cloneBanner.textContent = 'Please check the rights & consent confirmation box.';
+        cloneBanner.className = 'status-banner error';
+        return;
+      }
+
+      let audioBase64 = '';
+      let fileName = 'sample.mp3';
+      if (fileInput.files && fileInput.files[0]) {
+        fileName = fileInput.files[0].name;
+        audioBase64 = await readFileAsBase64(fileInput.files[0]);
+      }
+
+      try {
+        const res = await fetch('/api/voices/clone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, accent, baseVoiceId, consentConfirmed, fileName, audioBase64 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Clone failed');
+
+        cloneBanner.textContent = data.message || 'Voice clone added!';
+        cloneBanner.className = 'status-banner success';
+        document.getElementById('cloneNameInput').value = '';
+        fileInput.value = '';
+        await loadVoicesFromServer();
+      } catch (err) {
+        cloneBanner.textContent = err.message;
+        cloneBanner.className = 'status-banner error';
+      }
+    });
+
+    document.querySelectorAll('.tag-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         const tag = chip.dataset.tag;
         const targetTa = dialogueList.querySelector(`textarea[data-text="${activeBlockId}"]`) || dialogueList.querySelector('textarea');
@@ -1162,11 +1472,10 @@
       });
     });
 
-    // Add Dialogue Block
     document.getElementById('addSpeakerBtn').addEventListener('click', () => {
-      const nextVoice = VOICES[blocks.length % VOICES.length].id;
+      const nextVoice = voices[blocks.length % voices.length].id;
       const newBlock = {
-        id: crypto.randomUUID ? crypto.randomUUID() : `b_${Date.now()}`,
+        id: `b_${Date.now()}`,
         voice: nextVoice,
         text: ''
       };
@@ -1177,14 +1486,12 @@
       if (newTa) newTa.focus();
     });
 
-    // Reset Script
     document.getElementById('clearScriptBtn').addEventListener('click', () => {
-      blocks = [{ id: `b_${Date.now()}`, voice: 'kwame-deep', text: '' }];
+      blocks = [{ id: `b_${Date.now()}`, voice: voices[0].id, text: '' }];
       activeBlockId = blocks[0].id;
       renderBlocks();
     });
 
-    // Sliders & Presets
     speedSlider.addEventListener('input', (e) => {
       speed = parseFloat(e.target.value);
       speedReadout.textContent = `${speed.toFixed(2)}x`;
@@ -1198,10 +1505,10 @@
     });
 
     function clearActivePreset() {
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
     }
 
-    document.querySelectorAll('.preset-btn').forEach(btn => {
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         clearActivePreset();
         btn.classList.add('active');
@@ -1214,40 +1521,42 @@
       });
     });
 
-    // Suite Tab Switcher
     const TAB_META = {
-      'voice-lab': {
-        title: 'Voice Lab & Creator Marketplace (Phase 2)',
-        desc: 'Instant voice cloning from 15-second samples, West African & global accent curation, and creator royalty splits.'
-      },
       'script-writer': {
-        title: 'NovaScript AI Story & Dialogue Engine (Phase 6)',
-        desc: 'Generate multi-character screenplays with automatic emotion tags and send directly into the Voice Studio.'
+        title: 'AI Script & Story Engine (Phase 6)',
+        desc: 'Generate multi-character screenplays with automatic emotion tags and send directly into Voice Studio.'
       },
       'video-studio': {
-        title: 'NovaFrame AI Video & Dubbing Suite (Phase 6)',
-        desc: 'Turn your rendered multi-speaker master tracks into lip-synced video scenes and global dubs.'
+        title: 'AI Video & Dubbing Suite (Phase 6)',
+        desc: 'Turn rendered multi-speaker master tracks into video scenes and global dubs.'
       }
     };
 
     function switchTab(tabId) {
-      document.querySelectorAll('.suite-tab').forEach(t => {
+      document.querySelectorAll('.suite-tab').forEach((t) => {
         t.classList.toggle('active', t.dataset.tab === tabId);
       });
       const studioView = document.getElementById('voiceStudioView');
+      const labView = document.getElementById('voiceLabView');
       const placeholder = document.getElementById('suitePlaceholder');
+
+      studioView.style.display = 'none';
+      labView.classList.remove('active');
+      placeholder.classList.remove('active');
+
       if (tabId === 'voice-studio') {
         studioView.style.display = 'grid';
-        placeholder.classList.remove('active');
+      } else if (tabId === 'voice-lab') {
+        labView.classList.add('active');
+        renderVoiceLabGrid();
       } else {
-        studioView.style.display = 'none';
         placeholder.classList.add('active');
         document.getElementById('placeholderTitle').textContent = TAB_META[tabId].title;
         document.getElementById('placeholderDesc').textContent = TAB_META[tabId].desc;
       }
     }
 
-    document.querySelectorAll('.suite-tab').forEach(tab => {
+    document.querySelectorAll('.suite-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchTab(tab.dataset.tab));
     });
 
@@ -1256,11 +1565,10 @@
       statusBanner.className = `status-banner ${type}`;
     }
 
-    // Generate Speech Handler
     generateBtn.addEventListener('click', async () => {
       const validBlocks = blocks
-        .map(b => ({ voice: b.voice, text: b.text.trim() }))
-        .filter(b => b.text.length > 0);
+        .map((b) => ({ voice: b.voice, text: b.text.trim() }))
+        .filter((b) => b.text.length > 0);
 
       if (!validBlocks.length) {
         showStatus('Enter at least one line of dialogue before rendering.', 'error');
@@ -1272,8 +1580,7 @@
       generateBtnText.textContent = 'Synthesizing Studio Master...';
       showStatus('Rendering multi-speaker neural audio...', 'info');
 
-      // Backward-compatible payload for current server.js + structured payload for upgraded server.js
-      const combinedText = validBlocks.map(b => b.text).join(' ');
+      const combinedText = validBlocks.map((b) => b.text).join(' ');
       const primaryVoice = validBlocks[0].voice;
 
       try {
@@ -1299,19 +1606,18 @@
           document.getElementById('rerollCount').textContent = `${data.freeRerollsLeft}/2`;
         }
 
-        // Load into Studio Audio Deck
         audioEl.src = data.audioUrl;
         audioEl.playbackRate = speed;
         playPauseBtn.disabled = false;
         downloadBtn.href = data.audioUrl;
         downloadBtn.classList.remove('disabled');
-        trackTitle.textContent = `NovaVoice Master (${validBlocks.length} ${validBlocks.length === 1 ? 'line' : 'lines'} • ${speed.toFixed(2)}x)`;
+        trackTitle.textContent = `Studio Master (${validBlocks.length} ${validBlocks.length === 1 ? 'line' : 'lines'} • ${speed.toFixed(2)}x)`;
 
         initAudioVisualizer();
         await audioEl.play();
         showStatus(data.message || 'Master track rendered successfully.', 'success');
       } catch (err) {
-        showStatus(err.message || 'Error connecting to NovaVoice engine.', 'error');
+        showStatus(err.message || 'Error connecting to voice engine.', 'error');
       } finally {
         generateBtn.disabled = false;
         generateBtn.classList.remove('loading');
@@ -1319,7 +1625,6 @@
       }
     });
 
-    // Web Audio API Real-Time Waveform Visualizer & Deck Controls
     let audioCtx, analyser, sourceNode, dataArray;
     let isVisualizerInit = false;
 
@@ -1365,7 +1670,6 @@
           const val = dataArray[i % dataArray.length] / 255;
           amp = Math.max(0.14, val * 0.9);
         } else {
-          // Idle studio resting wave
           amp = 0.14 + Math.abs(Math.sin(i * 0.35)) * 0.22;
         }
 
@@ -1419,8 +1723,10 @@
       audioEl.currentTime = clickRatio * audioEl.duration;
     });
 
-    // Boot
+    populateBaseVoiceSelect();
     renderBlocks();
+    renderVoiceLabGrid();
+    loadVoicesFromServer();
   </script>
 </body>
 </html>
