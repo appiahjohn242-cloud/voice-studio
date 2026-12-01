@@ -2323,3 +2323,1491 @@ html, body {
 }
 
 /* END PREVIEW LOGO FIX */
+
+/* =========================================
+   NSIVEX AUTHENTICATION EXPERIENCE
+========================================= */
+
+.nx-auth-view {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(118,37,216,.19), transparent 38%),
+    radial-gradient(ellipse at 88% 82%, rgba(255,134,24,.09), transparent 34%),
+    #080B24;
+  color: #F5F3FF;
+  overflow-x: hidden;
+}
+
+.nx-auth-view.hidden {
+  display: none !important;
+}
+
+.nx-auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.nx-auth-brand-panel {
+  position: relative;
+  min-height: 100vh;
+  padding: 48px clamp(28px, 6vw, 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-right: 1px solid rgba(255,255,255,.07);
+  background: linear-gradient(145deg, rgba(23,16,68,.75), rgba(8,11,36,.3));
+}
+
+.nx-auth-brand-panel::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: rgba(118,37,216,.16);
+  filter: blur(100px);
+  left: -170px;
+  bottom: 8%;
+  pointer-events: none;
+}
+
+.nx-auth-brand-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nx-auth-brand-panel .nx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  color: #fff;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+}
+
+.nx-auth-brand-panel .nx-brand-symbol {
+  width: 43px;
+  height: 35px;
+}
+
+.nx-auth-brand-copy {
+  max-width: 520px;
+  margin: auto 0;
+  padding: 70px 0;
+}
+
+.nx-auth-kicker {
+  display: inline-block;
+  color: #B477F5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.nx-auth-brand-copy h1 {
+  max-width: 490px;
+  margin: 22px 0 18px;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -2.8px;
+  font-weight: 800;
+}
+
+.nx-auth-brand-copy > p {
+  max-width: 420px;
+  color: #B8B4CC;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.nx-auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 32px;
+}
+
+.nx-auth-feature > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(180,119,245,.3);
+  border-radius: 13px;
+  color: #FF8618;
+  background: rgba(118,37,216,.12);
+  font-size: 20px;
+}
+
+.nx-auth-feature strong,
+.nx-auth-feature small {
+  display: block;
+}
+
+.nx-auth-feature strong {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.nx-auth-feature small {
+  color: #9692AD;
+  font-size: 11px;
+}
+
+.nx-auth-brand-footer {
+  color: #77738F;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.nx-auth-form-panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px clamp(20px, 5vw, 80px);
+}
+
+.nx-auth-card {
+  width: 100%;
+  max-width: 430px;
+}
+
+.nx-auth-back {
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: #AAA5C0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nx-auth-back:hover {
+  color: #FF8618;
+}
+
+.nx-auth-heading {
+  margin: 34px 0 26px;
+}
+
+.nx-auth-heading h2 {
+  margin: 12px 0 8px;
+  color: #fff;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -1.2px;
+}
+
+.nx-auth-heading p {
+  margin: 0;
+  color: #A9A5BC;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.nx-auth-google {
+  width: 100%;
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 11px;
+  background: #fff;
+  color: #242424;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.nx-auth-google:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+.nx-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 27px 0;
+  color: #77738F;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.nx-auth-divider::before,
+.nx-auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: rgba(255,255,255,.1);
+}
+
+.nx-auth-field {
+  margin-bottom: 17px;
+}
+
+.nx-auth-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #E9E6F5;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.nx-auth-field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 51px;
+  padding: 0 15px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255,255,255,.045);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.nx-auth-field input::placeholder {
+  color: #77738F;
+}
+
+.nx-auth-field input:focus {
+  border-color: #7625D8;
+  box-shadow: 0 0 0 3px rgba(118,37,216,.15);
+}
+
+.nx-auth-forgot {
+  display: block;
+  margin: -4px 0 20px auto;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #B477F5;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nx-auth-submit {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(105deg, #FF8618, #FF9F35);
+  color: #171044;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(255,134,24,.16);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.nx-auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255,134,24,.25);
+}
+
+.nx-auth-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid rgba(180,119,245,.25);
+  border-radius: 9px;
+  background: rgba(118,37,216,.1);
+  color: #D7C1F5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.nx-auth-switch {
+  margin: 25px 0 0;
+  text-align: center;
+  color: #A9A5BC;
+  font-size: 12px;
+}
+
+.nx-auth-switch button {
+  border: 0;
+  background: transparent;
+  color: #FF8618;
+  font-size: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.nx-auth-legal {
+  margin: 27px 0 0;
+  color: #77738F;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.nx-auth-mobile-brand {
+  display: none;
+}
+
+/* Responsive authentication layout */
+
+@media (max-width: 850px) {
+  .nx-auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-auth-brand-panel {
+    display: none;
+  }
+
+  .nx-auth-form-panel {
+    min-height: 100vh;
+    padding: 28px 22px 45px;
+    align-items: flex-start;
+  }
+
+  .nx-auth-card {
+    max-width: 460px;
+    margin: auto;
+  }
+
+  .nx-auth-mobile-brand {
+    display: block;
+    margin-bottom: 35px;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+  }
+
+  .nx-auth-heading {
+    margin-top: 27px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nx-auth-form-panel {
+    padding: 22px 18px 35px;
+  }
+
+  .nx-auth-heading h2 {
+    font-size: 29px;
+  }
+
+  .nx-auth-divider {
+    gap: 9px;
+    font-size: 8px;
+  }
+}
+
+/* NSIVEX AUTH MOBILE ALIGNMENT FIX */
+@media (max-width: 850px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .nx-auth-view {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .nx-auth-layout {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .nx-auth-form-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 28px 20px 40px;
+    margin: 0;
+  }
+
+  .nx-auth-mobile-brand {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    margin: 0 auto 25px;
+  }
+
+  .nx-auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .nx-auth-card *,
+  .nx-auth-form-panel * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .nx-auth-field input,
+  .nx-auth-google,
+  .nx-auth-submit {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .nx-auth-form-panel {
+    padding: 22px 16px 35px;
+  }
+
+  .nx-auth-heading h2 {
+    font-size: 28px;
+  }
+}
+
+/* NSIVEX AUTH MOBILE LOGO — COMPACT HORIZONTAL VERSION */
+@media (max-width: 850px) {
+  .nx-auth-mobile-brand {
+    display: flex !important;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto 25px;
+    padding: 0;
+    text-align: left;
+    line-height: 1;
+  }
+
+  .nx-auth-mobile-brand .nx-brand {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    width: auto;
+    color: #F5F3FF;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -.06em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .nx-auth-mobile-brand .nx-brand-symbol {
+    display: block;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .nx-auth-mobile-brand .nx-brand > span,
+  .nx-auth-mobile-brand .nx-brand .nx-brand-x {
+    color: #F5F3FF !important;
+  }
+}
+
+@media (max-width: 850px) {
+  .nx-auth-mobile-brand .nx-brand .nx-brand-x {
+    color: #FF8618 !important;
+  }
+}
+
+/* =====================================
+   NSIVEX STUDIO — OVERVIEW DASHBOARD
+===================================== */
+
+.nx-overview {
+  display: none;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 34px 24px 120px;
+  color: #F5F3FF;
+}
+
+.nx-overview.active {
+  display: block;
+}
+
+.nx-overview-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 265px;
+  overflow: hidden;
+  padding: 42px 46px;
+  border: 1px solid rgba(180,119,245,.22);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 82% 45%, rgba(118,37,216,.28), transparent 45%),
+    linear-gradient(115deg,#171044,#0C102E 75%);
+}
+
+.nx-overview-welcome {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+}
+
+.nx-overview-eyebrow {
+  color: #B477F5;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.nx-overview-hero h1 {
+  max-width: 550px;
+  margin: 15px 0 12px;
+  font-size: clamp(2rem,4vw,3.1rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.nx-overview-hero p,
+.nx-overview-heading p {
+  color: #B8B6D0;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+
+.nx-create-primary {
+  margin-top: 19px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: #FF8618;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.nx-create-primary:hover {
+  background: #FF9B3F;
+  transform: translateY(-2px);
+}
+
+.nx-hero-art {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  flex: 0 0 210px;
+  display: grid;
+  place-items: center;
+}
+
+.nx-orbit {
+  position: absolute;
+  border: 1px solid rgba(180,119,245,.35);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.nx-orbit-one {
+  width: 190px;
+  height: 95px;
+}
+
+.nx-orbit-two {
+  width: 150px;
+  height: 190px;
+}
+
+.nx-hero-core {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#7625D8,#32136E);
+  box-shadow: 0 0 55px rgba(118,37,216,.45);
+  font-size: 3.5rem;
+  font-weight: 900;
+}
+
+.nx-art-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF8618;
+  box-shadow: 0 0 18px #FF8618;
+}
+
+.nx-art-dot-one { top: 25px; right: 25px; }
+.nx-art-dot-two { bottom: 30px; left: 20px; background: #B477F5; }
+
+.nx-overview-heading {
+  margin: 42px 0 20px;
+}
+
+.nx-overview-heading h2,
+.nx-section-heading h2,
+.nx-workspace-info h2 {
+  margin: 7px 0;
+  font-size: 1.45rem;
+  letter-spacing: -.035em;
+}
+
+.nx-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+.nx-suite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 205px;
+  padding: 21px;
+  border: 1px solid rgba(180,119,245,.17);
+  border-radius: 17px;
+  background: #11152F;
+  color: #F5F3FF;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.nx-suite-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(180,119,245,.55);
+  background: #19163D;
+}
+
+.nx-suite-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 19px;
+  border-radius: 13px;
+  font-size: 1.55rem;
+}
+
+.nx-icon-purple {
+  color: #C69BFF;
+  background: rgba(118,37,216,.2);
+}
+
+.nx-icon-orange {
+  color: #FF9D48;
+  background: rgba(255,134,24,.13);
+}
+
+.nx-suite-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.nx-suite-description {
+  margin-top: 8px;
+  color: #A9A8C2;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.nx-suite-link {
+  margin-top: auto;
+  padding-top: 17px;
+  color: #B477F5;
+  font-size: .77rem;
+  font-weight: 750;
+}
+
+.nx-suite-coming,
+.nx-demo-label {
+  color: #FF9D48;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.nx-suite-coming {
+  position: absolute;
+  top: 17px;
+  right: 14px;
+}
+
+.nx-overview-lower {
+  display: grid;
+  grid-template-columns: minmax(0,1.6fr) minmax(240px,.8fr);
+  gap: 17px;
+  margin-top: 34px;
+}
+
+.nx-overview-section {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid rgba(180,119,245,.16);
+  border-radius: 17px;
+  background: #10142D;
+}
+
+.nx-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nx-empty-projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  text-align: center;
+}
+
+.nx-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 15px;
+  background: rgba(118,37,216,.17);
+  color: #B477F5;
+  font-size: 1.7rem;
+}
+
+.nx-empty-projects h3 {
+  margin: 13px 0 5px;
+  font-size: .96rem;
+}
+
+.nx-empty-projects p,
+.nx-info-note {
+  color: #A9A8C2;
+  font-size: .76rem;
+  line-height: 1.6;
+}
+
+.nx-empty-projects button {
+  margin-top: 9px;
+  border: 0;
+  background: transparent;
+  color: #B477F5;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.nx-workspace-info h2 {
+  margin-bottom: 20px;
+}
+
+.nx-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  color: #B8B6D0;
+  font-size: .79rem;
+}
+
+.nx-info-row strong {
+  color: #F5F3FF;
+}
+
+.nx-info-note {
+  margin-top: 17px;
+}
+
+@media(max-width:1000px) {
+  .nx-suite-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .nx-overview {
+    padding: 20px 13px 110px;
+  }
+
+  .nx-overview-hero {
+    min-height: 0;
+    padding: 29px 23px;
+    border-radius: 19px;
+  }
+
+  .nx-overview-hero h1 {
+    font-size: 2.15rem;
+  }
+
+  .nx-overview-hero p {
+    font-size: .82rem;
+  }
+
+  .nx-hero-art {
+    display: none;
+  }
+
+  .nx-overview-heading {
+    margin-top: 32px;
+  }
+
+  .nx-suite-grid {
+    gap: 10px;
+  }
+
+  .nx-suite-card {
+    min-height: 195px;
+    padding: 15px;
+  }
+
+  .nx-overview-lower {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+  }
+}
+
+/* NSIVEX STUDIO PREVIEW ENTRY */
+.nx-auth-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 13px 18px;
+  border: 1px solid rgba(180, 119, 245, .55);
+  border-radius: 12px;
+  background: rgba(118, 37, 216, .13);
+  color: #F5F3FF;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.nx-auth-preview span {
+  color: #FF8618;
+  font-size: 19px;
+}
+
+.nx-auth-preview:hover {
+  background: rgba(118, 37, 216, .25);
+  border-color: #B477F5;
+}
+
+/* =========================================
+   NSIVEX — VOICE STUDIO EDITOR REFINEMENT
+========================================= */
+
+.studio-shell .dialogue-block {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(118,37,216,.075), transparent 55%),
+    rgba(10,13,35,.94);
+  border: 1px solid rgba(180,119,245,.17);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: border-color .22s ease, box-shadow .22s ease,
+              transform .22s ease;
+}
+
+.studio-shell .dialogue-block:hover {
+  border-color: rgba(180,119,245,.38);
+  box-shadow: 0 10px 30px rgba(0,0,0,.16);
+}
+
+.studio-shell .dialogue-block:focus-within {
+  border-color: rgba(118,37,216,.75);
+  box-shadow: 0 0 0 3px rgba(118,37,216,.12);
+}
+
+.studio-shell .block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.studio-shell .speaker-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-shell .speaker-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+.studio-shell .block-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.studio-shell .block-actions .icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,134,24,.20);
+  background: rgba(255,134,24,.07);
+  color: #FF9A45;
+  border-radius: 10px;
+}
+
+.studio-shell .block-actions .icon-btn:hover {
+  background: rgba(255,134,24,.16);
+  border-color: rgba(255,134,24,.48);
+}
+
+.studio-shell .block-textarea {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  padding: 15px;
+  line-height: 1.75;
+  font-size: .94rem;
+  resize: vertical;
+  background: rgba(5,8,25,.68);
+  border: 1px solid rgba(180,119,245,.14);
+  border-radius: 13px;
+  color: #F5F3FF;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.studio-shell .block-textarea:focus {
+  border-color: rgba(180,119,245,.55);
+  box-shadow: 0 0 0 3px rgba(118,37,216,.10);
+}
+
+.studio-shell .block-textarea::placeholder {
+  color: rgba(205,197,225,.40);
+}
+
+.studio-shell .block-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: rgba(205,197,225,.58);
+  font-size: .72rem;
+  letter-spacing: .025em;
+}
+
+.studio-shell .tag-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.studio-shell .tag-chip {
+  border: 1px solid rgba(180,119,245,.22);
+  background: rgba(118,37,216,.09);
+  color: #D8BCFF;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: .75rem;
+  font-weight: 650;
+  transition: all .2s ease;
+}
+
+.studio-shell .tag-chip:hover {
+  background: rgba(118,37,216,.20);
+  border-color: rgba(180,119,245,.52);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .studio-shell .dialogue-block {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .studio-shell .speaker-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .studio-shell .block-textarea {
+    min-height: 115px;
+    font-size: .9rem;
+  }
+}
+
+
+/* =========================================
+   NSIVEX STUDIO — CREATIVE COMMAND CENTER
+   Header and navigation redesign
+========================================= */
+
+.studio-shell .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 11, 36, .94);
+  border-bottom: 1px solid rgba(180,119,245,.13);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.studio-shell .topbar-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 17px 30px 13px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand telemetry"
+    "navigation navigation";
+  align-items: center;
+  gap: 17px 24px;
+}
+
+.studio-shell .brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.studio-shell .brand-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#7625D8,#35106F);
+  border: 1px solid rgba(180,119,245,.35);
+  box-shadow: 0 5px 22px rgba(118,37,216,.22);
+}
+
+.studio-shell .brand-title {
+  color: #F5F3FF;
+  font-size: 1.04rem;
+  letter-spacing: .055em;
+  font-weight: 850;
+}
+
+.studio-shell .brand-module-label {
+  color: #B477F5;
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .10em;
+  margin-top: 3px;
+}
+
+.studio-shell .telemetry-bar {
+  grid-area: telemetry;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+}
+
+.studio-shell .stat-pill {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(180,119,245,.17);
+  border-radius: 11px;
+  padding: 9px 13px;
+}
+
+.studio-shell .suite-tabs {
+  grid-area: navigation;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.studio-shell .suite-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-shell .suite-tab {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: rgba(220,211,240,.66);
+  font-size: .81rem;
+  font-weight: 650;
+  transition: background .2s ease, color .2s ease,
+              border-color .2s ease;
+}
+
+.studio-shell .suite-tab:hover {
+  background: rgba(118,37,216,.10);
+  color: #F5F3FF;
+}
+
+.studio-shell .suite-tab.active {
+  background: rgba(118,37,216,.19);
+  border-color: rgba(180,119,245,.30);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(118,37,216,.08);
+}
+
+.studio-shell .soon-pill {
+  margin-left: 5px;
+  background: rgba(255,134,24,.13);
+  color: #FF9A45;
+  border: 1px solid rgba(255,134,24,.22);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: .58rem;
+}
+
+/* Workspace breathing room */
+
+.studio-shell .workspace {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 30px 145px;
+}
+
+@media (max-width: 760px) {
+  .studio-shell .topbar-inner {
+    padding: 12px 15px 10px;
+    gap: 13px;
+  }
+
+  .studio-shell .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+  }
+
+  .studio-shell .brand-title {
+    font-size: .92rem;
+  }
+
+  .studio-shell .brand-module-label {
+    font-size: .61rem;
+  }
+
+  .studio-shell .telemetry-bar {
+    gap: 5px;
+  }
+
+  .studio-shell .stat-pill {
+    padding: 7px 8px;
+    border-radius: 9px;
+  }
+
+  .studio-shell .stat-label {
+    font-size: .61rem;
+  }
+
+  .studio-shell .stat-value {
+    font-size: .70rem;
+  }
+
+  .studio-shell .suite-tabs {
+    gap: 5px;
+    padding-bottom: 3px;
+  }
+
+  .studio-shell .suite-tab {
+    min-height: 37px;
+    padding: 9px 12px;
+    font-size: .73rem;
+  }
+
+  .studio-shell .workspace {
+    padding: 19px 13px 135px;
+  }
+}
+
+@media (max-width: 390px) {
+  .studio-shell .topbar-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "telemetry"
+      "navigation";
+    gap: 10px;
+  }
+
+  .studio-shell .telemetry-bar {
+    justify-content: flex-start;
+  }
+}
+
+
+/* =========================================
+   NSIVEX — INTUITIVE VOICE WORKSPACE
+========================================= */
+
+.studio-shell .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, .8fr);
+  align-items: start;
+  gap: 22px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.studio-shell .workspace > .panel,
+.studio-shell .sidebar-stack {
+  min-width: 0;
+}
+
+.studio-shell .workspace > .panel {
+  padding: 25px;
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(118,37,216,.09), transparent 38%),
+    linear-gradient(145deg, #151333, #0E122C);
+  border-color: rgba(180,119,245,.18);
+}
+
+.studio-shell .sidebar-stack {
+  display: grid;
+  gap: 15px;
+  align-content: start;
+}
+
+.studio-shell .sidebar-stack .panel {
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #151333, #101329);
+  border-color: rgba(180,119,245,.16);
+}
+
+.studio-shell .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+
+.studio-shell .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #F5F3FF;
+  font-size: .96rem;
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+
+.studio-shell .panel-title svg {
+  color: #B477F5;
+}
+
+.studio-shell .tag-toolbar {
+  padding: 12px;
+  border: 1px solid rgba(180,119,245,.13);
+  border-radius: 13px;
+  background: rgba(5,8,25,.35);
+}
+
+.studio-shell .tag-toolbar-label {
+  color: rgba(220,211,240,.60);
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.studio-shell .dialogue-list {
+  margin-top: 18px;
+}
+
+.studio-shell .add-block-btn {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  border: 1px dashed rgba(180,119,245,.36);
+  border-radius: 13px;
+  background: rgba(118,37,216,.07);
+  color: #D8BCFF;
+  font-weight: 700;
+  transition: all .2s ease;
+}
+
+.studio-shell .add-block-btn:hover {
+  background: rgba(118,37,216,.15);
+  border-color: #B477F5;
+}
+
+.studio-shell .sidebar-stack .panel-header {
+  margin-bottom: 17px;
+}
+
+.studio-shell .control-group {
+  margin-bottom: 19px;
+}
+
+.studio-shell .control-label {
+  color: rgba(232,225,247,.82);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.studio-shell .control-readout {
+  color: #FF9A45;
+  font-weight: 750;
+}
+
+.studio-shell .slider-ticks {
+  color: rgba(205,197,225,.48);
+  font-size: .66rem;
+}
+
+.studio-shell .preset-grid {
+  gap: 8px;
+}
+
+.studio-shell .preset-btn {
+  min-height: 39px;
+  border-radius: 10px;
+  font-size: .73rem;
+}
+
+.studio-shell .cost-card {
+  padding: 14px;
+  border-radius: 13px;
+  background: rgba(5,8,25,.45);
+  border: 1px solid rgba(180,119,245,.13);
+}
+
+.studio-shell .generate-btn {
+  width: 100%;
+  min-height: 51px;
+  border-radius: 13px;
+  background: linear-gradient(110deg,#FF8618,#F36B18);
+  color: #FFFFFF;
+  font-size: .88rem;
+  font-weight: 800;
+  box-shadow: 0 7px 22px rgba(255,134,24,.15);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.studio-shell .generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255,134,24,.25);
+}
+
+.studio-shell .field-input {
+  min-width: 0;
+  border-radius: 10px;
+}
+
+.studio-shell .status-banner {
+  margin-top: 12px;
+  border-radius: 11px;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .studio-shell .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .studio-shell .sidebar-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio-shell .sidebar-stack .panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .studio-shell .workspace {
+    padding: 17px 12px 140px;
+    gap: 14px;
+  }
+
+  .studio-shell .workspace > .panel {
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .studio-shell .sidebar-stack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .studio-shell .sidebar-stack .panel {
+    padding: 16px;
+  }
+
+  .studio-shell .sidebar-stack .panel:last-child {
+    grid-column: auto;
+  }
+
+  .studio-shell .panel-title {
+    font-size: .88rem;
+  }
+
+  .studio-shell .tag-toolbar {
+    gap: 7px;
+  }
+
+  .studio-shell .sidebar-stack .control-group > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+

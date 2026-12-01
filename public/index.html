@@ -1279,7 +1279,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/nsivex-premium.css?v=7">
+  <link rel="stylesheet" href="/nsivex-premium.css?v=9">
 </head>
 <body>
 
@@ -1302,7 +1302,7 @@
       <a href="#nx-creators">For Creators</a>
     </div>
 
-    <a href="#nx-access" class="nx-nav-cta">Enter Studio <span>↗</span></a>
+    <a href="#" class="nx-nav-cta">Enter Studio <span>↗</span></a>
   </nav>
 
   <div class="nx-page">
@@ -1329,18 +1329,10 @@
         <div class="nx-hero-actions" id="nx-access">
 
           <button type="button" class="nsivex-primary-cta" id="nsivexEnterStudioBtn">
-            Explore the Studio <span>→</span>
+            Get Started <span>→</span>
           </button>
 
-          <button type="button" class="nsivex-google-btn" id="nsivexGoogleLoginBtn">
-            <svg width="19" height="19" viewBox="0 0 24 24">
-              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
-              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
-            </svg>
-            <span>Continue with Google</span>
-          </button>
+
 
         </div>
 
@@ -1528,7 +1520,7 @@
       <h2>Your next idea<br/><span>starts with NSIVEX.</span></h2>
       <p>Bring your imagination. Explore what's possible.</p>
       <button type="button" class="nsivex-primary-cta" id="nsivexFinalLaunchBtn">
-        Enter NSIVEX Studio <span>→</span>
+        Get Started <span>→</span>
       </button>
     </section>
 
@@ -1544,6 +1536,113 @@
       <span>CREATE BEYOND LIMITS</span>
       <span>© NSIVEX Studio</span>
     </footer>
+
+  </div>
+</section>
+
+
+<section class="nx-auth-view hidden" id="nsivexAuthView">
+  <div class="nx-auth-layout">
+
+    <div class="nx-auth-brand-panel">
+      <a class="nx-brand" href="#" id="nxAuthHomeBtn">
+        <svg class="nx-brand-symbol" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+          <path d="M5 4H16L43 28V4L55 0V43L44 51L16 26V44L5 51V4Z" fill="#7625D8"/>
+          <path d="M43 4L55 0V43L44 51L16 26V14L43 38V4Z" fill="#FF8618"/>
+          <path d="M5 4H16L43 28V38L5 4Z" fill="#B477F5"/>
+        </svg>
+        <span>NSIVE<span class="nx-brand-x">X</span></span>
+      </a>
+
+      <div class="nx-auth-brand-copy">
+        <span class="nx-auth-kicker">CREATE BEYOND LIMITS</span>
+        <h1>Your next great idea starts here.</h1>
+        <p>One creative workspace. Powerful possibilities. Everything begins with an idea.</p>
+
+        <div class="nx-auth-feature">
+          <span>✦</span>
+          <div><strong>Explore your creativity</strong><small>Bring your creative ideas into one workspace.</small></div>
+        </div>
+        <div class="nx-auth-feature">
+          <span>◈</span>
+          <div><strong>Built for creators</strong><small>A space designed around your creative process.</small></div>
+        </div>
+      </div>
+
+      <span class="nx-auth-brand-footer">NSIVEX STUDIO · YOUR CREATIVE SPACE</span>
+    </div>
+
+    <div class="nx-auth-form-panel">
+      <div class="nx-auth-mobile-brand">
+        <a class="nx-brand" href="#" aria-label="NSIVEX home">
+          <svg class="nx-brand-symbol" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+            <path d="M5 4H16L43 28V4L55 0V43L44 51L16 26V44L5 51V4Z" fill="#7625D8"/>
+            <path d="M43 4L55 0V43L44 51L16 26V14L43 38V4Z" fill="#FF8618"/>
+            <path d="M5 4H16L43 28V38L5 4Z" fill="#B477F5"/>
+          </svg>
+          <span>NSIVE<span class="nx-brand-x">X</span></span>
+        </a>
+      </div>
+
+      <div class="nx-auth-card">
+        <button type="button" class="nx-auth-back" id="nxAuthBackBtn">← Back to home</button>
+
+        <div class="nx-auth-heading">
+          <span class="nx-auth-kicker" id="nxAuthKicker">WELCOME TO NSIVEX</span>
+          <h2 id="nxAuthTitle">Create your account</h2>
+          <p id="nxAuthSubtitle">Start bringing your creative ideas to life.</p>
+        </div>
+
+        <button type="button" class="nx-auth-google" id="nxAuthGoogleBtn">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="nx-auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+        <form id="nxAuthForm">
+          <div class="nx-auth-field" id="nxAuthNameField">
+            <label for="nxAuthName">Full name</label>
+            <input id="nxAuthName" type="text" placeholder="Your full name" autocomplete="name">
+          </div>
+
+          <div class="nx-auth-field">
+            <label for="nxAuthEmail">Email address</label>
+            <input id="nxAuthEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="nx-auth-field" id="nxAuthPasswordField">
+            <label for="nxAuthPassword">Password</label>
+            <input id="nxAuthPassword" type="password" placeholder="Create a password" autocomplete="new-password">
+          </div>
+
+          <div class="nx-auth-field" id="nxAuthConfirmField">
+            <label for="nxAuthConfirm">Confirm password</label>
+            <input id="nxAuthConfirm" type="password" placeholder="Enter your password again" autocomplete="new-password">
+          </div>
+
+          <button type="button" class="nx-auth-forgot" id="nxAuthForgotBtn">Forgot password?</button>
+
+          <button type="submit" class="nx-auth-submit" id="nxAuthSubmitBtn">Create account <span>→</span></button>
+          <div class="nx-auth-message" id="nxAuthMessage" role="status"></div>
+        </form>
+
+        <button type="button" class="nx-auth-preview" id="nxPreviewStudioBtn">
+          Explore Studio Preview <span>→</span>
+        </button>
+
+        <p class="nx-auth-switch" id="nxAuthSwitchText">
+          Already have an account? <button type="button" id="nxAuthSwitchBtn">Sign in</button>
+        </p>
+
+        <p class="nx-auth-legal">By continuing, you agree to the NSIVEX Terms of Service and Privacy Policy.</p>
+      </div>
+    </div>
 
   </div>
 </section>
@@ -1568,6 +1667,7 @@
         </div>
 
         <nav class="suite-tabs" aria-label="Creative Suite Modules">
+          <button class="suite-tab active" data-tab="overview">Overview</button>
           <button class="suite-tab active" data-tab="voice-studio">Voice Studio</button>
           <button class="suite-tab" data-tab="voice-lab">Voice Lab</button>
           <button class="suite-tab" data-tab="script-writer">AI Script</button>
@@ -1589,6 +1689,102 @@
       </div>
     </header>
 
+
+    <section class="nx-overview" id="nsivexOverview">
+      <div class="nx-overview-hero">
+        <div class="nx-overview-welcome">
+          <span class="nx-overview-eyebrow">YOUR CREATIVE WORKSPACE</span>
+          <h1>Ideas become extraordinary here.</h1>
+          <p>Welcome to NSIVEX Studio. Your creative tools, projects and production workspace are all in one place.</p>
+          <button type="button" class="nx-create-primary" onclick="switchTab('voice-studio')">
+            <span>＋</span> Start creating
+          </button>
+        </div>
+        <div class="nx-hero-art" aria-hidden="true">
+          <div class="nx-orbit nx-orbit-one"></div>
+          <div class="nx-orbit nx-orbit-two"></div>
+          <div class="nx-hero-core">N</div>
+          <span class="nx-art-dot nx-art-dot-one"></span>
+          <span class="nx-art-dot nx-art-dot-two"></span>
+        </div>
+      </div>
+
+      <div class="nx-overview-heading">
+        <div>
+          <span class="nx-overview-eyebrow">EXPLORE YOUR TOOLS</span>
+          <h2>Creative Suite</h2>
+          <p>Choose a workspace and bring your next idea to life.</p>
+        </div>
+      </div>
+
+      <div class="nx-suite-grid">
+        <button type="button" class="nx-suite-card" onclick="switchTab('voice-studio')">
+          <span class="nx-suite-icon nx-icon-purple">♫</span>
+          <span class="nx-suite-card-title">Voice Studio</span>
+          <span class="nx-suite-description">Create expressive AI voiceovers and multi-speaker audio.</span>
+          <span class="nx-suite-link">Open workspace →</span>
+        </button>
+
+        <button type="button" class="nx-suite-card" onclick="switchTab('voice-lab')">
+          <span class="nx-suite-icon nx-icon-orange">◉</span>
+          <span class="nx-suite-card-title">Voice Lab</span>
+          <span class="nx-suite-description">Discover voices, explore accents and work with audio.</span>
+          <span class="nx-suite-link">Explore voices →</span>
+        </button>
+
+        <button type="button" class="nx-suite-card" onclick="switchTab('script-writer')">
+          <span class="nx-suite-icon nx-icon-purple">✎</span>
+          <span class="nx-suite-card-title">AI Script</span>
+          <span class="nx-suite-description">Turn your ideas into structured creative scripts.</span>
+          <span class="nx-suite-link">Write a script →</span>
+        </button>
+
+        <button type="button" class="nx-suite-card" onclick="switchTab('video-studio')">
+          <span class="nx-suite-icon nx-icon-orange">▣</span>
+          <span class="nx-suite-card-title">AI Video</span>
+          <span class="nx-suite-description">Explore the upcoming video and dubbing workspace.</span>
+          <span class="nx-suite-link">Explore module →</span>
+          <span class="nx-suite-coming">COMING SOON</span>
+        </button>
+      </div>
+
+      <div class="nx-overview-lower">
+        <section class="nx-overview-section">
+          <div class="nx-section-heading">
+            <div>
+              <span class="nx-overview-eyebrow">YOUR WORK</span>
+              <h2>Recent projects</h2>
+            </div>
+            <span class="nx-demo-label">WORKSPACE PREVIEW</span>
+          </div>
+          <div class="nx-empty-projects">
+            <div class="nx-empty-icon">▤</div>
+            <h3>Your creative journey starts here.</h3>
+            <p>Your recent projects will appear here as you create them.</p>
+            <button type="button" onclick="switchTab('voice-studio')">Create your first project →</button>
+          </div>
+        </section>
+
+        <aside class="nx-overview-section nx-workspace-info">
+          <span class="nx-overview-eyebrow">WORKSPACE SNAPSHOT</span>
+          <h2>Your studio</h2>
+          <div class="nx-info-row">
+            <span>Available credits</span>
+            <strong>5,000</strong>
+          </div>
+          <div class="nx-info-row">
+            <span>Free re-rolls</span>
+            <strong>2 / 2</strong>
+          </div>
+          <div class="nx-info-row">
+            <span>Creative modules</span>
+            <strong>4</strong>
+          </div>
+          <p class="nx-info-note">Credit figures shown here are frontend preview values, not connected account balances.</p>
+        </aside>
+      </div>
+    </section>
+
     <main class="workspace" id="voiceStudioView">
       <section class="panel">
         <div class="panel-header">
@@ -1597,7 +1793,7 @@
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            Multi-Speaker Screenplay Editor
+            Your Script
           </div>
           <button type="button" class="icon-btn" id="clearScriptBtn" title="Reset Script" style="width:auto; padding:0 8px; font-size:0.74rem;">
             Reset
@@ -1619,7 +1815,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
-          Add Character Dialogue Line
+          Add Dialogue
         </button>
       </section>
 
@@ -1634,7 +1830,7 @@
                 <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
                 <line x1="17" y1="16" x2="23" y2="16"/>
               </svg>
-              Acoustic Mastering
+              Voice & Delivery
             </div>
           </div>
 
@@ -1679,7 +1875,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title">Pronunciation Dictionary</div>
+            <div class="panel-title">Pronunciation</div>
           </div>
           <div class="control-group">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -1714,7 +1910,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
             </svg>
-            <span id="generateBtnText">Render Master Audio</span>
+            <span id="generateBtnText">Generate Audio</span>
           </button>
 
           <a href="#" download="studio-captions.srt" class="mini-btn" id="downloadSrtBtn" style="display:none; width:100%; text-align:center; text-decoration:none; margin-top:10px; padding:10px 12px;">
@@ -2599,20 +2795,30 @@
     };
 
     function switchTab(tabId) {
+      const audioDock = document.querySelector('.audio-dock');
+      if (audioDock) {
+        audioDock.style.display = ['voice-studio', 'voice-lab'].includes(tabId) ? '' : 'none';
+      }
+
       document.querySelectorAll('.suite-tab').forEach((t) => {
         t.classList.toggle('active', t.dataset.tab === tabId);
       });
+
+      const overview = document.getElementById('nsivexOverview');
       const studioView = document.getElementById('voiceStudioView');
       const labView = document.getElementById('voiceLabView');
       const scriptView = document.getElementById('scriptWriterView');
       const placeholder = document.getElementById('suitePlaceholder');
 
+      overview.classList.remove('active');
       studioView.style.display = 'none';
       labView.classList.remove('active');
       scriptView.classList.remove('active');
       placeholder.classList.remove('active');
 
-      if (tabId === 'voice-studio') {
+      if (tabId === 'overview') {
+        overview.classList.add('active');
+      } else if (tabId === 'voice-studio') {
         studioView.style.display = 'grid';
         renderBlocks();
       } else if (tabId === 'voice-lab') {
@@ -2629,7 +2835,6 @@
         document.getElementById('placeholderDesc').textContent = TAB_META[tabId].desc;
       }
     }
-
     document.querySelectorAll('.suite-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchTab(tab.dataset.tab));
     });
@@ -2682,6 +2887,7 @@
         }
 
         audioEl.src = data.audioUrl;
+        audioEl.load();
         audioEl.playbackRate = speed;
         playPauseBtn.disabled = false;
         downloadBtn.href = data.audioUrl;
@@ -2689,8 +2895,13 @@
         trackTitle.textContent = `Studio Master (${validBlocks.length} ${validBlocks.length === 1 ? 'line' : 'lines'} • ${speed.toFixed(2)}x)`;
 
         initAudioVisualizer();
-        await audioEl.play();
-        showStatus(data.message || 'Master track rendered successfully.', 'success');
+
+        try {
+          await audioEl.play();
+          showStatus(data.message || 'Master track rendered successfully.', 'success');
+        } catch (playError) {
+          showStatus('Your audio is ready. Press Play to listen or download the MP3.', 'success');
+        }
       } catch (err) {
         showStatus(err.message || 'Error connecting to voice engine.', 'error');
       } finally {
@@ -2778,6 +2989,38 @@
     audioEl.addEventListener('pause', () => {
       playIcon.style.display = 'block';
       pauseIcon.style.display = 'none';
+    });
+
+    audioEl.addEventListener('waiting', () => {
+      showStatus('Buffering audio...', 'info');
+    });
+
+    audioEl.addEventListener('stalled', () => {
+      showStatus('Audio is taking longer to load. Please wait...', 'info');
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      trackTime.textContent = `00:00 / ${formatTime(audioEl.duration)}`;
+    });
+
+    audioEl.addEventListener('error', () => {
+      const mediaError = audioEl.error;
+      const code = mediaError ? mediaError.code : 0;
+      const messages = {
+        1: 'Audio loading was interrupted.',
+        2: 'A network error occurred while loading audio.',
+        3: 'The audio file could not be decoded.',
+        4: 'The audio format or file URL is unsupported.'
+      };
+      const message = messages[code] || 'Unknown audio playback error.';
+      console.error('NSIVEX audio diagnostic:', {
+        code,
+        message,
+        currentSrc: audioEl.currentSrc,
+        readyState: audioEl.readyState,
+        networkState: audioEl.networkState
+      });
+      showStatus(`${message} (Error code: ${code})`, 'error');
     });
 
     function formatTime(sec) {
@@ -2929,55 +3172,202 @@
     loadVoicesFromServer();
   
     (function initNsivexLanding() {
-      const landingEl = document.getElementById("nsivexLandingView");
-      const studioEl = document.querySelector(".studio-shell");
-      const enterBtn = document.getElementById("nsivexEnterStudioBtn");
-      
-      const finalLaunchBtn = document.getElementById("nsivexFinalLaunchBtn");
-      if (finalLaunchBtn && enterBtn) {
-        finalLaunchBtn.addEventListener("click", () => enterBtn.click());
-      }
-const googleBtn = document.getElementById("nsivexGoogleLoginBtn");
-      const noticeEl = document.getElementById("nsivexAuthNotice");
-      if (!landingEl || !studioEl) return;
-      studioEl.classList.add("hidden");
+  const landingEl = document.getElementById("nsivexLandingView");
+  const authEl = document.getElementById("nsivexAuthView");
+  const studioEl = document.querySelector(".studio-shell");
 
-      const entered = sessionStorage.getItem("nsivex_entered");
-      if (entered === "1") {
-        landingEl.classList.add("hidden");
-        studioEl.classList.remove("hidden");
+  const enterBtn = document.getElementById("nsivexEnterStudioBtn");
+  const finalLaunchBtn = document.getElementById("nsivexFinalLaunchBtn");
+
+  const backBtn = document.getElementById("nxAuthBackBtn");
+  const homeBtn = document.getElementById("nxAuthHomeBtn");
+  const googleBtn = document.getElementById("nxAuthGoogleBtn");
+  const previewStudioBtn = document.getElementById("nxPreviewStudioBtn");
+
+  const form = document.getElementById("nxAuthForm");
+  const nameInput = document.getElementById("nxAuthName");
+  const emailInput = document.getElementById("nxAuthEmail");
+  const passwordInput = document.getElementById("nxAuthPassword");
+  const confirmInput = document.getElementById("nxAuthConfirm");
+
+  const nameField = document.getElementById("nxAuthNameField");
+  const passwordField = document.getElementById("nxAuthPasswordField");
+  const confirmField = document.getElementById("nxAuthConfirmField");
+
+  const title = document.getElementById("nxAuthTitle");
+  const kicker = document.getElementById("nxAuthKicker");
+  const subtitle = document.getElementById("nxAuthSubtitle");
+  const submitBtn = document.getElementById("nxAuthSubmitBtn");
+  const message = document.getElementById("nxAuthMessage");
+
+  const forgotBtn = document.getElementById("nxAuthForgotBtn");
+  const switchText = document.getElementById("nxAuthSwitchText");
+  const switchBtn = document.getElementById("nxAuthSwitchBtn");
+
+  const googleDivider = document.querySelector(".nx-auth-divider");
+
+  if (!landingEl || !authEl || !studioEl) return;
+
+  let currentMode = "signup";
+
+  function showMessage(text) {
+    if (!message) return;
+    message.textContent = text;
+    message.style.display = "block";
+  }
+
+  function clearMessage() {
+    if (!message) return;
+    message.textContent = "";
+    message.style.display = "none";
+  }
+
+  function showAuth() {
+    landingEl.classList.add("hidden");
+    authEl.classList.remove("hidden");
+    studioEl.classList.add("hidden");
+    window.scrollTo(0, 0);
+    setMode("signup");
+  }
+
+  function showHome() {
+    authEl.classList.add("hidden");
+    landingEl.classList.remove("hidden");
+    studioEl.classList.add("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function showStudioPreview() {
+    landingEl.classList.add("hidden");
+    authEl.classList.add("hidden");
+    studioEl.classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    if (typeof switchTab === "function") {
+      switchTab("overview");
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    clearMessage();
+
+    const isSignup = mode === "signup";
+    const isSignin = mode === "signin";
+    const isReset = mode === "reset";
+
+    nameField.style.display = isSignup ? "" : "none";
+    passwordField.style.display = isReset ? "none" : "";
+    confirmField.style.display = isSignup ? "" : "none";
+
+    nameInput.required = isSignup;
+    passwordInput.required = !isReset;
+    confirmInput.required = isSignup;
+
+    googleBtn.style.display = isReset ? "none" : "";
+    googleDivider.style.display = isReset ? "none" : "";
+    forgotBtn.style.display = isSignin ? "" : "none";
+    switchText.style.display = "";
+
+    if (isSignup) {
+      kicker.textContent = "WELCOME TO NSIVEX";
+      title.textContent = "Create your account";
+      subtitle.textContent = "Start bringing your creative ideas to life.";
+      submitBtn.innerHTML = 'Create account <span>→</span>';
+      switchText.firstChild.textContent = "Already have an account? ";
+      switchBtn.textContent = "Sign in";
+    } else if (isSignin) {
+      kicker.textContent = "WELCOME BACK";
+      title.textContent = "Welcome back";
+      subtitle.textContent = "Sign in to continue to your creative workspace.";
+      submitBtn.innerHTML = 'Sign in <span>→</span>';
+      switchText.firstChild.textContent = "New to NSIVEX? ";
+      switchBtn.textContent = "Create account";
+    } else {
+      kicker.textContent = "ACCOUNT RECOVERY";
+      title.textContent = "Reset your password";
+      subtitle.textContent = "Enter your email address to get started.";
+      submitBtn.innerHTML = 'Send reset link <span>→</span>';
+      switchBtn.textContent = "Back to sign in";
+      switchText.firstChild.textContent = "Remembered your password? ";
+    }
+  }
+
+  studioEl.classList.add("hidden");
+  authEl.classList.add("hidden");
+  landingEl.classList.remove("hidden");
+
+  if (enterBtn) enterBtn.addEventListener("click", showAuth);
+  if (finalLaunchBtn) finalLaunchBtn.addEventListener("click", showAuth);
+
+  document.querySelectorAll(".nx-nav-cta").forEach((button) => {
+    button.addEventListener("click", showAuth);
+  });
+
+  if (backBtn) backBtn.addEventListener("click", showHome);
+  if (homeBtn) homeBtn.addEventListener("click", showHome);
+  if (previewStudioBtn) previewStudioBtn.addEventListener("click", showStudioPreview);
+
+  if (switchBtn) {
+    switchBtn.addEventListener("click", () => {
+      if (currentMode === "signup") {
+        setMode("signin");
+      } else {
+        setMode("signin");
+      }
+    });
+  }
+
+  if (forgotBtn) {
+    forgotBtn.addEventListener("click", () => setMode("reset"));
+  }
+
+  if (googleBtn) {
+    googleBtn.addEventListener("click", () => {
+      showMessage("Google sign-in will be available after NSIVEX authentication integration.");
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      if (!emailInput.value.trim()) {
+        showMessage("Please enter your email address.");
+        return;
       }
 
-      if (enterBtn) {
-        enterBtn.addEventListener("click", () => {
-          sessionStorage.setItem("nsivex_entered", "1");
-          landingEl.classList.add("hidden");
-          studioEl.classList.remove("hidden");
-        });
-      }
+      if (currentMode === "signup") {
+        if (!nameInput.value.trim()) {
+          showMessage("Please enter your full name.");
+          return;
+        }
 
-      if (googleBtn) {
-        googleBtn.addEventListener("click", async () => {
-          try {
-            const res = await fetch("/api/auth/google/status");
-            const data = await res.json();
-            if (data.configured && data.authUrl) {
-              window.location.href = data.authUrl;
-              return;
-            }
-          } catch (_) {}
-          if (noticeEl) {
-            noticeEl.style.display = "block";
-            noticeEl.textContent = "Google OAuth client keys are ready to connect next — entering NSIVEX Studio workspace...";
-          }
-          setTimeout(() => {
-            sessionStorage.setItem("nsivex_entered", "1");
-            landingEl.classList.add("hidden");
-            studioEl.classList.remove("hidden");
-          }, 900);
-        });
+        if (passwordInput.value.length < 8) {
+          showMessage("Your password must contain at least 8 characters.");
+          return;
+        }
+
+        if (passwordInput.value !== confirmInput.value) {
+          showMessage("Your passwords do not match.");
+          return;
+        }
+
+        showMessage("This is a frontend preview. Account creation and sign-in will be enabled when NSIVEX authentication is connected.");
+      } else if (currentMode === "signin") {
+        if (!passwordInput.value) {
+          showMessage("Please enter your password.");
+          return;
+        }
+
+        showMessage("This is a frontend preview. Sign-in will be enabled when NSIVEX authentication is connected.");
+      } else {
+        showMessage("Password reset will be enabled when NSIVEX authentication is connected.");
       }
-    })();
+    });
+  }
+})();
 
   </script>
 </body>
