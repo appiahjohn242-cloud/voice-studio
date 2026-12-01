@@ -1648,6 +1648,57 @@
 </section>
 
   <div class="studio-shell">
+
+    <button type="button" class="nx-sidebar-backdrop" id="nxSidebarBackdrop" aria-label="Close navigation"></button>
+
+    <aside class="nsivex-sidebar" id="nsivexSidebar" aria-label="Studio navigation">
+      <div class="nx-sidebar-brand">
+        <div class="nx-sidebar-brand-mark">
+  <svg viewBox="0 0 64 52" fill="none" aria-hidden="true">
+    <path d="M5 4H16L43 28V4L55 0V43L44 51L16 26V44L5 51V4Z" fill="#7625D8"/>
+    <path d="M43 4L55 0V43L44 51L16 26V14L43 38V4Z" fill="#FF8618"/>
+    <path d="M5 4H16L43 28V38L5 4Z" fill="#B477F5"/>
+  </svg>
+</div>
+        <div class="nx-sidebar-brand-text">
+          <strong>NSIVE<span class="nx-sidebar-brand-x">X</span></strong>
+          <small>CREATIVE STUDIO</small>
+        </div>
+        <button type="button" class="nx-sidebar-close" id="nxSidebarClose" aria-label="Close navigation" title="Close navigation">
+          <span>×</span>
+        </button>
+        <button type="button" class="nx-sidebar-collapse" id="nxSidebarCollapse" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <span>‹</span>
+        </button>
+      </div>
+
+      <div class="nx-sidebar-section-label">WORKSPACE</div>
+
+      <nav class="suite-tabs nsivex-sidebar-nav" aria-label="Creative Suite Modules">
+        <button type="button" class="suite-tab" data-tab="overview">
+          <span class="nx-nav-icon">⌂</span><span class="nx-nav-label">Overview</span>
+        </button>
+        <button type="button" class="suite-tab active" data-tab="voice-studio">
+          <span class="nx-nav-icon">♫</span><span class="nx-nav-label">Voice Studio</span>
+        </button>
+        <button type="button" class="suite-tab" data-tab="voice-lab">
+          <span class="nx-nav-icon">◉</span><span class="nx-nav-label">Voice Lab</span>
+        </button>
+        <button type="button" class="suite-tab" data-tab="script-writer">
+          <span class="nx-nav-icon">✎</span><span class="nx-nav-label">AI Script</span>
+        </button>
+        <button type="button" class="suite-tab" data-tab="video-studio">
+          <span class="nx-nav-icon">▣</span><span class="nx-nav-label">AI Video</span>
+          <span class="soon-pill">SOON</span>
+        </button>
+      </nav>
+
+      <div class="nx-sidebar-bottom">
+        <div class="nx-sidebar-status"><span></span> Studio workspace</div>
+        <small>CREATE BEYOND LIMITS</small>
+      </div>
+    </aside>
+
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
@@ -1666,13 +1717,9 @@
           </div>
         </div>
 
-        <nav class="suite-tabs" aria-label="Creative Suite Modules">
-          <button class="suite-tab active" data-tab="overview">Overview</button>
-          <button class="suite-tab active" data-tab="voice-studio">Voice Studio</button>
-          <button class="suite-tab" data-tab="voice-lab">Voice Lab</button>
-          <button class="suite-tab" data-tab="script-writer">AI Script</button>
-          <button class="suite-tab" data-tab="video-studio">AI Video <span class="soon-pill">P6</span></button>
-        </nav>
+        <button type="button" class="nx-mobile-menu" id="nxMobileMenu" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
         <div class="telemetry-bar">
           <div class="stat-pill" title="Non-expiring rollover credits">
@@ -1689,6 +1736,8 @@
       </div>
     </header>
 
+    <div class="nsivex-main-content">
+
 
     <section class="nx-overview" id="nsivexOverview">
       <div class="nx-overview-hero">
@@ -1703,7 +1752,13 @@
         <div class="nx-hero-art" aria-hidden="true">
           <div class="nx-orbit nx-orbit-one"></div>
           <div class="nx-orbit nx-orbit-two"></div>
-          <div class="nx-hero-core">N</div>
+          <div class="nx-hero-core">
+  <svg viewBox="0 0 64 52" fill="none" aria-hidden="true">
+    <path d="M5 4H16L43 28V4L55 0V43L44 51L16 26V44L5 51V4Z" fill="#7625D8"/>
+    <path d="M43 4L55 0V43L44 51L16 26V14L43 38V4Z" fill="#FF8618"/>
+    <path d="M5 4H16L43 28V38L5 4Z" fill="#B477F5"/>
+  </svg>
+</div>
           <span class="nx-art-dot nx-art-dot-one"></span>
           <span class="nx-art-dot nx-art-dot-two"></span>
         </div>
@@ -2070,6 +2125,8 @@
         Return to Voice Studio
       </button>
     </section>
+
+    </div>
 
     <footer class="audio-dock">
       <div class="dock-inner">
@@ -2837,6 +2894,55 @@
     }
     document.querySelectorAll('.suite-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    
+const nxSidebarCollapse = document.getElementById('nxSidebarCollapse');
+
+nxSidebarCollapse?.addEventListener('click', () => {
+  if (!nxShell) return;
+
+  const collapsed = nxShell.classList.toggle('nx-sidebar-collapsed');
+
+  nxSidebarCollapse.setAttribute(
+    'aria-label',
+    collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  );
+  nxSidebarCollapse.setAttribute(
+    'title',
+    collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  );
+});
+
+// NSIVEX sidebar navigation controls
+    const nxShell = document.querySelector('.studio-shell');
+    const nxMobileMenu = document.getElementById('nxMobileMenu');
+    const nxSidebarBackdrop = document.getElementById('nxSidebarBackdrop');
+
+    function closeNxSidebar() {
+      if (!nxShell) return;
+      nxShell.classList.remove('nx-sidebar-open');
+      nxMobileMenu?.setAttribute('aria-expanded', 'false');
+    }
+
+    const nxSidebarClose = document.getElementById('nxSidebarClose');
+    nxSidebarClose?.addEventListener('click', closeNxSidebar);
+
+    nxMobileMenu?.addEventListener('click', () => {
+      if (!nxShell) return;
+
+      const isOpen = nxShell.classList.toggle('nx-sidebar-open');
+      nxMobileMenu.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    nxSidebarBackdrop?.addEventListener('click', closeNxSidebar);
+
+    document.querySelectorAll('.nsivex-sidebar-nav .suite-tab').forEach((tab) => {
+      tab.addEventListener('click', closeNxSidebar);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeNxSidebar();
     });
 
     function showStatus(msg, type = 'info') {

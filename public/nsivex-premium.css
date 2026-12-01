@@ -3811,3 +3811,1304 @@ html, body {
   }
 }
 
+
+/* =========================================
+   NSIVEX VOICE LAB — PREMIUM WORKSPACE
+   Visual redesign only; existing functionality
+   and JavaScript hooks remain unchanged.
+========================================= */
+
+.voice-lab-view.active {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 20px 36px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(310px, .85fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.voice-lab-view > .panel,
+.voice-lab-view .sidebar-stack > .panel {
+  min-width: 0;
+  padding: 21px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top left, rgba(118,37,216,.10), transparent 55%),
+    rgba(12,15,39,.94);
+  border: 1px solid rgba(180,119,245,.16);
+  box-shadow: 0 14px 40px rgba(0,0,0,.18);
+}
+
+.voice-lab-view .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.voice-lab-view .panel-title {
+  color: #F5F3FF;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.voice-lab-view .sidebar-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+/* Accent filters */
+
+.voice-lab-view .filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(180,119,245,.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.voice-lab-view .filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.voice-lab-view .filter-pill {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(180,119,245,.16);
+  color: #B8B3D0;
+  font-size: .77rem;
+  font-weight: 650;
+  transition: all .2s ease;
+}
+
+.voice-lab-view .filter-pill:hover {
+  border-color: rgba(180,119,245,.5);
+  color: #fff;
+}
+
+.voice-lab-view .filter-pill.active {
+  background: rgba(118,37,216,.22);
+  border-color: #9B55ED;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(118,37,216,.12);
+}
+
+/* Voice library cards */
+
+.voice-lab-view .voice-grid {
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 13px;
+}
+
+.voice-lab-view .voice-card {
+  position: relative;
+  min-width: 0;
+  min-height: 145px;
+  padding: 16px;
+  gap: 17px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(28,24,66,.82), rgba(11,16,38,.96));
+  border: 1px solid rgba(180,119,245,.15);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.voice-lab-view .voice-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(180,119,245,.55);
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+}
+
+.voice-lab-view .voice-card-top {
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-lab-view .speaker-avatar {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 5px 16px rgba(0,0,0,.2);
+}
+
+.voice-lab-view .voice-card-name {
+  color: #F8F6FF;
+  font-size: .94rem;
+  font-weight: 750;
+}
+
+.voice-lab-view .voice-card-meta {
+  margin-top: 5px;
+  color: #A9A3C2;
+  font-size: .7rem;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.voice-lab-view .voice-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.voice-lab-view .voice-card-actions .mini-btn {
+  flex: 1;
+  min-height: 37px;
+  border-radius: 10px;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+/* Extraction and cloning panels */
+
+.voice-lab-view .control-group {
+  margin-bottom: 17px;
+}
+
+.voice-lab-view .control-header {
+  margin-bottom: 8px;
+}
+
+.voice-lab-view .control-label {
+  color: #DCD7F0;
+  font-size: .79rem;
+  font-weight: 650;
+}
+
+.voice-lab-view .field-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  background: rgba(5,9,27,.72);
+  border: 1px solid rgba(180,119,245,.2);
+  color: #F5F3FF;
+  padding: 11px 12px;
+  font-size: .82rem;
+}
+
+.voice-lab-view .field-input:focus {
+  outline: none;
+  border-color: #9B55ED;
+  box-shadow: 0 0 0 3px rgba(118,37,216,.13);
+}
+
+.voice-lab-view input[type="file"].field-input {
+  padding: 9px;
+  font-size: .73rem;
+}
+
+.voice-lab-view input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(118,37,216,.22);
+  color: #E9D9FF;
+  font-weight: 700;
+}
+
+.voice-lab-view .generate-btn {
+  width: 100%;
+  min-height: 47px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #FF8618, #FFAA43);
+  color: #171044;
+  font-size: .84rem;
+  font-weight: 850;
+  box-shadow: 0 8px 22px rgba(255,134,24,.15);
+}
+
+.voice-lab-view .generate-btn:hover:not(:disabled) {
+  box-shadow: 0 10px 26px rgba(255,134,24,.25);
+}
+
+.voice-lab-view .mini-btn {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(180,119,245,.2);
+  color: #E8E2FA;
+  font-size: .74rem;
+  font-weight: 650;
+}
+
+.voice-lab-view .mini-btn.primary {
+  background: rgba(118,37,216,.24);
+  border-color: rgba(180,119,245,.45);
+  color: #fff;
+}
+
+.voice-lab-view .cost-card {
+  padding: 14px;
+  border-radius: 13px;
+  background: rgba(118,37,216,.09);
+  border: 1px solid rgba(180,119,245,.2);
+}
+
+.voice-lab-view .consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 15px 0;
+  padding: 12px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(180,119,245,.14);
+  color: #BDB7D3;
+  font-size: .73rem;
+  line-height: 1.55;
+}
+
+.voice-lab-view .consent-box input {
+  margin-top: 3px;
+  accent-color: #9B55ED;
+  flex: 0 0 auto;
+}
+
+.voice-lab-view .status-banner {
+  margin-top: 12px;
+  border-radius: 10px;
+  font-size: .78rem;
+}
+
+/* Responsive workspace */
+
+@media (max-width: 880px) {
+  .voice-lab-view.active {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 15px 12px 28px;
+    gap: 15px;
+  }
+
+  .voice-lab-view > .panel,
+  .voice-lab-view .sidebar-stack > .panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .voice-lab-view .voice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .voice-lab-view .voice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voice-lab-view .voice-card {
+    min-height: 125px;
+  }
+}
+
+
+/* =========================================
+   NSIVEX STUDIO — AI SCRIPT REDESIGN
+========================================= */
+
+.script-view.active {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1440px;
+}
+
+/* Composer first on desktop */
+.script-view.active > aside.panel {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 18px;
+}
+
+/* Draft workspace second on desktop */
+.script-view.active > .panel:first-child {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+/* Main panels */
+.script-view.active > .panel {
+  background:
+    radial-gradient(circle at top right, rgba(118,37,216,.10), transparent 38%),
+    linear-gradient(155deg, #11132F 0%, #0A0D25 100%);
+  border: 1px solid rgba(180,119,245,.17);
+  border-radius: 20px;
+  padding: 21px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.20);
+}
+
+/* Panel headings */
+.script-view .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(180,119,245,.13);
+}
+
+.script-view .panel-title {
+  color: #F5F3FF;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+/* Composer controls */
+.script-view .control-group {
+  margin-bottom: 19px;
+}
+
+.script-view .control-label {
+  color: #DCD5F2;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+
+.script-view .control-header {
+  margin-bottom: 9px;
+}
+
+/* Speaker mode */
+.script-view .mode-grid {
+  gap: 9px;
+}
+
+.script-view .preset-btn {
+  min-height: 43px;
+  border-radius: 11px;
+  border: 1px solid rgba(180,119,245,.20);
+  background: rgba(255,255,255,.035);
+  color: #BDB6D5;
+  font-size: .78rem;
+  font-weight: 650;
+  transition: all .2s ease;
+}
+
+.script-view .preset-btn:hover,
+.script-view .preset-btn.active {
+  background: rgba(118,37,216,.20);
+  border-color: #9C55EB;
+  color: #F3E9FF;
+  box-shadow: 0 0 18px rgba(118,37,216,.13);
+}
+
+/* Topic input */
+.script-view #scriptPromptInput {
+  min-height: 145px;
+  padding: 14px;
+  border-radius: 13px;
+  background: rgba(5,8,27,.72);
+  border: 1px solid rgba(180,119,245,.20);
+  color: #F5F3FF;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+.script-view #scriptPromptInput:focus {
+  border-color: #9C55EB;
+  box-shadow: 0 0 0 3px rgba(118,37,216,.13);
+}
+
+/* Dropdown hosts */
+.script-view #soloVoiceDropdownHost,
+.script-view #scriptFormatDropdownHost,
+.script-view #scriptToneDropdownHost,
+.script-view #scriptLinesDropdownHost {
+  width: 100%;
+}
+
+/* Generate button */
+.script-view .generate-btn {
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #7625D8, #A34BEA 65%, #FF8618);
+  color: #FFFFFF;
+  font-size: .9rem;
+  font-weight: 750;
+  letter-spacing: .015em;
+  box-shadow: 0 8px 25px rgba(118,37,216,.25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.script-view .generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(118,37,216,.32);
+}
+
+/* Draft workspace */
+.script-view .draft-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 5px;
+}
+
+.script-view .draft-item {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(118,37,216,.10), rgba(8,11,36,.88));
+  border: 1px solid rgba(180,119,245,.19);
+  gap: 12px;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.script-view .draft-item:focus-within {
+  border-color: rgba(180,119,245,.55);
+  background: linear-gradient(145deg, rgba(118,37,216,.14), rgba(8,11,36,.95));
+}
+
+.script-view .draft-item-head {
+  min-height: 25px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(180,119,245,.12);
+}
+
+.script-view .draft-item-head .mono:first-child {
+  color: #C99AFF !important;
+  font-size: .72rem !important;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+
+.script-view .draft-item-head .mono:last-child {
+  color: #FFB16C !important;
+  font-size: .66rem !important;
+  letter-spacing: .07em;
+}
+
+/* Editable dialogue */
+.script-view .draft-text-input {
+  width: 100%;
+  min-height: 105px;
+  padding: 13px;
+  border-radius: 11px;
+  background: rgba(5,8,27,.78);
+  border: 1px solid rgba(180,119,245,.13);
+  color: #F5F3FF;
+  font-size: .87rem;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+.script-view .draft-text-input:focus {
+  border-color: #A66BEA;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(118,37,216,.12);
+}
+
+/* Send draft to Voice Studio */
+.script-view #sendDraftToStudioBtn {
+  min-height: 39px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(118,37,216,.19);
+  border: 1px solid rgba(180,119,245,.34);
+  color: #E9D5FF;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.script-view #sendDraftToStudioBtn:hover {
+  background: rgba(118,37,216,.32);
+  border-color: #B477F5;
+}
+
+/* Status feedback */
+.script-view .status-banner {
+  margin-top: 14px;
+  border-radius: 11px;
+}
+
+/* Empty draft message */
+.script-view #draftList > .cost-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(118,37,216,.07);
+  border: 1px dashed rgba(180,119,245,.28);
+  color: #C6BEDD;
+  font-size: .84rem;
+  line-height: 1.8;
+}
+
+/* Mobile layout */
+@media (max-width: 880px) {
+  .script-view.active {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 14px 12px;
+  }
+
+  .script-view.active > aside.panel {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+  }
+
+  .script-view.active > .panel:first-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .script-view.active > .panel {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .script-view .panel-header {
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+  }
+
+  .script-view .panel-title {
+    font-size: .94rem;
+  }
+
+  .script-view #scriptPromptInput {
+    min-height: 125px;
+  }
+
+  .script-view .draft-item {
+    padding: 13px;
+  }
+
+  .script-view .draft-text-input {
+    min-height: 115px;
+  }
+}
+
+@media (max-width: 420px) {
+  .script-view.active {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .script-view.active > .panel {
+    padding: 14px;
+  }
+
+  .script-view .draft-item-head {
+    align-items: flex-start;
+  }
+
+  .script-view #sendDraftToStudioBtn {
+    font-size: .7rem;
+    padding: 8px 10px;
+  }
+}
+
+/* End AI Script redesign */
+
+
+/* AI SCRIPT — CONSISTENT DESKTOP PANEL ORDER */
+@media (min-width: 881px) {
+  .script-view.active > .panel:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .script-view.active > aside.panel {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* =========================================
+   NSIVEX GLOBAL WORKSPACE SIDEBAR
+========================================= */
+
+.studio-shell {
+  --nx-sidebar-width: 258px;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Sidebar */
+.studio-shell .nsivex-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--nx-sidebar-width);
+  height: 100dvh;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 17px 22px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(118,37,216,.20), transparent 45%),
+    linear-gradient(180deg, #11102f 0%, #090b23 100%);
+  border-right: 1px solid rgba(180,119,245,.13);
+  box-shadow: 12px 0 40px rgba(0,0,0,.16);
+}
+
+/* Brand */
+.nx-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 9px 30px;
+}
+
+.nx-sidebar-brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #8d36ed, #5420b8);
+  box-shadow: 0 5px 22px rgba(118,37,216,.32);
+}
+
+.nx-sidebar-brand-mark span {
+  color: #ff9a42;
+}
+
+.nx-sidebar-brand strong {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: 2px;
+  font-weight: 850;
+}
+
+.nx-sidebar-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #9d96bd;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* Section label */
+.nx-sidebar-section-label {
+  padding: 0 12px 12px;
+  color: #777493;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* Sidebar navigation */
+.studio-shell .nsivex-sidebar .nsivex-sidebar-nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.studio-shell .nsivex-sidebar .suite-tab {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #aaa7c5;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.studio-shell .nsivex-sidebar .suite-tab:hover {
+  color: #fff;
+  background: rgba(255,255,255,.055);
+}
+
+.studio-shell .nsivex-sidebar .suite-tab.active {
+  color: #fff;
+  background: linear-gradient(100deg, rgba(118,37,216,.27), rgba(118,37,216,.09));
+  border-color: rgba(180,119,245,.24);
+  box-shadow: inset 3px 0 0 #a65cff;
+}
+
+.nx-nav-icon {
+  width: 23px;
+  flex: 0 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a78bd4;
+  font-size: 19px;
+}
+
+.suite-tab.active .nx-nav-icon {
+  color: #d4aaff;
+}
+
+.nx-nav-label {
+  flex: 1;
+}
+
+.studio-shell .nsivex-sidebar .soon-pill {
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(255,134,24,.12);
+  color: #ffad65;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .7px;
+}
+
+/* Sidebar footer */
+.nx-sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 11px 3px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.nx-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c2bdd9;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nx-sidebar-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #61d99a;
+  box-shadow: 0 0 10px rgba(97,217,154,.6);
+}
+
+.nx-sidebar-bottom small {
+  display: block;
+  margin-top: 12px;
+  color: #777493;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  font-weight: 800;
+}
+
+/* Main workspace positioning */
+.studio-shell > .topbar,
+.studio-shell > .nsivex-main-content {
+  margin-left: var(--nx-sidebar-width);
+}
+
+.studio-shell > .topbar {
+  width: calc(100% - var(--nx-sidebar-width));
+}
+
+.studio-shell > .nsivex-main-content {
+  min-width: 0;
+}
+
+/* Mobile menu button */
+.nx-mobile-menu {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid rgba(180,119,245,.2);
+  border-radius: 11px;
+  background: rgba(118,37,216,.12);
+  cursor: pointer;
+}
+
+.nx-mobile-menu span {
+  width: 17px;
+  height: 2px;
+  display: block;
+  border-radius: 4px;
+  background: #eee7ff;
+}
+
+/* Mobile drawer backdrop */
+.nx-sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================
+   MOBILE WORKSPACE NAVIGATION
+========================================= */
+
+@media (max-width: 880px) {
+  .studio-shell .nsivex-sidebar {
+    width: min(285px, 84vw);
+    transform: translateX(-105%);
+    transition: transform .28s ease;
+    box-shadow: 18px 0 55px rgba(0,0,0,.38);
+  }
+
+  .studio-shell.nx-sidebar-open .nsivex-sidebar {
+    transform: translateX(0);
+  }
+
+  .nx-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1190;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    border: 0;
+    background: rgba(3,4,17,.68);
+    backdrop-filter: blur(4px);
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+
+  .studio-shell.nx-sidebar-open .nx-sidebar-backdrop {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .studio-shell > .topbar,
+  .studio-shell > .nsivex-main-content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .studio-shell .nx-mobile-menu {
+    display: flex;
+  }
+
+  .studio-shell .topbar-inner {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .studio-shell .nsivex-sidebar {
+    padding: 23px 15px 18px;
+  }
+
+  .studio-shell .topbar-inner {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .nx-sidebar-brand {
+    padding-bottom: 25px;
+  }
+}
+
+
+/* NSIVEX desktop sidebar collapse */
+.nx-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nx-sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.nx-sidebar-collapse {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  background: rgba(255,255,255,.05);
+  color: #F5F3FF;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.nx-sidebar-collapse:hover {
+  background: rgba(180,119,245,.2);
+}
+
+.nx-sidebar-collapse span {
+  display: block;
+  line-height: 1;
+}
+
+.studio-shell.nx-sidebar-collapsed {
+  --nx-sidebar-width: 82px;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-brand {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-brand-text,
+.nx-sidebar-collapsed .nx-sidebar-section-label,
+.nx-sidebar-collapsed .nx-nav-label,
+.nx-sidebar-collapsed .soon-pill,
+.nx-sidebar-collapsed .nx-sidebar-bottom small {
+  display: none;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-brand-mark {
+  margin: 0 auto;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-collapse {
+  transform: rotate(180deg);
+}
+
+.nx-sidebar-collapsed .nsivex-sidebar-nav .suite-tab {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.nx-sidebar-collapsed .nx-nav-icon {
+  margin: 0;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-status {
+  justify-content: center;
+  font-size: 0;
+}
+
+.nx-sidebar-collapsed .nx-sidebar-status span {
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .nx-sidebar-collapse {
+    display: none;
+  }
+
+  .studio-shell.nx-sidebar-collapsed {
+    --nx-sidebar-width: min(285px, 84vw);
+  }
+
+  .nx-sidebar-collapsed .nx-sidebar-brand {
+    justify-content: flex-start;
+  }
+
+  .nx-sidebar-collapsed .nx-sidebar-brand-text,
+  .nx-sidebar-collapsed .nx-sidebar-section-label,
+  .nx-sidebar-collapsed .nx-nav-label,
+  .nx-sidebar-collapsed .soon-pill,
+  .nx-sidebar-collapsed .nx-sidebar-bottom small {
+    display: initial;
+  }
+
+  .nx-sidebar-collapsed .nsivex-sidebar-nav .suite-tab {
+    justify-content: flex-start;
+  }
+}
+
+/* NSIVEX sidebar branding refinement */
+.nx-sidebar-brand {
+  padding-bottom: 16px;
+  margin-bottom: 0;
+}
+
+.nx-sidebar-brand-mark {
+  width: 43px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 43px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.nx-sidebar-brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nx-sidebar-section-label {
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+
+.studio-shell .nsivex-sidebar .nsivex-sidebar-nav {
+  margin-top: 0;
+}
+
+/* Mobile header: brand left, menu top-right, credits below */
+@media (max-width: 880px) {
+  .studio-shell .topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    grid-template-areas:
+      "brand menu"
+      "telemetry telemetry"
+      "navigation navigation";
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .studio-shell .brand {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .studio-shell .nx-mobile-menu {
+    grid-area: menu;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .studio-shell .telemetry-bar {
+    grid-area: telemetry;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .nx-sidebar-brand {
+    padding-bottom: 16px;
+  }
+}
+
+/* Small-screen header refinements */
+@media (max-width: 480px) {
+  .studio-shell .topbar-inner {
+    grid-template-columns: minmax(0, 1fr) 40px;
+    grid-template-areas:
+      "brand menu"
+      "telemetry telemetry"
+      "navigation navigation";
+    gap: 9px 10px;
+  }
+
+  .nx-sidebar-brand {
+    padding-bottom: 16px;
+  }
+}
+
+
+/* NSIVEX mobile right-side navigation drawer */
+@media (max-width: 880px) {
+  .studio-shell .nsivex-sidebar {
+    left: auto;
+    right: 0;
+    transform: translateX(105%);
+    transition: transform .28s ease;
+    border-right: 0;
+    border-left: 1px solid rgba(180,119,245,.18);
+    box-shadow: -18px 0 55px rgba(0,0,0,.38);
+  }
+
+  .studio-shell.nx-sidebar-open .nsivex-sidebar {
+    transform: translateX(0);
+  }
+
+  .studio-shell .nx-mobile-menu {
+    grid-area: menu;
+    justify-self: end;
+  }
+}
+
+/* NSIVEX sidebar spacing and mobile close button */
+.studio-shell .nsivex-sidebar {
+  padding: 25px 17px 22px;
+}
+
+.nx-sidebar-brand {
+  align-items: center;
+  gap: 12px;
+  padding: 0 5px 19px;
+  margin: 0;
+}
+
+.nx-sidebar-section-label {
+  padding: 0 10px 10px;
+  margin: 0;
+}
+
+.studio-shell .nsivex-sidebar .nsivex-sidebar-nav {
+  margin: 0;
+  gap: 7px;
+}
+
+.nx-sidebar-close {
+  display: none;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(180,119,245,.22);
+  border-radius: 10px;
+  background: rgba(255,255,255,.055);
+  color: #F5F3FF;
+  cursor: pointer;
+}
+
+.nx-sidebar-close span {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.nx-sidebar-close:active {
+  background: rgba(118,37,216,.3);
+}
+
+@media (max-width: 880px) {
+  .studio-shell .nsivex-sidebar {
+    padding: 24px 17px 22px;
+  }
+
+  .nx-sidebar-brand {
+    padding-bottom: 20px;
+  }
+
+  .nx-sidebar-close {
+    display: flex;
+  }
+}
+
+
+/* Tighten spacing between workspace heading and navigation */
+.studio-shell .nsivex-sidebar {
+  justify-content: flex-start;
+}
+
+.nx-sidebar-brand {
+  margin-bottom: 0 !important;
+  padding-bottom: 12px !important;
+}
+
+.nx-sidebar-section-label {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+.studio-shell .nsivex-sidebar .nsivex-sidebar-nav {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  align-self: stretch;
+  gap: 6px;
+}
+
+.nx-sidebar-bottom {
+  margin-top: auto !important;
+}
+
+
+/* FINAL SIDEBAR VERTICAL ORDER AND SPACING */
+.studio-shell .nsivex-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+}
+
+.studio-shell .nx-sidebar-brand {
+  order: 1 !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding-bottom: 16px !important;
+}
+
+.studio-shell .nx-sidebar-section-label {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding-bottom: 9px !important;
+}
+
+.studio-shell .nsivex-sidebar .nsivex-sidebar-nav {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 6px !important;
+}
+
+.studio-shell .nx-sidebar-bottom {
+  order: 4 !important;
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+}
+
+
+/* NSIVEX BRAND X ACCENT */
+.studio-shell .nx-brand-x,
+.nx-brand .nx-brand-x {
+  color: #FF8618 !important;
+  -webkit-text-fill-color: #FF8618 !important;
+}
+
+
+/* Orange X in sidebar brand */
+.studio-shell .nx-sidebar-brand-text .nx-sidebar-brand-x {
+  color: #FF8618 !important;
+  -webkit-text-fill-color: #FF8618 !important;
+}
+
+
+/* Overview: floating official NSIVEX symbol */
+.studio-shell .nx-hero-core {
+  width: 88px !important;
+  height: 88px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+}
+
+.studio-shell .nx-hero-core svg {
+  display: block;
+  width: 76px;
+  height: 62px;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgba(118,37,216,.55));
+}
